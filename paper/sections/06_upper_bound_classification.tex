@@ -6,18 +6,25 @@ The lower bounds of Section~\ref{sec:lower-bounds} rule out the
 trivialization in which some primitive role lacks an admissible
 witness in \FATCD{}. The upper-bound direction addresses the
 complementary question: whether some additional, seventh closure role
-is needed in the covered scope. This section shows that, under the
+is needed in the covered scope. This section shows two things. First, under the
 recognition hypothesis of Definition~\ref{def:recognition-hypothesis}, every
 kind residual in the covered scope, every bookkeeping annotation, and every record residual of every
 well-formed decomposition record, is licensed only labels among (i)--(ix) of
-Definition~\ref{def:residual-scheme}, and that the recognized forms of
-probability, causality and agency receive such labels without it. The argument proceeds in three steps. First, we state the
-alignment rules that constrain how raw features may project to
-\Pone{}, \ldots, \Psix{}. Second, we close the three high-priority
-candidate seventh-role threats: probability and uncertainty, residual
-causality, and residual agency. Third, we record the upper-bound
-classification theorem that collects these local classifications into
-a single covered-scope statement.
+Definition~\ref{def:residual-scheme}. Second, the recognized forms of
+probability, causality and agency receive such labels without that hypothesis.
+
+The argument proceeds in three steps.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item First, we state the
+    alignment rules that constrain how raw features may project to
+    \Pone{}, \ldots, \Psix{}.
+  \item Second, we close the three high-priority
+    candidate seventh-role threats: probability and uncertainty, residual
+    causality, and residual agency.
+  \item Third, we record the upper-bound
+    classification theorem that collects these local classifications into
+    a single covered-scope statement.
+\end{itemize}
 
 \subsection{Role-projection alignment rules}\label{subsec:alignment-rules}
 
@@ -38,14 +45,16 @@ constrained as follows.
   \item \Ptwo{}: admissible only when the candidate carries a macro
     specification, a realization relation, specification-satisfaction
     data, and evidence of certified unrealizability or failure of
-    representability over the declared packaging kernel; when a
+    representability over the declared packaging kernel. When a
     satisfying realizer exists, the candidate must also carry a comparison
     with the classes of the kernel of a declared packaging map, whose
-    declared domain contains the declared candidate class, certifying
+    declared domain contains the declared candidate class. The comparison certifies
     that some class of that kernel meets both the realizer set and its
     complement in the candidate class.
     Macro-level predicates or objectives count only insofar as they are
-    treated as content to be represented. When no realizer exists, the candidate class must be the full declared domain of a map record of the cluster of declared use packaging or update, and the cluster must record a true evaluation of the specification at a declared same-kind record outside that class. Mere quotient equality and
+    treated as content to be represented.
+
+    When no realizer exists, the candidate class must be the full declared domain of a map record of the cluster of declared use packaging or update. In that case the cluster must also record a true evaluation of the specification at a declared same-kind record outside that class. Mere quotient equality and
     arbitrary relations without representability structure are not
     admissible as \Ptwo{} projections.
   \item \Pthree{}: admissible only when the candidate carries a route
@@ -58,9 +67,9 @@ alternative in the \(W_3\) row. Generic transitions, generic causal arrows, gene
     non-reducibility certificate of either alternative in the \(W_3\) row.
   \item \Pfour{}: admissible only when the candidate carries a stage,
     order, transition or refinement record (Definition~\ref{def:raw-record})
-    with a law in the sense of the witness table (for a transition record,
+    with a law in the sense of the witness table. For a transition record,
     a certificate that its table is defined on its declared domain with
-    values in its declared codomain suffices). Bare labels, arbitrary
+    values in its declared codomain suffices. Bare labels, arbitrary
     relations without order, transition, or refinement law, quotient
     packaging, and audit bookkeeping are not admissible as \Pfour{}
     projections.
@@ -71,12 +80,19 @@ alternative in the \(W_3\) row. Generic transitions, generic causal arrows, gene
     topologies or geometries merely because they have paths, and causal
     chains are not admissible as \Pfive{} projections unless quotient
     or packaging data is present.
-  \item \Psix{}: admissible only when the cluster carries a declared event,
-    a trace record, a record tied to the event that is that trace record or a
-    provenance record also tied to that trace record, a replay or check record tied to the trace carrying a certificate of a replay or provenance property of
-    the trace, and \(\mathrm{Audit}_0(D)\) contains an entry \(a\), not necessarily a cluster member, referring to a claim
+  \item \Psix{}: admissible only when two conditions hold. First, the cluster carries the following:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item a declared event;
+      \item a trace record;
+      \item a record tied to the event that is that trace record or a
+        provenance record also tied to that trace record; and
+      \item a replay or check record tied to the trace carrying a certificate of a replay or provenance property of
+        the trace.
+    \end{itemize}
+    Second, \(\mathrm{Audit}_0(D)\) contains an entry \(a\), not necessarily a cluster member, referring to a claim
     annotation, to these event and trace records and to that replay or check
-    record, whose conclusion is the formula of that certificate.
+    record. The conclusion of this entry is the formula of that certificate.
+
     Passive logs alone, arbitrary metadata, and certificate-only
     content without audit/provenance/replay/check structure are not
     admissible as \Psix{} projections.
@@ -154,12 +170,20 @@ and are inadmissible as \Psix{} projections.
 In each case the admissibility constraint is forced by the fixed role
 meaning through the witness discipline: a projection is admissible only
 with the witness type that the meaning of the role fixes. Formally, each
-bullet is the contrapositive of the row conjunct it names: \(W_1\) requires an
-update map and quotient relations; \(W_2\) a macro-specification and a
-realization relation; \(W_3\) two defined parallel routes and a certificate;
-\(W_4\) a law-bearing record; \(W_5\) a quotient relation, a packaging map and a
-quotient object; and \(W_6\) an event, a trace, a certified check and an
-\(\mathrm{Audit}_0\) entry. The remaining sentences gloss role meanings and are
+bullet is the contrapositive of the row conjunct it names:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(W_1\) requires an
+    update map and quotient relations;
+  \item \(W_2\) a macro-specification and a
+    realization relation;
+  \item \(W_3\) two defined parallel routes and a certificate;
+  \item \(W_4\) a law-bearing record;
+  \item \(W_5\) a quotient relation, a packaging map and a
+    quotient object; and
+  \item \(W_6\) an event, a trace, a certified check and an
+    \(\mathrm{Audit}_0\) entry.
+\end{itemize}
+The remaining sentences gloss role meanings and are
 not used.
 \end{proof}
 
@@ -177,26 +201,37 @@ theorem below.
 Three classes of candidate seventh-role feature require particular
 scrutiny: probability and uncertainty, residual causality in the
 sense of the interventional and counterfactual
-hierarchy~\citep{Pearl2009}, and residual agency in the planning
-sense~\citep{Bratman1987}. Each is classified in a proposition. In the titles of
+hierarchy~\citep{Pearl2009,Bareinboim2022PCH}, and residual agency in the planning
+sense~\citep{Bratman1987,RaoGeorgeff1991}. Each is classified in a proposition. In the titles of
 Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure},
 \emph{closure} of a threat means only that each listed form is licensed a label
 among (i)--(ix); it is unrelated to closure operations, to the condition
 \(\Closed{D}\), or to the closure content of
 Definition~\ref{def:recognition-hypothesis}.
+
 In every case the candidate is classified under the alignment rules
 of Proposition~\ref{prop:alignment-rules} together with the residual
 scheme of Definition~\ref{def:residual-scheme}; no candidate is
 dismissed by definition. These three come first because they are the
 most natural candidates for a seventh role; the general classification
-theorem follows. A \emph{probability or uncertainty feature} is a residual
-feature with a field of declared probability, weight, kernel, confidence or
-error type, or an empirical-bridge annotation whose identified bridge claim has
-such a field in its \(\Audit{D}\) entry; a \emph{residual-causality feature} is one with a field of declared
-intervention, counterfactual or causal-dependence type; and a
-\emph{residual-agency feature} is one with a field of declared goal,
-objective, plan, policy or choice type, or an empirical-bridge annotation
-whose identified bridge claim has such a field in its \(\Audit{D}\) entry.
+theorem follows. Agents and agenthood are treated within the Six Birds program
+in~\citet{Tsiokos2026ThrowStone}; here agency enters only as candidate residual
+content.
+
+The three classes of feature are defined as follows:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a \emph{probability or uncertainty feature} is a residual
+    feature with a field of declared probability, weight, kernel, confidence or
+    error type, or an empirical-bridge annotation whose identified bridge claim has
+    such a field in its \(\Audit{D}\) entry;
+  \item a \emph{residual-causality feature} is a residual feature with a field of declared
+    intervention, counterfactual or causal-dependence type; and
+  \item a
+    \emph{residual-agency feature} is a residual feature with a field of declared goal,
+    objective, plan, policy or choice type, or an empirical-bridge annotation
+    whose identified bridge claim has such a field in its \(\Audit{D}\) entry.
+\end{itemize}
+
 Value-type tags enter no label criterion (Definition~\ref{def:raw-record}), and
 the proofs below case only on content; hence each proposition below holds for
 every kind residual whose content takes one of its forms, whether or not it
@@ -205,73 +240,99 @@ among (i)--(ix) applies to it; the propositions list which presentations of
 probabilistic, causal and agentive content the witness rows, seed clauses
 and annotation kinds already accommodate.
 
-\paragraph{The \(P_i\)-form.}\label{par:pi-form} In these propositions, a feature \(r\) has \emph{\(P_i\)-form} when \(r\) is a
-record of a kind occurring in the \(W_i\) row of the witness table,
-contributes a required field to a finite cluster \(C\) satisfying \(W_i(C)\),
-and every predicate, comparison, invariant, law or claim field of \(r\) is
-required for \(W_i\) at \(C\) or is an input to its check
-(Section~\ref{subsec:residual-classification}); or when \(r\) carries a covered
-\(P_i\) seed and each of its predicate, comparison, invariant, law or claim fields is a named seed field of that clause. Such
+\paragraph{The \(P_i\)-form.}\label{par:pi-form} In these propositions, a feature \(r\) has \emph{\(P_i\)-form} in either of the following two cases:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item when the following three conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item \(r\) is a
+        record of a kind occurring in the \(W_i\) row of the witness table;
+      \item \(r\) contributes a required field to a finite cluster \(C\) satisfying \(W_i(C)\); and
+      \item every predicate, comparison, invariant, law or claim field of \(r\) is
+        required for \(W_i\) at \(C\) or is an input to its check
+        (Section~\ref{subsec:residual-classification});
+    \end{itemize}
+    or
+  \item when \(r\) carries a covered
+    \(P_i\) seed and each of its predicate, comparison, invariant, law or claim fields is a named seed field of that clause.
+\end{itemize}
+Such
 a feature satisfies criterion (i) when that criterion holds, and criterion (v)
 otherwise. In the bullets below, \(P_i\)-aligned content is
 labelled (i) or (v); a bullet does not assert that the decomposition record
 names an active projection for it. A seed alone is not an active projection.
-\par\emph{Examples.} For instance, a transition record whose fields are its endpoints, a kernel
+\par\smallskip\emph{Examples.} For instance, consider a transition record whose fields are its endpoints, a kernel
 declared with values in the distributions on its state set, and the law that
-each row is such a distribution has \(P_4\)-form: in an aligned cluster in which it is the only law-bearing
+each row is such a distribution. This record has \(P_4\)-form: in an aligned cluster in which it is the only law-bearing
 record, deleting the row law leaves the cluster without a law, so \(W_4\)
 fails. By contrast, the predicate \(N\) in the original \(D_{\mathrm{norm}}\) of
 Remark~\ref{rem:recognition-open} has no \(P_i\)-form; neither does a
-standalone transition record without a certified law or covered seed. For a
+standalone transition record without a certified law or covered seed.
+
+\par\smallskip\emph{Composite forms.} For a
 composite form, the feature is carried by a finite set \(R_f\) of records, and
-each record of \(R_f\) has the \(P_i\)-form of its own component role (so, by
-the second sentence of this paragraph, it satisfies criterion (i) or (v), and
-also (ii) when it contributes required fields to two named active clusters and every
+each record of \(R_f\) has the \(P_i\)-form of its own component role. So, by
+the \(P_i\)-form classification just stated, each such record satisfies criterion (i) or (v). It
+also satisfies criterion (ii) when it contributes required fields to two named active clusters and every
 predicate, comparison, invariant, law or claim field is required for, or an
-input to the check of, either cluster's witness predicate).
-\par\emph{Composite forms.} For a composite form, ``classifies as a composite'' is a derived
+input to the check of, either cluster's witness predicate.
+
+For a composite form, ``classifies as a composite'' is a derived
 reading of the finite record set \(R_f\), not an additional residual
 label: \(\operatorname{Classify}\) still labels each member of \(R_f\).
 Label (ii) applies to a member only under the two-cluster condition just
 stated.
-\par\emph{How the propositions proceed.} Each proposition takes a kind residual of \(D\) whose content
+\par\smallskip\emph{How the propositions proceed.} Each proposition takes a kind residual of \(D\) whose content
 is of the named kind --- probability or uncertainty; causation in the
 interventional and counterfactual sense; agency in the planning sense --- and
 passes it through the residual scheme under the alignment rules. Its proof
 checks, for each recognized form, that the feature supplies the witness type
 of the role it is assigned to, or is an annotation or an outside-domain
-structure; the causality and agency propositions also show that one role is
+structure. The causality and agency propositions also show that one role is
 unavailable: \Pfive{} without quotient packaging, and \Pone{} without an
-update-vs-quotient descent witness. A stochastic transition record carrying a certified row law, with no assertion
-fields beyond the named fields of its covered \(P_4\) seed, has \(P_4\)-form
-whether or not attachment data are present. Relative to a fixed well-formed
-\(\Dec{D}\), it satisfies criterion (i) if that criterion holds, and criterion
-(v) otherwise; an uncertainty record with provenance and replay data
-has \(P_6\)-form when each of its predicate, comparison, invariant, law or claim
-fields is required for, or an input to, a \(W_6\) check, or is a named field of
-its seed; an empirical-bridge annotation attaching a measurement error to a substrate observable is licensed label (vii) when it meets criterion (vii), the error record itself being classified by its own fields; and a
-confidence level recorded as the threshold predicate of a threshold annotation
-with no other field besides its typing, target and label fields, all of whose
-read records satisfy (R1), is an activation-threshold refinement. A normalization predicate with no free variable, such as the
+update-vs-quotient descent witness.
+
+The following four statements hold:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a stochastic transition record carrying a certified row law, with no assertion
+    fields beyond the named fields of its covered \(P_4\) seed, has \(P_4\)-form
+    whether or not attachment data are present. Relative to a fixed well-formed
+    \(\Dec{D}\), it satisfies criterion (i) if that criterion holds, and criterion
+    (v) otherwise;
+  \item an uncertainty record with provenance and replay data
+    has \(P_6\)-form when each of its predicate, comparison, invariant, law or claim
+    fields is required for, or an input to, a \(W_6\) check, or is a named field of
+    its seed;
+  \item an empirical-bridge annotation attaching a measurement error to a substrate observable is licensed label (vii) when it meets criterion (vii), the error record itself being classified by its own fields; and
+  \item a
+    confidence level recorded as the threshold predicate of a threshold annotation
+    with no other field besides its typing, target and label fields is an
+    activation-threshold refinement when the annotation targets a cluster named
+    for an active projection, the predicate reads at least one record, and every
+    record whose values it reads is listed in the annotation's target field and
+    satisfies (R1).
+\end{itemize}
+
+A normalization predicate with no free variable, such as the
 one in \(D_{\mathrm{norm}}\) of Remark~\ref{rem:recognition-open}, is not a
 \Ptwo{} seed merely because it states that finitely many weights sum to
 one. That remark shows that this
 specified predicate receives label (x), and discusses conservation laws and
 emergent obstructions separately.
+
 A record of \(P_i\)-form satisfies alternative (R1) of
 Definition~\ref{def:recognition-hypothesis}, the threshold and bridge forms below
-satisfy (R2), and the outside-domain forms satisfy (R5); the propositions below
+satisfy (R2), and the outside-domain forms satisfy (R5). The propositions below
 are thus the cases, for these three classes, of the pointwise clause of
 Theorem~\ref{thm:upper-bound-classification}, and assume nothing about the other
 features of \(D\).
 
 \begin{proposition}[Closure of probability and uncertainty]\label{prop:probability-closure}
-\textup{(a)} Every kind residual (Definition~\ref{def:residual-scheme}), in particular every probability or uncertainty feature, of a description
-\(D \in \FATCD{}\) whose content takes one of the recognized forms below,
-where a form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
+\textup{(a)} Let \(D \in \FATCD{}\). Relative to every well-formed decomposition record \(\Dec{D}\), every kind residual of \(D\) (Definition~\ref{def:residual-scheme}) whose content takes one of the recognized forms below is licensed at least one label among (i)--(ix) under the residual scheme, as detailed below.
+In particular, this applies to every probability or uncertainty feature whose content takes one of those forms.
+A form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
 requires the feature to have \(P_i\)-form (paragraph \emph{The \(P_i\)-form}
-before Proposition~\ref{prop:probability-closure}),
-is licensed, relative to every well-formed decomposition record \(\Dec{D}\), at least one of the labels of
+before Proposition~\ref{prop:probability-closure}).
+The recognized forms and their classification are as follows:
 \begin{itemize}[topsep=2pt,itemsep=1pt]
   \item \(P_2\)-aligned content, label (i) or (v), when the feature has \(P_2\)-form (for
     instance a macro-specification with one free variable and a realization
@@ -281,46 +342,77 @@ is licensed, relative to every well-formed decomposition record \(\Dec{D}\), at 
   \item \(P_6\)-aligned content, label (i) or (v), when the feature has \(P_6\)-form (for
     instance an audited uncertainty-bookkeeping record);
   \item an activation-threshold refinement, when the feature is a threshold
-    annotation targeting a cluster named for an active projection, with a
-    confidence level recorded as its threshold predicate
-    (Definition~\ref{def:threshold-attachment}) as its only field besides
-    typing, target and label, and that predicate reads at least one record, every record whose values it reads is listed in the annotation's target field, and each such record satisfies (R1); relative to a record that names its target cluster for
+    annotation that meets the following five conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item the annotation targets a cluster named for an active projection;
+      \item its only field besides typing, target and label is a
+        confidence level recorded as its threshold predicate
+        (Definition~\ref{def:threshold-attachment});
+      \item that predicate reads at least one record;
+      \item every record whose values that predicate reads is listed in the annotation's target field; and
+      \item each such record satisfies (R1).
+    \end{itemize}
+    Relative to a record that names its target cluster for
     no active projection, the annotation satisfies criterion (ix-b);
   \item an empirical-bridge annotation, when the feature is itself an empirical-bridge annotation identifying an admissible bridge claim (Definitions~\ref{prop:honest-bookkeeping} and~\ref{prop:empirical-bridge}) whose \(\Audit{D}\) entry carries the five items of Definition~\ref{prop:empirical-bridge}, with no fields beyond its typing, targets and that identification;
-  \item an outside-domain structure, label (viii), when an assertion field of the feature uses a declared predicate whose extension \(D\) does not record or quantifies over a sort whose carrier \(D\) does not record, the asserted property is true in some expansion of \(D\) and false in another, and every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries (for instance the \(\mathrm{IsDist}\) presentation of Remark~\ref{rem:recognition-open});
+  \item an outside-domain structure, label (viii), for instance the \(\mathrm{IsDist}\) presentation of Remark~\ref{rem:recognition-open}, when the following three conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item an assertion field of the feature uses a declared predicate whose extension \(D\) does not record or quantifies over a sort whose carrier \(D\) does not record;
+      \item the asserted property is true in some expansion of \(D\) and false in another; and
+      \item every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries;
+    \end{itemize}
   \item label (i), (ii) or (v), as a member of a composite of the foregoing
-    projections, when the feature is one of a finite set of records each of which has the \(P_i\)-form of one of the roles above (so, by the paragraph
-    \emph{The \(P_i\)-form}, it satisfies criterion (i) or (v), and also (ii)
+    projections, when the feature is one of a finite set of records each of which has the \(P_i\)-form of one of the roles above. So, by the paragraph
+    \emph{The \(P_i\)-form}, the feature satisfies criterion (i) or (v). The feature also satisfies criterion (ii)
     when it contributes required fields to two named active clusters and every
-    predicate, comparison, invariant, law or claim field is required for, or an
-    input to the check of, either cluster's witness predicate);
+    predicate, comparison, invariant, law or claim field of the feature is required for, or an
+    input to the check of, either cluster's witness predicate;
   \item unabsorbed role-aligned content, label~(v) of
     Definition~\ref{def:residual-scheme}, when it has \(P_i\)-form but
     criterion (i) does not hold for it, for instance because the cluster lacks
     the attachment data of Definition~\ref{def:threshold-attachment}.
 \end{itemize}
 A content record targeted by such an empirical-bridge annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds.
+
 Each case licenses a label among (i)--(ix) of
 Definition~\ref{def:residual-scheme}, so neither (x) nor (xi) is licensed for
 the feature. Probability or uncertainty content of any of these recognized forms therefore
 requires no seventh role; content of none of these forms is governed by the
 recognition hypothesis (Definition~\ref{def:recognition-hypothesis}).
-\textup{(b)} Let a content record of \(D\) have as its only assertion field the formula \(\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\) over value fields of pairwise distinct declared records \(w_1,\dots,w_n\), none of which is the replaced record, suppose the recorded values \(v(w_k)\) are nonnegative and sum to one (so the recomputed row check is true), and let \(D'\) be the description obtained from \(D\) by replacing that
-feature, with every incoming reference and affected annotation retargeted in a
-type-correct way and with the resulting description \(D'\) in \FATCD{} (in particular, every realization relation still lists exactly the members of its candidate class at which its target's formula is true in \(D'\)), by a transition record \(K:\{*\}\to\mathrm{Dist}(\{w_1,\dots,w_n\})\) (here \(K\) is a transition record, not a candidate class)
-whose declared source is an object record \(\{*\}\) listing a declared state
-record \(*\), whose declared target is \(\mathrm{Dist}(X)\) for an object record
-\(X\) listing \(w_1,\dots,w_n\), recorded by a codomain reference to \(X\) and a
-datum field marking the codomain as distribution-valued (paragraph
-\emph{Laws}), whose unique row is the list of terms
-\(v(w_1),\dots,v(w_n)\), and whose law certificate is
-\((\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1,\mathrm{true})\); the records
+
+\textup{(b)} Assume all three of the following:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item A content record of \(D\) has as its only assertion field the formula
+    \[\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\]
+    over value fields of pairwise distinct declared records \(w_1,\dots,w_n\), none of which is the replaced record.
+  \item The recorded values \(v(w_k)\) are nonnegative and sum to one, so the recomputed row check is true.
+  \item The description \(D'\) is obtained from \(D\) by replacing that
+    feature by a transition record \(K:\{*\}\to\mathrm{Dist}(\{w_1,\dots,w_n\})\) (here \(K\) is a transition record, not a candidate class).
+    The replacement is made with every incoming reference and affected annotation retargeted in a
+    type-correct way and with the resulting description \(D'\) in \FATCD{}.
+    In particular, every realization relation still lists exactly the members of its candidate class at which its target's formula is true in \(D'\).
+    The transition record \(K\) satisfies the following four conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item its declared source is an object record \(\{*\}\) listing a declared state
+    record \(*\);
+  \item its declared target is \(\mathrm{Dist}(X)\) for an object record
+    \(X\) listing \(w_1,\dots,w_n\), recorded by a codomain reference to \(X\) and a
+    datum field marking the codomain as distribution-valued (paragraph
+    \emph{Laws});
+  \item its unique row is the list of terms
+    \(v(w_1),\dots,v(w_n)\); and
+  \item its law certificate is
+    \((\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1,\mathrm{true})\).
+\end{itemize}
+The records
 \(*\), \(\{*\}\) and \(X\) are added to \(D'\).
-Then \(K\) is a covered \Pfour{} seed of \(D'\) and has \(P_4\)-form, so
-relative to every well-formed decomposition record of \(D'\) it is licensed
-label (i) or (v), and neither (x) nor (xi) (its only assertion field is the
+\end{itemize}
+
+Then \(K\) is a covered \Pfour{} seed of \(D'\) and has \(P_4\)-form. So,
+relative to every well-formed decomposition record of \(D'\), it is licensed
+label (i) or (v), and neither (x) nor (xi). Indeed, its only assertion field is the
 law certificate, a named seed field of clause (4), so \(K\) has \(P_4\)-form by
-the second branch of the paragraph \emph{The \(P_i\)-form}); the added records \(*\),
+the second branch of the paragraph \emph{The \(P_i\)-form}. The added records \(*\),
 \(\{*\}\) and \(X\) have no assertion field and satisfy (R1) or (R3). The \(w_i\) and their values are
 unchanged, source and target declarations are added, and the claim and audit
 annotations of the replaced feature are retargeted to the row-law check of
@@ -336,43 +428,53 @@ proposition. Such a record satisfies criterion (i) when that criterion holds and
 criterion (v) otherwise. Composite forms are determined record by record;
 criterion (ii) applies under the two-cluster condition of the paragraph
 \emph{The \(P_i\)-form}. We case on the content of \(r\).
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item If the probabilistic content is a macro specification or a
+    representability or non-representability condition on a description that
+    contributes a required field to a cluster satisfying \(W_2\), with its
+    realization relation and certificate, then it supplies the \Ptwo{}
+    witness, so it has \(P_2\)-form and receives label (i) or (v) (paragraph
+    \emph{The \(P_i\)-form}).
+  \item If instead the content is a stochastic transition,
+    regime, or staged structure carrying a valid stage, order, transition,
+    or refinement law and has \(P_4\)-form, then it receives label (i) or (v). The
+    row law of a kernel is such a law, as in the example before this proposition.
+    A normalization assertion that is not required for \(W_4\) is carried by a
+    separate predicate record, classified in its own right
+    (Remark~\ref{rem:recognition-open}).
+  \item If the content is an audited record of uncertainty
+    bookkeeping --- event reference, provenance, replay or check structure
+    --- it has \(P_6\)-form. A \(P_6\)-form record receives (i) when its named
+    active cluster carries the certified trace check and honest audit required by
+    \(W_6\); a covered seed without that full witness receives (v).
+  \item Suppose the
+    feature is a threshold annotation of a cluster named for an active projection
+    whose only field besides typing, target and label is a threshold predicate recording a confidence level
+    that decides when the projection is attempted. Suppose also that that predicate reads at least one record, every record whose values it reads is listed in the annotation's target field, and each such record satisfies (R1). Then the annotation adds no role content and receives
+    label (v-b): it is an activation-threshold
+    refinement.
 
-If the probabilistic content is a macro specification or a
-representability or non-representability condition on a description that
-contributes a required field to a cluster satisfying \(W_2\), with its
-realization relation and certificate, then it supplies the \Ptwo{}
-witness, so it has \(P_2\)-form and receives label (i) or (v) (paragraph
-\emph{The \(P_i\)-form}). If instead the content is a stochastic transition,
-regime, or staged structure carrying a valid stage, order, transition,
-or refinement law and has \(P_4\)-form, then it receives label (i) or (v); the
-row law of a kernel is such a law, as in the example before this proposition,
-and a normalization assertion that is not required for \(W_4\) is carried by a
-separate predicate record, classified in its own right
-(Remark~\ref{rem:recognition-open}). If the content is an audited record of uncertainty
-bookkeeping --- event reference, provenance, replay or check structure
---- it has \(P_6\)-form. A \(P_6\)-form record receives (i) when its named
-active cluster carries the certified trace check and honest audit required by
-\(W_6\); a covered seed without that full witness receives (v). If the
-feature is a threshold annotation of a cluster named for an active projection
-whose only field besides typing, target and label is a threshold predicate recording a confidence level
-that decides when the projection is attempted, and that predicate reads at least one record, every record whose values it reads is listed in the annotation's target field, and each such record satisfies (R1), then it adds no role content and receives
-label (v-b): it is an activation-threshold
-refinement. Relative to a record that names its target cluster for no active projection,
-the annotation is a structural annotation whose fields are its typing, target
-and threshold predicate, with no independent role-theoretic assertion, and
-(v), (vi) and (vii) do not apply, so it satisfies criterion (ix-b). If it is an empirical-bridge annotation whose bridge claim is admissible and has an audit
-entry with the five items of Definition~\ref{prop:empirical-bridge}, and with
-no fields beyond its typing, targets and that identification, it
-receives (vii). A content record targeted by such an annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds. Finally, if several role aspects occur together, take their finite
-record set \(R_f\). By the composite-form hypothesis each member has
-its component role's \(P_i\)-form, so it satisfies criterion (i) or (v), and
-also (ii) under the two-cluster condition stated there;
-the set has the composite reading of those classifications. These are the recognized forms of probability and uncertainty content, and
+    Relative to a record that names its target cluster for no active projection,
+    the annotation is a structural annotation whose fields are its typing, target
+    and threshold predicate, with no independent role-theoretic assertion, and
+    (v), (vi) and (vii) do not apply, so it satisfies criterion (ix-b).
+  \item If it is an empirical-bridge annotation whose bridge claim is admissible and has an audit
+    entry with the five items of Definition~\ref{prop:empirical-bridge}, and with
+    no fields beyond its typing, targets and that identification, it
+    receives (vii). A content record targeted by such an annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds.
+  \item Finally, if several role aspects occur together, take their finite
+    record set \(R_f\). By the composite-form hypothesis each member has
+    its component role's \(P_i\)-form, so it satisfies criterion (i) or (v), and
+    also (ii) under the two-cluster condition stated there;
+    the set has the composite reading of those classifications.
+\end{itemize}
+These are the recognized forms of probability and uncertainty content, and
 each reduces to the six roles as stated. A probability feature whose content
 has none of these forms is not classified by this proposition. In particular,
 the bare normalization predicate of Remark~\ref{rem:recognition-open} receives
 label (x); other such constraints must be checked against the recognition
 alternatives of Definition~\ref{def:recognition-hypothesis}.
+
 A feature whose probabilistic content lies outside the covered scope is classified as an outside-domain structure by Definition~\ref{def:residual-scheme}, not absorbed by default: in the outside-domain case, the asserted property is true in some expansion of \(D\) and false in another, and together with the stated condition on the remaining assertion fields this satisfies criterion (viii). The
 closure is therefore scoped, as stated.
 
@@ -389,13 +491,13 @@ clause; the argument uses only the row of \(K\) and its law certificate.
 \end{proof}
 
 \begin{proposition}[Closure of residual causality]\label{prop:causality-closure}
-Every kind residual (Definition~\ref{def:residual-scheme}), in particular every residual-causality feature, of a description
-\(D \in \FATCD{}\) whose content takes one of the recognized forms below,
-where a form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
+Let \(D \in \FATCD{}\). Relative to every well-formed
+decomposition record \(\Dec{D}\), every kind residual of \(D\) (Definition~\ref{def:residual-scheme}) whose content takes one of the recognized forms below is licensed at least one label among (i)--(ix) under the residual scheme, as detailed below.
+In particular, this applies to every residual-causality feature whose content takes one of those forms.
+A form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
 requires the feature to have \(P_i\)-form (paragraph \emph{The \(P_i\)-form}
-before Proposition~\ref{prop:probability-closure}),
-is licensed under the residual scheme, relative to every well-formed
-decomposition record \(\Dec{D}\), at least one of the labels of
+before Proposition~\ref{prop:probability-closure}).
+The recognized forms and their classification are as follows:
 \begin{itemize}[topsep=2pt,itemsep=1pt]
   \item \(P_4\)-aligned content, label (i) or (v), as the primary classification when the
     feature has \(P_4\)-form (for instance a directed transition or
@@ -407,12 +509,17 @@ decomposition record \(\Dec{D}\), at least one of the labels of
   \item label (i), (ii) or (v), as a member of a composite of \Pfour{} and
     \Psix{}, when directed dependence and provenance audit are carried by a
     finite set of records containing the feature, each of which has
-    \(P_4\)-form or \(P_6\)-form (so it satisfies criterion (i) or (v), and also (ii)
+    \(P_4\)-form or \(P_6\)-form. So the feature satisfies criterion (i) or (v). The feature also satisfies criterion (ii)
     when it contributes required fields to two named active clusters and every
-    predicate, comparison, invariant, law or claim field is required for, or an
-    input to the check of, either cluster's witness predicate);
-  \item an outside-domain structure, when an assertion field of the feature (for instance a
-    metaphysical-causation assertion) uses a declared predicate whose extension \(D\) does not record, the asserted property is true in some expansion of \(D\) and false in another, and every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries;
+    predicate, comparison, invariant, law or claim field of the feature is required for, or an
+    input to the check of, either cluster's witness predicate;
+  \item an outside-domain structure, when the following three conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item an assertion field of the feature (for instance a
+        metaphysical-causation assertion) uses a declared predicate whose extension \(D\) does not record;
+      \item the asserted property is true in some expansion of \(D\) and false in another; and
+      \item every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries;
+    \end{itemize}
   \item unabsorbed role-aligned content, label~(v) of
     Definition~\ref{def:residual-scheme}, when it has \(P_i\)-form but
     criterion (i) does not hold for it, for instance because the cluster lacks
@@ -425,8 +532,10 @@ the feature. For these recognized forms, the covered content requires no
 seventh role; the outside-domain case receives label (viii) without a claim
 about roles beyond the covered scope. None of these classifications uses the
 recognition hypothesis (Definition~\ref{def:recognition-hypothesis}); content
-of none of these forms is governed by it. An interventional mechanism is covered
-when recorded as a law-bearing transition or refinement record of \(P_4\)-form, for instance one whose only assertion field is its law certificate (first bullet); a further assertion field serving no witness can leave it licensed only (x); a
+of none of these forms is governed by it.
+
+An interventional mechanism is covered
+when recorded as a law-bearing transition or refinement record of \(P_4\)-form, for instance one whose only assertion field is its law certificate (first bullet). A further assertion field serving no witness can leave it licensed only (x). A
 counterfactual assertion is covered only when it takes one of the listed forms,
 and otherwise falls under the recognition hypothesis.
 \end{proposition}
@@ -443,38 +552,53 @@ Role-aligned and composite forms are labelled as in the paragraph
 \emph{The \(P_i\)-form} before Proposition~\ref{prop:probability-closure}: each
 record receives (i) or (v), and (ii) under the two-cluster condition stated
 there.
-
-If \(r\) has \(P_4\)-form as a directed transition, refinement, or
-staged-dependence law, it receives label (i) or (v) by the paragraph
-\emph{The \(P_i\)-form}; this is the primary classification. The record
-kind and its law alone do not establish the assertion-field guard
-defining \(P_4\)-form. One case in which directedness routes elsewhere is when \(r\) is
-specifically a route/coherence comparison between generated
-same-source, same-target routes carrying a non-reducibility certificate of
-either alternative in the \(W_3\) row; only then does it supply the \Pthree{}
-witness, have \(P_3\)-form and receive label (i) or (v). We must not assign a
-generic causal arrow to \Pthree{}, since by the alignment rules a
-generic transition is not a route comparison of the \Pthree{} type. If
-\(r\) is instead a provenance or dependency audit --- event reference
-with a provenance or trace record --- it has \(P_6\)-form. A \(P_6\)-form
-record receives (i) when its named active cluster carries the certified trace
-check and honest audit required by \(W_6\); a covered seed without that full
-witness receives (v). When directed dependence and provenance audit occur together, take
-their finite record set \(R_f\). Its \(P_4\)-form and \(P_6\)-form
-members are licensed (i) or (v) individually by their \(P_i\)-form; together they have
-the stated composite reading.
-Finally, if \(r\) records a metaphysical-causation assertion whose declared
-predicate has no recorded extension in \(D\), its truth is not certified by
-the finite checks of \(D\). In the outside-domain case, the asserted property is true in some
-expansion of \(D\) and false in another. Together with the stated
-condition on the remaining assertion fields, this satisfies
-criterion (viii).
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item If \(r\) has \(P_4\)-form as a directed transition, refinement, or
+    staged-dependence law, it receives label (i) or (v) by the paragraph
+    \emph{The \(P_i\)-form}; this is the primary classification. The record
+    kind and its law alone do not establish the assertion-field guard
+    defining \(P_4\)-form.
+  \item One case in which directedness routes elsewhere is when \(r\) is
+    specifically a route/coherence comparison between generated
+    same-source, same-target routes carrying a non-reducibility certificate of
+    either alternative in the \(W_3\) row; only then does it supply the \Pthree{}
+    witness, have \(P_3\)-form and receive label (i) or (v). We must not assign a
+    generic causal arrow to \Pthree{}, since by the alignment rules a
+    generic transition is not a route comparison of the \Pthree{} type.
+  \item If
+    \(r\) is instead a provenance or dependency audit --- event reference
+    with a provenance or trace record --- it has \(P_6\)-form. A \(P_6\)-form
+    record receives (i) when its named active cluster carries the certified trace
+    check and honest audit required by \(W_6\); a covered seed without that full
+    witness receives (v).
+  \item When directed dependence and provenance audit occur together, take
+    their finite record set \(R_f\). Its \(P_4\)-form and \(P_6\)-form
+    members are licensed (i) or (v) individually by their \(P_i\)-form; together they have
+    the stated composite reading.
+  \item Finally, if \(r\) records a metaphysical-causation assertion whose declared
+    predicate has no recorded extension in \(D\), its truth is not certified by
+    the finite checks of \(D\). In the outside-domain case, the asserted property is true in some
+    expansion of \(D\) and false in another. Together with the stated
+    condition on the remaining assertion fields, this satisfies
+    criterion (viii).
+\end{itemize}
 
 Classification as a \Pfive{} projection is not available here: by
 Proposition~\ref{prop:alignment-rules} a \Pfive{} projection requires a
 quotient relation and packaging map, and a causal feature carrying no
 quotient packaging supplies none; the directedness of a causal chain is
 not packaging data. Hence the \Pfive{}-inadmissibility caveat holds.
+Causal abstraction can relate low-level and high-level assignments by a map and
+compare interventions across the two
+models~\citep{Rubenstein2017CausalConsistency,BeckersHalpern2019}. Causal feature
+learning can construct macro-variables from partitions of
+micro-states~\citep{Chalupka2017CFL}. If an abstraction is presented in \(D\) by a
+quotient relation and a packaging map, those records are assessed under the usual
+label criteria. An active \Pfive{} projection requires the full \(W_5\) witness
+and its attachments. The preceding cases classify causal features in their stated
+forms. The inadmissibility caveat applies to a proposed \Pfive{} cluster that lacks
+quotient packaging.
+
 The cases above are the recognized forms of residual-causality content; a
 causality feature whose content is of none of these forms is not classified here
 and falls under the recognition hypothesis
@@ -483,38 +607,57 @@ scope-free claim.
 \end{proof}
 
 \begin{proposition}[Closure of residual agency]\label{prop:agency-closure}
-Every kind residual (Definition~\ref{def:residual-scheme}), in particular every residual-agency feature, of a description
-\(D \in \FATCD{}\) whose content takes one of the recognized forms below,
-where a form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
+Let \(D \in \FATCD{}\). Relative to every well-formed
+decomposition record \(\Dec{D}\), every kind residual of \(D\) (Definition~\ref{def:residual-scheme}) whose content takes one of the recognized forms below is licensed at least one label among (i)--(ix) under the residual scheme, as detailed below.
+In particular, this applies to every residual-agency feature whose content takes one of those forms.
+A form naming a \(P_i\) projection or unabsorbed \(P_i\)-aligned content
 requires the feature to have \(P_i\)-form (paragraph \emph{The \(P_i\)-form}
-before Proposition~\ref{prop:probability-closure}),
-is licensed under the residual scheme, relative to every well-formed
-decomposition record \(\Dec{D}\), at least one of the labels of
+before Proposition~\ref{prop:probability-closure}).
+The recognized forms and their classification are as follows:
 \begin{itemize}[topsep=2pt,itemsep=1pt]
   \item label (i), as a constituent of an active \Ptwo{}, \Pfour{} or \Psix{}
     projection, when the feature has the
-    corresponding \(P_i\)-form and \(\Dec{D}\) names, for an active \(P_i\) projection, the cluster \(C\) of the paragraph \emph{The \(P_i\)-form} (for the seed branch of that paragraph, any named cluster containing the feature);
+    corresponding \(P_i\)-form and \(\Dec{D}\) names, for an active \(P_i\) projection, the cluster \(C\) of the paragraph \emph{The \(P_i\)-form}. For the seed branch of that paragraph, \(C\) may be any cluster containing the feature that \(\Dec{D}\) names for an active \(P_i\) projection;
   \item label (i), (ii) or (v), as a member of a composite of \Ptwo{},
-    \Pfour{}, and \Psix{}, when the feature is one of an objective or
-    specification record of \(P_2\)-form, a
-    transition, regime, or staged selection record of \(P_4\)-form, and an
-    audited decision-provenance record of \(P_6\)-form, each licensed (i) or (v) by its
-    \(P_i\)-form;
+    \Pfour{}, and \Psix{}, when the feature is one of the following three records, each licensed (i) or (v) by its
+    \(P_i\)-form:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item an objective or
+        specification record of \(P_2\)-form;
+      \item a
+        transition, regime, or staged selection record of \(P_4\)-form; and
+      \item an
+        audited decision-provenance record of \(P_6\)-form;
+    \end{itemize}
   \item an empirical-bridge annotation, when the feature is itself an empirical-bridge annotation identifying an admissible bridge claim (Definitions~\ref{prop:honest-bookkeeping} and~\ref{prop:empirical-bridge}) whose \(\Audit{D}\) entry carries the five items of Definition~\ref{prop:empirical-bridge}, with no fields beyond its typing, targets and that identification;
-  \item an outside-domain structure, when a proposed irreducible intentional
-    or teleological predicate has no recorded extension in \(D\), the asserted property is true in some expansion of \(D\) and false in another, and every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries;
+  \item an outside-domain structure, when the following three conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item a proposed irreducible intentional
+        or teleological predicate has no recorded extension in \(D\);
+      \item the asserted property is true in some expansion of \(D\) and false in another; and
+      \item every other assertion field of that record either also meets the outside-scope condition or is required for \(W_i\) at a cluster aligned with \(P_i\), an input to its check at such a cluster, or named in a seed clause that the record carries;
+    \end{itemize}
   \item unabsorbed role-aligned content, label~(v) of
     Definition~\ref{def:residual-scheme}, when it has \(P_i\)-form but
     criterion (i) does not hold for it, for instance because the cluster lacks
     the attachment data of Definition~\ref{def:threshold-attachment}.
 \end{itemize}
 A content record targeted by such an empirical-bridge annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds.
-An update map receives (i) when it lies in a named active \(W_1\) cluster and
-its assertion fields meet criterion (i); otherwise it receives (v) when it
-carries a covered \Pone{} seed whose clause names each of its predicate,
-comparison, invariant, law or claim fields, or belongs to a failed \(W_1\)
-offer each of whose such fields is an input to the recorded check; and (ix-c)
-when it supplies no witness field and has no such field; an update map of none of these three forms must be tested against the other recognized forms of this proposition; only when none applies is it not classified here and left to the recognition hypothesis. Each case licenses a label among (i)--(ix) of
+
+An update map receives the following labels:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item (i) when it lies in a named active \(W_1\) cluster and
+    its assertion fields meet criterion (i);
+  \item (v) otherwise, when it
+    carries a covered \Pone{} seed whose clause names each of its predicate,
+    comparison, invariant, law or claim fields, or belongs to a failed \(W_1\)
+    offer each of whose such fields is an input to the recorded check; and
+  \item (ix-c)
+    when it supplies no witness field and has no such field.
+\end{itemize}
+An update map of none of these three forms must be tested against the other recognized forms of this proposition. Only when none applies is it not classified here and left to the recognition hypothesis.
+
+Each case licenses a label among (i)--(ix) of
 Definition~\ref{def:residual-scheme}, so neither (x) nor (xi) is licensed for
 the feature. For these recognized forms, the
 covered content requires no seventh role; the outside-domain case receives
@@ -536,25 +679,29 @@ witnesses or asserts more. Role-aligned and composite forms are labelled as in t
 \emph{The \(P_i\)-form} before Proposition~\ref{prop:probability-closure}: each
 record receives (i) or (v), and (ii) under the two-cluster condition stated
 there.
-
-If \(r\) has just one of the stated \(P_2\)-, \(P_4\)- or \(P_6\)-forms and
-receives (i), criterion (i) supplies its named active cluster, \(W_i\)
-witness and attachments; hence it is the corresponding single-role
-projection. In the composite case, take the finite record set \(R_f\) carrying
-the objective or specification, staged selection, and decision
-provenance. By the stated \(P_2\)-, \(P_4\)- and \(P_6\)-form
-hypotheses, each member receives (i), (ii) or (v) individually.
-Together those records have the asserted composite reading. If instead \(r\) is an empirical-bridge annotation whose bridge claim is admissible and has an
-audit entry with the five items of Definition~\ref{prop:empirical-bridge}, and with
-no fields beyond its typing, targets and that identification, it
-receives (vii). A content record targeted by such an annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds. If \(r\) records a
-proposed irreducible intentional or teleological predicate whose extension
-\(D\) does not record, its truth cannot be checked over \(D\). In the outside-domain case, the asserted property is true in some
-expansion of \(D\) and false in another. Together with the stated
-condition on the remaining assertion fields, this satisfies
-criterion (viii). A finite audited intentional-content claim with a recorded
-predicate extension and no recognized six-role disposition remains subject to
-the recognition hypothesis.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item If \(r\) has just one of the stated \(P_2\)-, \(P_4\)- or \(P_6\)-forms and
+    receives (i), criterion (i) supplies its named active cluster, \(W_i\)
+    witness and attachments; hence it is the corresponding single-role
+    projection.
+  \item In the composite case, take the finite record set \(R_f\) carrying
+    the objective or specification, staged selection, and decision
+    provenance. By the stated \(P_2\)-, \(P_4\)- and \(P_6\)-form
+    hypotheses, each member receives (i), (ii) or (v) individually.
+    Together those records have the asserted composite reading.
+  \item If instead \(r\) is an empirical-bridge annotation whose bridge claim is admissible and has an
+    audit entry with the five items of Definition~\ref{prop:empirical-bridge}, and with
+    no fields beyond its typing, targets and that identification, it
+    receives (vii). A content record targeted by such an annotation is not thereby classified; it is classified by its own fields and is licensed label (ix-c) exactly when either branch of that criterion holds.
+  \item If \(r\) records a
+    proposed irreducible intentional or teleological predicate whose extension
+    \(D\) does not record, its truth cannot be checked over \(D\). In the outside-domain case, the asserted property is true in some
+    expansion of \(D\) and false in another. Together with the stated
+    condition on the remaining assertion fields, this satisfies
+    criterion (viii). A finite audited intentional-content claim with a recorded
+    predicate extension and no recognized six-role disposition remains subject to
+    the recognition hypothesis.
+\end{itemize}
 
 Classification as a \Pone{} projection is not available here merely
 because agency selects an update: by
@@ -562,14 +709,23 @@ Proposition~\ref{prop:alignment-rules} a \Pone{} projection requires a
 selected update together with source and target relation records of declared use quotient and an
 explicit descent-compatibility, descent-obstruction, or
 update-vs-quotient mismatch witness. A selection event carrying no such
-witness supplies no \Pone{} witness. Its update map receives (i) when it lies
-in a named active \(W_1\) cluster and its assertion fields meet criterion (i);
-otherwise it receives (v) when it carries a covered \Pone{} seed whose clause
-names each of its predicate, comparison, invariant, law or claim fields, or
-belongs to a failed \(W_1\) offer each of whose such fields is an input to the
-recorded check; and (ix-c) when it supplies no witness field and has no such
-field. It has \(P_4\)-form only when recorded as a
-law-bearing transition record. This is the stated \Pone{} caveat. The cases
+witness supplies no \Pone{} witness.
+
+Its update map receives the following labels:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item (i) when it lies
+    in a named active \(W_1\) cluster and its assertion fields meet criterion (i);
+  \item (v) otherwise, when it carries a covered \Pone{} seed whose clause
+    names each of its predicate, comparison, invariant, law or claim fields, or
+    belongs to a failed \(W_1\) offer each of whose such fields is an input to the
+    recorded check; and
+  \item (ix-c) when it supplies no witness field and has no such
+    field.
+\end{itemize}
+It has \(P_4\)-form only when recorded as a
+law-bearing transition record. This is the stated \Pone{} caveat.
+
+The cases
 above are the recognized forms of residual-agency content; content of none of
 these forms falls under the recognition hypothesis
 (Definition~\ref{def:recognition-hypothesis}). The closure is scoped and asserts
@@ -585,12 +741,14 @@ Definition~\ref{def:residual-scheme}, not absorbed into a primitive role
 by default. Each named form is checked against its label criterion directly, without
 requiring recognition of every feature of \(D\); the propositions give the
 applicable label criterion for each named form and state when \Pfive{} and
-\Pone{} projections are unavailable. Each recognized form in
+\Pone{} projections are unavailable.
+
+Each recognized form in
 Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure} is
 alternative (R1), (R2), (R3) or (R5) of Definition~\ref{def:recognition-hypothesis}:
 each individual record in a recognized form satisfies (R1), (R2), (R3) or (R5), and
-composite forms are assessed member by member; the propositions verify those alternatives for
-the listed forms, and add that a \Pfive{} reading (causality) or a \Pone{}
+composite forms are assessed member by member. The propositions verify those alternatives for
+the listed forms. They add that a \Pfive{} reading (causality) or a \Pone{}
 reading (agency) is unavailable without quotient-packaging or descent data.
 \end{remark}
 
@@ -605,94 +763,184 @@ matching does not depend on the chosen decomposition record.
 
 The hypothesis below is imposed on three sets: the kind residuals of Definition~\ref{def:residual-scheme} (content records and structural annotations, whose role reading is not fixed by their kind), all bookkeeping annotations, and the set \(\Residual{D}\) of each well-formed decomposition record (Definition~\ref{def:decomposition-record}). Stated for every record, it
 does not depend on a choice among them. Since \(\Residual{D}\) consists of kind
-residuals and bookkeeping annotations, the third clause below follows from the first two: \(D\) satisfies the recognition
+residuals and bookkeeping annotations, the third clause below follows from the first two. Thus \(D\) satisfies the recognition
 hypothesis if and only if every kind residual and every bookkeeping annotation of
-\(D\) is recognized, a condition that refers to no decomposition
+\(D\) is recognized. This condition refers to no decomposition
 record.
 
 \begin{definition}[Recognition hypothesis]\label{def:recognition-hypothesis}
-Terms used below: \emph{aligned}, \emph{contributes a required field},
-\emph{required for}, \emph{input to the check}, \emph{declared operation},
-\emph{independent assertion} and \emph{outside the covered scope} are defined in
-the paragraph \emph{Terms used in the label criteria} after
-Definition~\ref{def:residual-scheme}; \emph{covered seed}, \emph{named seed
-field} and \emph{failed offer} in Definition~\ref{def:channel-status};
-\emph{honestly recorded} (of an offer: its audit is honest,
-Definition~\ref{def:audited}(b),(d)).
+The terms used below are defined as follows:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \emph{aligned}, \emph{contributes a required field},
+    \emph{required for}, \emph{input to the check}, \emph{declared operation},
+    \emph{independent assertion} and \emph{outside the covered scope} are defined in
+    the paragraph \emph{Terms used in the label criteria} after
+    Definition~\ref{def:residual-scheme};
+  \item \emph{covered seed}, \emph{named seed
+    field} and \emph{failed offer} are defined in Definition~\ref{def:channel-status}; and
+  \item \emph{honestly recorded} is said of an offer and means that its audit is honest
+    (Definition~\ref{def:audited}(b),(d)).
+\end{itemize}
+
 The \emph{closure content} of a feature \(r\) is the finite induced
 subdescription consisting of \(r\), its fields, and all declared records
 reached by following its references in \(D\) or read by its formula-valued fields; it is used in
 Remark~\ref{rem:recognition-open} (paragraph \emph{Verification}). The alternatives below are evaluated in the
 whole of \(D\), and a reference makes data available for checking without by
-itself certifying a role witness. A description \(D \in \FATCD{}\)
-satisfies the \emph{recognition hypothesis} when every kind residual \(r\)
-of \(D\) (Definition~\ref{def:residual-scheme}), every bookkeeping annotation \(r\) of \(D\) (whether or not a decomposition record assigns it to a channel), and every
-element \(r\) of \(\Residual{D}\) for every well-formed decomposition record
-of \(D\) (Definition~\ref{def:decomposition-record}), is \emph{recognized}, that is,
+itself certifying a role witness.
+
+A description \(D \in \FATCD{}\)
+satisfies the \emph{recognition hypothesis} when each of the following is recognized:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item every kind residual \(r\)
+    of \(D\) (Definition~\ref{def:residual-scheme});
+  \item every bookkeeping annotation \(r\) of \(D\) (whether or not a decomposition record assigns it to a channel); and
+  \item every
+    element \(r\) of \(\Residual{D}\) for every well-formed decomposition record
+    of \(D\) (Definition~\ref{def:decomposition-record}).
+\end{itemize}
+Here \(r\) is \emph{recognized} when it
 satisfies at least one of the following:
 \begin{enumerate}[label=(R\arabic*),topsep=2pt,itemsep=1pt]
-  \item (first branch) \(r\) itself contributes a required field to a finite cluster aligned
-    with one of the six witness types of the \emph{Witness types} table of Section~\ref{sec:primitive-role-architecture},
-    or itself carries a covered seed for one of them
-    (Definition~\ref{def:channel-status}), and every predicate, comparison, invariant, law or claim field \(\varphi\) of \(r\) is, for some index \(i_\varphi\) and some finite cluster \(C_\varphi\ni r\) aligned with \(P_{i_\varphi}\), required for \(W_{i_\varphi}\) at \(C_\varphi\) or an input to its check, or is named in a seed clause that \(r\) carries (so \(r\) carries no assertion beyond these fields; content beyond them must be recorded in a separate declared content record, which is classified on its own); or (failed-offer branch)
-    \(r\) is a member of the cluster of an honestly recorded failed offer for
-    some \(P_i\), and each of its predicate, comparison, invariant, law or claim
-    fields is an input to the recorded check of \(W_i\) on that cluster; merely
-    referencing a witness cluster does not suffice;
+  \item The first branch or the failed-offer branch holds:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item (first branch) both of the following conditions hold:
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item \(r\) itself contributes a required field to a finite cluster aligned
+            with one of the six witness types of the \emph{Witness types} table of Section~\ref{sec:primitive-role-architecture},
+            or itself carries a covered seed for one of them
+            (Definition~\ref{def:channel-status}); and
+          \item every predicate, comparison, invariant, law or claim field \(\varphi\) of \(r\) is, for some index \(i_\varphi\) and some finite cluster \(C_\varphi\ni r\) aligned with \(P_{i_\varphi}\), required for \(W_{i_\varphi}\) at \(C_\varphi\) or an input to its check, or is named in a seed clause that \(r\) carries.
+        \end{itemize}
+        So \(r\) carries no assertion beyond these fields. Content beyond them must be recorded in a separate declared content record, which is classified on its own.
+      \item (failed-offer branch)
+        \(r\) is a member of the cluster of an honestly recorded failed offer for
+        some \(P_i\), and each of its predicate, comparison, invariant, law or claim
+        fields is an input to the recorded check of \(W_i\) on that cluster.
+    \end{itemize}
+    Merely
+    referencing a witness cluster does not suffice.
   \item \emph{Structural annotations.} \(r\) is one of the six structural annotations of
-    Definition~\ref{def:annotations}; its fields contain only its declared
+    Definition~\ref{def:annotations}. Its fields contain only its declared
     operation, targets, and the finite typing, checking, preserved or
     suppressed data, losses and nonclaims required for that operation, and it
-    makes no independent assertion (both terms as defined after
-    Definition~\ref{def:residual-scheme}); in particular an instrument-visibility
-    annotation whose fields other than its typing and target fields are those
-    required by Definition~\ref{prop:visibility}, a lift annotation whose fields are those
-    required by Definition~\ref{prop:forgetting-lifts}, and an
-    empirical-bridge annotation meeting criterion (vii), whose fields are only
-    its typing, targets and the identification of its bridge claim and five
-    items, satisfy this
+    makes no independent assertion. Both terms are as defined after
+    Definition~\ref{def:residual-scheme}.
+
+    In particular, the following annotations satisfy this
     alternative, provided each of their formula-valued fields meets the
-    condition of the next sentence. A formula-valued field of a structural annotation (a threshold predicate, a preserved or lost invariant) is part of its declared operation only when it reads at least one record, every record whose values it reads is listed in the annotation's target field, and each such record satisfies (R1); otherwise it is an independent assertion, and this alternative fails.
-    \emph{Bookkeeping annotations.} The alternative is also met when \(r\) is one of the seven bookkeeping annotations (for \(D\in\FATCD{}\) every condition below except the last, on field roles, holds automatically by Definitions~\ref{def:finite}--\ref{def:fatcd}) of
-    Definition~\ref{def:annotations}, it is finitely represented, has finite typed fields, and every reference it carries resolves to a declared finite record of \(D\) (Definitions~\ref{def:finite} and~\ref{def:closed}), it is honest if it is an audit annotation, it carries the fields Definition~\ref{def:audited}(g) requires of its kind, and, if it is a claim annotation, it is referred to by an honest audit annotation and satisfies the representation condition (Definition~\ref{def:audited}(e)), and every field of
-    \(r\) other than the statement and hypothesis fields of a claim annotation,
-    the certificate field of an audit annotation and its conclusion field when its conclusion is true in every well-typed interpretation or is represented, in the sense of Definition~\ref{def:annotations}, by fields of the content records named by the claim it audits, and the
-    formula schema of a witness-schema annotation has field role datum or
-    reference; a substantive assertion in a claim statement is represented by
+    condition stated after the list:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item an instrument-visibility
+        annotation whose fields other than its typing and target fields are those
+        required by Definition~\ref{prop:visibility};
+      \item a lift annotation whose fields are those
+        required by Definition~\ref{prop:forgetting-lifts}; and
+      \item an
+        empirical-bridge annotation meeting criterion (vii), whose fields are only
+        its typing, targets and the identification of its bridge claim and five
+        items.
+    \end{itemize}
+
+    A formula-valued field of a structural annotation (a threshold predicate, a preserved or lost invariant) is part of its declared operation only when the following three conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item the field reads at least one record;
+      \item every record whose values the field reads is listed in the annotation's target field; and
+      \item each such record satisfies (R1).
+    \end{itemize}
+    Otherwise the field is an independent assertion, and this alternative fails.
+
+    \emph{Bookkeeping annotations.} The alternative is also met when \(r\) is one of the seven bookkeeping annotations of
+    Definition~\ref{def:annotations} and the following five conditions hold:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item it is finitely represented, has finite typed fields, and every reference it carries resolves to a declared finite record of \(D\) (Definitions~\ref{def:finite} and~\ref{def:closed});
+      \item it is honest if it is an audit annotation;
+      \item it carries the fields Definition~\ref{def:audited}(g) requires of its kind;
+      \item if it is a claim annotation, it is referred to by an honest audit annotation and satisfies the representation condition (Definition~\ref{def:audited}(e)); and
+      \item every field of
+        \(r\) other than those in the following list has field role datum or
+        reference:
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item the statement and hypothesis fields of a claim annotation;
+          \item the certificate field of an audit annotation, and also its conclusion field when the conclusion is true in every well-typed interpretation or is represented, in the sense of Definition~\ref{def:annotations}, by fields of the content records named by the claim it audits; and
+          \item the
+            formula schema of a witness-schema annotation.
+        \end{itemize}
+    \end{itemize}
+    For \(D\in\FATCD{}\), every one of these five conditions except the last, on field roles, holds automatically by Definitions~\ref{def:finite}--\ref{def:fatcd}.
+    A substantive assertion in a claim statement is represented by
     content records (Definition~\ref{def:annotations}), which are assessed
-    under (R1)--(R5);
+    under (R1)--(R5).
   \item \(r\) is role-neutral data without an assertion of its own: \(r\)
     supplies no witness field and has no predicate, comparison, invariant,
     law or claim field. Typical instances are the inputs that a specified field
     of a feature satisfying (R1) uses in checking a required or seed field, and
-    declared objects or states that no role datum uses; also a predicate record supplying no witness field whose only assertion field is a formula with at least one free variable whose truth value is not the same under all assignments respecting the declared sorts of its free variables, using only predicates whose extensions \(D\) records, and quantifying only over sorts whose carriers \(D\) records, each free variable ranging over a record kind or the rational sort, referenced by no claim annotation, and referenced by certificates only through the abbreviation \(s(t)\) of the paragraph \emph{Check language} (a definition, which has no truth value over \(D\));
+    declared objects or states that no role datum uses.
+
+    This alternative is also met by a predicate record that supplies no witness field and satisfies the following three conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item its only assertion field is a formula, and that formula has all three of the following properties:
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item the formula has at least one free variable, and its truth value is not the same under all assignments respecting the declared sorts of its free variables;
+          \item the formula uses only predicates whose extensions \(D\) records, and quantifies only over sorts whose carriers \(D\) records; and
+          \item each free variable of the formula ranges over a record kind or the rational sort;
+        \end{itemize}
+      \item the predicate record is referenced by no claim annotation; and
+      \item the predicate record is referenced by certificates only through the abbreviation \(s(t)\) of the paragraph \emph{Check language} (a definition, which has no truth value over \(D\)).
+    \end{itemize}
   \item \(r\) begins a finite chain \(r=r_0,\ldots,r_n\) of distinct
-    declared records, with \(n\geq1\), such that, for each \(j<n\), a field of \(r_j\) records a checked
-    equality or isomorphism of presentation data with specified fields of
-    \(r_{j+1}\), or a checked level translation to \(r_{j+1}\); and, for each \(j<n\), apart from one comparison field recording the equality, isomorphism or level translation with \(r_{j+1}\), and the datum and reference fields it compares, \(r_j\) has no predicate, comparison, invariant, law or claim field. The terminal \(r_n\) satisfies (R1), (R2), (R3) or
-    (R5). An equality or isomorphism of presentation data (a value-preserving
-    relabelling of datum fields; no structural isomorphism is meant) is a finite
-    bijection \(\beta\), recorded in the comparison field, from specified datum fields that are not term-valued
-    (or the member list of an object record, a reference field) of \(r_j\) to datum fields that are not term-valued (or the member list of an object record, a reference field) of \(r_{j+1}\), with a
-    correct certificate, recorded true, that each recorded value equals that of its \(\beta\)-image;
-    its formula is a conjunction of equalities between record identifiers,
+    declared records, with \(n\geq1\), that satisfies the following three conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item for each \(j<n\), a field of \(r_j\) records a checked
+        equality or isomorphism of presentation data with specified fields of
+        \(r_{j+1}\), or a checked level translation to \(r_{j+1}\);
+      \item for each \(j<n\), apart from one comparison field recording the equality, isomorphism or level translation with \(r_{j+1}\), and the datum and reference fields it compares, \(r_j\) has no predicate, comparison, invariant, law or claim field; and
+      \item the terminal \(r_n\) satisfies (R1), (R2), (R3) or
+        (R5).
+    \end{itemize}
+
+    An equality or isomorphism of presentation data is a finite
+    bijection \(\beta\), recorded in the comparison field, from specified fields of \(r_j\) to fields of \(r_{j+1}\).
+    On each side these are datum fields that are not term-valued or, for an
+    object record, its member-list field (a reference field).
+    Such an equality or isomorphism is a value-preserving
+    relabelling of datum fields; no structural isomorphism is meant.
+    The bijection comes with a
+    correct certificate, recorded true, that each recorded value equals that of its \(\beta\)-image.
+    The formula of this certificate is a conjunction of equalities between record identifiers,
     recorded field values and entries of recorded lists (written with indexing,
-    as in the running example of Section~\ref{sec:fatcd-domain}). A checked level translation from \(r_j\) to \(r_{j+1}\) is a
+    as in the running example of Section~\ref{sec:fatcd-domain}).
+
+    A checked level translation from \(r_j\) to \(r_{j+1}\) is a
     comparison field of \(r_j\) referencing a translation annotation carried
-    in \(\Audit{D}\) whose source and target contexts are levels recorded by level annotations whose target fields list \(r_j\) and \(r_{j+1}\), respectively, together with a finite
-    bijection \(\beta\) of specified datum fields as above and a correct certificate, recorded true,
-    that is such a conjunction of equalities,
-    that each value equals its \(\beta\)-image;
+    in \(\Audit{D}\), together with a finite
+    bijection \(\beta\) of specified datum fields as above and a correct certificate, recorded true.
+    The certificate is such a conjunction of equalities,
+    and it certifies that each value equals its \(\beta\)-image.
+    The source and target contexts of that translation annotation are levels recorded by level annotations whose target fields list \(r_j\) and \(r_{j+1}\), respectively.
   \item \(r\) lies outside the covered scope
-    (Definition~\ref{def:residual-scheme}): a field of \(r\) asserts a property whose check is not finite over the records of \(D\): it quantifies over a declared domain for which \(D\) supplies no finite checking range, or uses a declared predicate whose extension \(D\) does not record, and its truth value is not fixed by the recorded values of \(D\) (it is true in some expansion of \(D\) and false in another, in the sense of the paragraph \emph{Certificates, assertion language and laws} of Section~\ref{sec:primitive-role-architecture}; for a formula with free variables: for some assignment \(\alpha\) of its free variables and two expansions of \(D\) whose carriers contain the values \(\alpha\) gives to variables of unlisted sorts, it is true under \(\alpha\) in one and false under \(\alpha\) in the other). In addition, every other predicate, comparison, invariant, law or claim field of \(r\) either has this property or is required for \(W_i\) at a cluster \(C\) aligned with \(P_i\), an input to the check of \(W_i\) at such a cluster, or named in a seed clause that \(r\) carries; \(r\) is then
+    (Definition~\ref{def:residual-scheme}): a field of \(r\) asserts a property that meets both of the following conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item the property's check is not finite over the records of \(D\): it quantifies over a declared domain for which \(D\) supplies no finite checking range, or uses a declared predicate whose extension \(D\) does not record; and
+      \item the asserted property's truth value is not fixed by the recorded values of \(D\). That is, it is true in some expansion of \(D\) and false in another, in the sense of the paragraph \emph{Certificates, assertion language and laws} of Section~\ref{sec:primitive-role-architecture}. For a formula with free variables: for some assignment \(\alpha\) of its free variables and two expansions of \(D\) whose carriers contain the values \(\alpha\) gives to variables of unlisted sorts, it is true under \(\alpha\) in one and false under \(\alpha\) in the other.
+    \end{itemize}
+
+    In addition, every other predicate, comparison, invariant, law or claim field of \(r\) either asserts a property meeting both conditions above or meets at least one of the following conditions:
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item it is required for \(W_i\) at a cluster \(C\) aligned with \(P_i\);
+      \item it is an input to the check of \(W_i\) at such a cluster; or
+      \item it is named in a seed clause that \(r\) carries.
+    \end{itemize}
+    Then \(r\) is
     recognized as outside-domain structure.
 \end{enumerate}
 For \(D\in\FATCD{}\), every bookkeeping annotation whose fields other than the
 exempt fields listed in the second clause of (R2) are datum or reference fields
 satisfies the
-second clause of (R2); hence, when all bookkeeping annotations of \(D\) have this
+second clause of (R2). Hence, when all bookkeeping annotations of \(D\) have this
 form, \(D\) satisfies the recognition hypothesis if and only if every
 kind residual of \(D\) is recognized.
+
 A feature satisfying (R1) is absorbed under label (i) when a decomposition record
 places it in an active projection under
 Proposition~\ref{prop:alignment-rules}, and is covered under (v) when it
@@ -709,38 +957,61 @@ Theorem~\ref{thm:upper-bound-classification}).
 The recognition hypothesis is an explicit assumption on \(D\), not a consequence
 of the \FATCD{} definitions, and some descriptions in \FATCD{} do not satisfy
 it. The remark establishes five facts, each under the paragraph named:
-\(D_{\mathrm{norm}}\in\FATCD{}\setminus\FATCD_{\mathrm{RH}}\), so
-\(\ScopedExactSix{\FATCD{}}\) fails (\emph{The counterexample},
-\emph{Verification}); a transition-row presentation of the same weights lies
-in \(\FATCD_{\mathrm{RH}}\) (\emph{Repair by a transition row}); every closed
-check-language formula without atomic \(W_j\) formulas has a covered
-\Ptwo{}-seed presentation, given two distinct declared records of one kind (or after adjoining them), whenever the completed description is again in \FATCD{} (\emph{Wrapping a closed formula as a \Ptwo{} seed}; membership can fail when a correct certificate, or a realization relation's target formula, quantifies over all declared records of an adjoined kind);
-membership in \(\FATCD_{\mathrm{RH}}\) depends on presentation (\emph{Scope
-depends on presentation}); and label (xi) is realized by \(D_{\mathrm{scr}}\)
-(\emph{A description passing the screen}). The paragraphs \emph{One record suffices for recognition}, \emph{Other unrecognized assertions} and \emph{Open question} add a one-record failed-offer presentation, further unrecognized forms with the (R2) and (R3) presentation devices, and the open question. A record without an assertion of its own --- one with no witness field and
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(D_{\mathrm{norm}}\in\FATCD{}\setminus\FATCD_{\mathrm{RH}}\), so
+    \(\ScopedExactSix{\FATCD{}}\) fails (\emph{The counterexample},
+    \emph{Verification});
+  \item a transition-row presentation of the same weights lies
+    in \(\FATCD_{\mathrm{RH}}\) (\emph{Repair by a transition row});
+  \item every closed
+    check-language formula without atomic \(W_j\) formulas has a covered
+    \Ptwo{}-seed presentation, given two distinct declared records of one kind (or after adjoining them), whenever the completed description is again in \FATCD{} (\emph{Wrapping a closed formula as a \Ptwo{} seed}). Membership can fail when a correct certificate, or a realization relation's target formula, quantifies over all declared records of an adjoined kind;
+  \item membership in \(\FATCD_{\mathrm{RH}}\) depends on presentation (\emph{Scope
+    depends on presentation}); and
+  \item label (xi) is realized by \(D_{\mathrm{scr}}\)
+    (\emph{A description passing the screen}).
+\end{itemize}
+The paragraphs \emph{One record suffices for recognition}, \emph{Other unrecognized assertions} and \emph{Open question} add a one-record failed-offer presentation, further unrecognized forms with the (R2) and (R3) presentation devices, and the open question.
+
+A record without an assertion of its own --- one with no witness field and
 no predicate, comparison, invariant, law or claim field, such as a declared
 object record --- is recognized by (R3). The normalization predicate in the
 following description is not recognized.
-\par\emph{The counterexample \(D_{\mathrm{norm}}\).} Let \(D_{\mathrm{norm}}\), the description of Remark~\ref{rem:fatcd-minimality}, consist of state records \(w_1,\dots,w_n\)
-(\(n\ge1\)), each with a nonnegative rational value field \(v(w_k)\), the values
-summing to one (for instance \(n=2\) and \(v(w_1)=v(w_2)=1/2\)); a predicate
-record \(N\), declared as a macro-specification, whose formula asserts
-\(\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\); a claim annotation naming \(N\) whose statement is the
-formula of \(N\); and an honest audit annotation listing the certificate
-\((\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1,\mathrm{true})\) and certifying that formula.
+\par\smallskip\textbf{The counterexample \(D_{\mathrm{norm}}\).} Let \(D_{\mathrm{norm}}\), the description of Remark~\ref{rem:fatcd-minimality}, consist of the following:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item state records \(w_1,\dots,w_n\)
+    (\(n\ge1\)), each with a nonnegative rational value field \(v(w_k)\), the values
+    summing to one (for instance \(n=2\) and \(v(w_1)=v(w_2)=1/2\));
+  \item a predicate
+    record \(N\), declared as a macro-specification, whose formula asserts
+    \(\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\);
+  \item a claim annotation naming \(N\) whose statement is the
+    formula of \(N\); and
+  \item an honest audit annotation listing the certificate
+    \((\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1,\mathrm{true})\) and certifying that formula.
+\end{itemize}
 
-\emph{Verification.} \(D_{\mathrm{norm}}\) is finite, closed and
+\smallskip\textbf{Verification.} \(D_{\mathrm{norm}}\) is finite, closed and
 audited, so \(D_{\mathrm{norm}}\in\FATCD{}\). It contains no map, relation,
 comparison, path, derivation, order, transition, refinement, event,
 provenance, trace, replay or check record; in particular the closure content
 of \(N\), namely \(N\) with \(w_1,\dots,w_n\), contains none. So no cluster
 satisfies any \(W_i\)
-and no record is a covered seed (Definition~\ref{def:channel-status}). Hence
-\(N\) does not satisfy (R1); being a content record, not an annotation, it does not satisfy (R2); its predicate field contains a closed formula and it is referenced by a claim annotation, so neither branch of (R3) applies;
-it records no presentation or level translation, so not (R4); and \(N\) gives
-its predicate by the explicit formula \(\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\) over recorded field
-values; this formula uses no declared predicate symbol and quantifies over no
-sort, so its check is finite over \(D_{\mathrm{norm}}\) and (R5) fails.
+and no record is a covered seed (Definition~\ref{def:channel-status}).
+The five alternatives are now checked for \(N\) in turn:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item no cluster satisfies any \(W_i\) and no record carries a covered seed,
+    so \(N\) fails the first branch of (R1); the sole claim makes no witness
+    offer, so the failed-offer branch also fails;
+  \item being a content record, not an annotation, it does not satisfy (R2);
+  \item its predicate field contains a closed formula and it is referenced by a claim annotation, so neither branch of (R3) applies;
+  \item it records no presentation or level translation, so it does not satisfy (R4); and
+  \item \(N\) gives
+    its predicate by the explicit formula \(\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1\) over recorded field
+    values; this formula uses no declared predicate symbol and quantifies over no
+    sort, so its check is finite over \(D_{\mathrm{norm}}\) and (R5) fails.
+\end{itemize}
+
 Although \(N\) is declared a macro-specification, it is not a covered seed:
 \(D_{\mathrm{norm}}\) has no realization relation to a declared nonempty
 candidate class, and no realization relation can target \(N\), since
@@ -749,7 +1020,9 @@ free variable. For the same reasons no
 criterion (i)--(ix) of Definition~\ref{def:residual-scheme} holds for \(N\):
 it is not in any cluster or composite, re-presents or restates nothing, is not
 an annotation, relates no instrument or substrate observable, is inside the
-covered scope, and carries an assertion. With no failed offer and no outside-scope declaration,
+covered scope, and carries an assertion.
+
+With no failed offer and no outside-scope declaration,
 every channel of \(D_{\mathrm{norm}}\) is \(\absentrec\), so no active projection absorbs \(N\), and \(N\) receives
 label (x) in every well-formed decomposition record. So \(\ScopedExactSix{\FATCD{}}\)
 fails, and the six roles are not \emph{recognition-complete} for \FATCD{}: some in-scope
@@ -758,15 +1031,17 @@ Label (x) records an unresolved candidate, not a seventh role: (xi) would
 further require the recorded witness of category (xi), itself a recorded
 screen rather than the identification of a new closure role.
 
-\emph{Repair by a transition row.} For distribution-valued weights the hypothesis constrains presentation, not content. For nonnegative
+\smallskip\textbf{Repair by a transition row.} For distribution-valued weights the hypothesis constrains presentation, not content. For nonnegative
 rational weights summing to one, replace \(N\) by a transition record
 \(K:\{*\}\to\mathrm{Dist}(\{w_1,\ldots,w_n\})\) whose unique row is the list
 of terms \(v(w_1),\dots,v(w_n)\), so that \(K\) reads the value fields of the
 \(w_k\) and records no copies. Declare a state record \(*\), a one-point object record \(\{*\}\) listing it, and an
-object record \(X\) listing \(w_1,\dots,w_n\), give \(K\) a codomain reference to
-\(X\) and a datum field marking it distribution-valued, and take as the law certificate
+object record \(X\) listing \(w_1,\dots,w_n\). Give \(K\) a codomain reference to
+\(X\) and a datum field marking it distribution-valued. Take as the law certificate
 of \(K\) the pair \((\bigwedge_k v(w_k)\ge0\wedge\sum_k v(w_k)=1,\mathrm{true})\),
-which expresses that the row lies in \(\mathrm{Dist}(X)\). Retarget the claim and its audit to \(K\), replacing every reference
+which expresses that the row lies in \(\mathrm{Dist}(X)\).
+
+Retarget the claim and its audit to \(K\), replacing every reference
 to \(N\) by a reference to \(K\). Set the claim's statement and the
 audit's conclusion to the law-certificate formula, and replace the
 audit's certificate list by that certificate, recomputed true,
@@ -776,135 +1051,204 @@ satisfying (R1); \(*\), \(\{*\}\), \(X\) and the \(w_k\) carry no assertion fiel
 satisfy (R1) or (R3); the claim and audit annotations satisfy (R2); and the
 resulting description lies in \(\FATCD_{\mathrm{RH}}\).
 
-\emph{Wrapping a closed formula as a \Ptwo{} seed.} In outline: the construction adjoins a predicate record \(s\) with one free variable over two records \(c\ne c'\), a realization relation recording \(s(c)=\mathrm{true}\) and \(s(c')=\mathrm{false}\), and a one-class packaging map \(q\) with a comparison record; it chooses between two formulas for \(s\) according to the value of \(\varphi\) in the completed description \(D'\). More generally, let \(\varphi\) be any closed check-language formula containing
+\smallskip\textbf{Wrapping a closed formula as a \Ptwo{} seed.} In outline: the construction adjoins a predicate record \(s\) with one free variable over two records \(c\ne c'\), a realization relation recording \(s(c)=\mathrm{true}\) and \(s(c')=\mathrm{false}\), and a one-class packaging map \(q\) with a comparison record. It chooses between two formulas for \(s\) according to the value of \(\varphi\) in the completed description \(D'\).
+
+More generally, let \(\varphi\) be any closed check-language formula containing
 no atomic \(W_j\) formula and
-\(c\ne c'\) declared records of one kind. Let \(D'\) be the final description, obtained once every record of this construction (including the records \(X_c,*,Q,q\) and the comparison record introduced under \emph{Activation} below, the \Ptwo{} claim and its audit, all attachment annotations and any fresh candidate records, when used) is adjoined and any removal below is made. The predicate record is \(s(r):\equiv\varphi\wedge r=c\) if \(\varphi\) holds in \(D'\), and \(s(r):\equiv\varphi\vee r=c\) otherwise. \par\emph{Choice of branch.} Fix all additions, removals and retargetings, and all non-formula field values, before choosing the branch. The two branches differ only in the formula field of \(s\), the retargeted claim's statement and its audit's conclusion. A check-language formula never reads a statement or conclusion (formula-valued fields are not terms) and reads a predicate record's formula only through an abbreviation \(s(t)\) naming it; \(s\) is adjoined, so \(\varphi\) contains none. Hence \(\varphi\) has the same value in both candidates for \(D'\). Its value agrees with its value in \(D\) provided every field it reads is unchanged and every quantifier has the same checking range. The construction applies when \(D'\) is again in \FATCD{}. Adjoining records can falsify a correct certificate of \(D\) whose quantifier ranges over all declared records or over the declared records of an adjoined kind (for instance \((\forall x\in\mathrm{State}\,(x=w_1\vee x=w_2),\mathrm{true})\), which the adjoined state record \(*\) falsifies). A sufficient condition is that every retained realization relation still lists exactly its satisfying members and records correct evaluations, every retained certificate and law remains correct, every retained audit remains honest, and all additions, removals and retargetings preserve typing, reference closure, representation and the required annotation fields. \par\emph{Seed and claim.} This predicate record, declared a macro-specification whose variable \(r\) is declared to range over the common kind of \(c\) and \(c'\), with
+\(c\ne c'\) declared records of one kind. Let \(D'\) be the final description, obtained once every record of this construction is adjoined and any removal below is made. The records of this construction include the records \(X_c,*,Q,q\) and the comparison record introduced under \emph{Activation} below, the \Ptwo{} claim and its audit, all attachment annotations and any fresh candidate records, when used. The predicate record is \(s(r):\equiv\varphi\wedge r=c\) if \(\varphi\) holds in \(D'\), and \(s(r):\equiv\varphi\vee r=c\) otherwise.
+
+\par\smallskip\emph{Choice of branch.} Fix all additions, removals and retargetings, and all non-formula field values, before choosing the branch. The two branches differ only in the formula field of \(s\), the retargeted claim's statement and its audit's conclusion. A check-language formula never reads a statement or conclusion (formula-valued fields are not terms) and reads a predicate record's formula only through an abbreviation \(s(t)\) naming it; \(s\) is adjoined, so \(\varphi\) contains none. Hence \(\varphi\) has the same value in both candidates for \(D'\). Its value agrees with its value in \(D\) provided every field it reads is unchanged and every quantifier has the same checking range.
+
+The construction applies when \(D'\) is again in \FATCD{}. Adjoining records can falsify a correct certificate of \(D\) whose quantifier ranges over all declared records or over the declared records of an adjoined kind (for instance \((\forall x\in\mathrm{State}\,(x=w_1\vee x=w_2),\mathrm{true})\), which the adjoined state record \(*\) falsifies). A sufficient condition is that all of the following hold:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item every retained realization relation still lists exactly its satisfying members and records correct evaluations;
+  \item every retained certificate and law remains correct;
+  \item every retained audit remains honest; and
+  \item all additions, removals and retargetings preserve typing, reference closure, representation and the required annotation fields.
+\end{itemize}
+
+\par\smallskip\emph{Seed and claim.} This predicate record, declared a macro-specification whose variable \(r\) is declared to range over the common kind of \(c\) and \(c'\), with
 a realization relation declaring \(K=\{c,c'\}\), listing exactly \(c\) as
 satisfying, and recording both evaluations, is a covered \Ptwo{} seed. Let the
 realization relation carry the evaluations as certificates
-\((s(c),\mathrm{true})\) and \((s(c'),\mathrm{false})\). The record that carried \(\varphi\) as an assertion field, if any (such as
-\(N\)), may be removed only if neither \(\varphi\) nor its named inputs
-reference it, it is neither \(c\) nor \(c'\), and every incoming reference is a
-bookkeeping reference that can be retargeted to \(s\) and the realization
-relation while preserving typing, representation and audit honesty; otherwise
-that record is retained and classified separately; a claim whose statement
+\((s(c),\mathrm{true})\) and \((s(c'),\mathrm{false})\).
+
+The record that carried \(\varphi\) as an assertion field, if any (such as
+\(N\)), may be removed only if the following three conditions hold:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item neither \(\varphi\) nor its named inputs
+    reference it;
+  \item it is neither \(c\) nor \(c'\); and
+  \item every incoming reference is a
+    bookkeeping reference that can be retargeted to \(s\) and the realization
+    relation while preserving typing, representation and audit honesty.
+\end{itemize}
+Otherwise
+that record is retained and classified separately. A claim whose statement
 is \(\varphi\) is retargeted to \(s\) and the realization relation, with statement
-\(\varphi\) in the first branch and \(\neg\varphi\) in the second; its audit lists
+\(\varphi\) in the first branch and \(\neg\varphi\) in the second. Its audit lists
 both certificates and concludes that statement. The statement is entailed by
 the signed certificates, so the claim satisfies the representation condition
-of Definition~\ref{def:annotations} and the audit is honest. Its
-predicate field is a named seed field, so it satisfies (R1). It receives (i)
-when criterion (i) holds and (v) otherwise. \par\emph{Activation.} Adjoining an object record \(X_c\)
-listing \(c,c'\), a state record \(*\) with a quotient object record \(Q\)
-listing it, a map record \(q:X_c\to Q\) of declared use packaging with
-\(q(c)=q(c')=*\), and a comparison record carrying
-\((q(c)=q(c')\wedge s(c)\wedge\neg s(c'),\mathrm{true})\) gives the following. Let \(C\) contain \(c,c',s\), the realization
+of Definition~\ref{def:annotations} and the audit is honest. The
+predicate field of \(s\) is a named seed field, so \(s\) satisfies (R1). The record \(s\) receives (i)
+when criterion (i) holds and (v) otherwise.
+
+\par\smallskip\emph{Activation.} Adjoin the following:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item an object record \(X_c\)
+    listing \(c,c'\);
+  \item a state record \(*\) with a quotient object record \(Q\)
+    listing it;
+  \item a map record \(q:X_c\to Q\) of declared use packaging with
+    \(q(c)=q(c')=*\); and
+  \item a comparison record carrying
+    \((q(c)=q(c')\wedge s(c)\wedge\neg s(c'),\mathrm{true})\).
+\end{itemize}
+This gives the following. Let \(C\) contain \(c,c',s\), the realization
 relation, \(X_c\), \(*\), \(Q\), \(q\) and the comparison record. Then
 \(W_2(C)\) holds: the realization relation records both evaluations on
 \(K=\{c,c'\}\), and the single kernel class of \(q\) meets the realizer set
-\(\{c\}\) and its complement \(\{c'\}\). Record a claim naming \Ptwo{} and \(C\)
+\(\{c\}\) and its complement \(\{c'\}\).
+
+Record a claim naming \Ptwo{} and \(C\)
 with statement \(W_2(C)\), and an honest audit listing the row's content
-certificates and \((W_2(C),\mathrm{true})\) and concluding \(W_2(C)\), and
-supply all attachments and level and lift conditions of
-Definition~\ref{def:role-projection}; fresh candidate records may be used to
+certificates and \((W_2(C),\mathrm{true})\) and concluding \(W_2(C)\).
+Supply all attachments and level and lift conditions of
+Definition~\ref{def:role-projection}. Fresh candidate records may be used to
 avoid pre-existing level, lift or forgetting annotations meeting \(C\). The
-resulting projection is active. Since \(q\) is a covered \Pfive{} seed, in \(D'\) channel \Ptwo{} is active and channel \Pfive{} is not \(\absentrec\); the transition-row repair likewise makes \Pfour{} at least \(\belowthr\). Removing \(s\) from this cluster falsifies
+resulting projection is active.
+
+Since \(q\) is a covered \Pfive{} seed, in \(D'\) channel \Ptwo{} is active and channel \Pfive{} is not \(\absentrec\); the transition-row repair likewise makes \Pfour{} at least \(\belowthr\). Removing \(s\) from this cluster falsifies
 \(W_2\), and its sole predicate field is required for that witness, so
-criterion (i) applies in a decomposition record naming this projection. \par\emph{What is recorded.} This construction records the truth value of \(\varphi\) in \(D'\) in recognized
+criterion (i) applies in a decomposition record naming this projection.
+
+\par\smallskip\emph{What is recorded.} This construction records the truth value of \(\varphi\) in \(D'\) in recognized
 seed content: in the first branch the recorded evaluation \(s(c)=\mathrm{true}\)
 entails \(\varphi\), while in the second branch \(s(c')=\mathrm{false}\) entails
 \(\neg\varphi\). Thus an assertion true in \(D'\) is recorded with its checked content; an assertion false in \(D'\) is represented by its checked negation. Agreement with its truth value in \(D\) requires the preservation conditions above. The transition-row
 presentation above likewise preserves the checked normalization content for
 nonnegative weights of pairwise distinct records.
 
-\emph{One record suffices for recognition.} Let \(c\) be a declared record, \(s(r):\equiv\varphi\wedge r=c\), and let a realization relation with candidate class \(K=\{c\}\) and target \(s\) carry \((s(c),\mathrm{true})\) if \(\varphi\) holds in the completed description and \((\neg s(c),\mathrm{true})\) otherwise. Fix all additions and fields other than that certificate's formula and the relation's list of satisfying members before selecting the branch. Assume \(\varphi\) reads neither changing field in either completion, including through quantified field lookups or predicate abbreviations. Then \(\varphi\) has the same value in both completions, so the branch choice is well defined. The construction applies when the completed description, with \(s\), the relation, the claim and its audit adjoined, is again in \FATCD{}. Record a claim naming \Ptwo{} and \(C=\{c,s,\mathrm{Real}\}\) with an honest audit listing that certificate and \((W_2(C),\mathrm{false})\). Since \(K=\{c\}\), no kernel class can meet both the realizer set and its complement in \(K\), and no evaluation outside \(K\) is recorded in \(C\); hence \(W_2(C)\) is false in every well-typed interpretation; the formula of \(s\) and the certificate are inputs to the recorded check, so \(s\) and the relation satisfy the failed-offer branch of (R1) and receive (v-c), and the certificate entails \(\varphi\) or \(\neg\varphi\). Channel \Ptwo{} is then \(\collapsedbc\) unless active. The two-record proviso is needed only for the covered-seed and active presentations.
+\smallskip\textbf{One record suffices for recognition.} Let \(c\) be a declared record, \(s(r):\equiv\varphi\wedge r=c\), and let a realization relation with candidate class \(K=\{c\}\) and target \(s\) carry \((s(c),\mathrm{true})\) if \(\varphi\) holds in the completed description and \((\neg s(c),\mathrm{true})\) otherwise. Fix all additions and fields other than that certificate's formula and the relation's list of satisfying members before selecting the branch. Assume \(\varphi\) reads neither changing field in either completion, including through quantified field lookups or predicate abbreviations. Then \(\varphi\) has the same value in both completions, so the branch choice is well defined. The construction applies when the completed description, with \(s\), the relation, the claim and its audit adjoined, is again in \FATCD{}.
 
-\emph{Scope depends on presentation.} The covered scope also depends on presentation. Replace the formula of \(N\)
-by \(\mathrm{IsDist}(v(w_1),\ldots,v(w_n))\), declare \(\mathrm{IsDist}\) by a
-predicate record of arity \(n\), each argument place declared rational-sorted, with no formula field and give no relation
-record for it, so that \(D\) does not record its extension (the declaring
-record has no assertion field and satisfies (R3); had the declaring record
-given an explicit formula in its \(n\) rational argument variables, such as \(\bigwedge_k x_k\ge0\wedge x_1+\dots+x_n=1\), \(D\) would record the extension and \(N\) would
-again receive (x)), set the claim's statement
-to \(\mathrm{IsDist}(v(w_1),\ldots,v(w_n))\), and let the audit list no certificate, conclude the valid formula
-\(v(w_1)=v(w_1)\), and list the \(\mathrm{IsDist}\) field of \(N\) in its
-non-certification field. This description remains honestly
+Record a claim naming \Ptwo{} and \(C=\{c,s,\mathrm{Real}\}\) with an honest audit listing that certificate and \((W_2(C),\mathrm{false})\). Since \(K=\{c\}\), no kernel class can meet both the realizer set and its complement in \(K\), and no evaluation outside \(K\) is recorded in \(C\). Hence \(W_2(C)\) is false in every well-typed interpretation. The formula of \(s\) and the certificate are inputs to the recorded check, so \(s\) and the relation satisfy the failed-offer branch of (R1) and receive (v-c), and the certificate entails \(\varphi\) or \(\neg\varphi\). Channel \Ptwo{} is then \(\collapsedbc\) unless active. The two-record proviso is needed only for the covered-seed and active presentations.
+
+\smallskip\textbf{Scope depends on presentation.} The covered scope also depends on presentation.
+Make the following four changes:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item Replace the formula of \(N\)
+    by \(\mathrm{IsDist}(v(w_1),\ldots,v(w_n))\).
+  \item Declare \(\mathrm{IsDist}\) by a
+    predicate record of arity \(n\), each argument place declared rational-sorted, with no formula field, and give no relation
+    record for it, so that \(D\) does not record its extension. The declaring
+    record has no assertion field and satisfies (R3). Had the declaring record
+    given an explicit formula in its \(n\) rational argument variables, such as \(\bigwedge_k x_k\ge0\wedge x_1+\dots+x_n=1\), \(D\) would record the extension and \(N\) would
+    again receive (x).
+  \item Set the claim's statement
+    to \(\mathrm{IsDist}(v(w_1),\ldots,v(w_n))\).
+  \item Let the audit list no certificate, conclude the valid formula
+    \(v(w_1)=v(w_1)\), and list the \(\mathrm{IsDist}\) field of \(N\) in its
+    non-certification field.
+\end{itemize}
+This description remains honestly
 audited. Its records \(w_k\) and the declaring record of \(\mathrm{IsDist}\)
 satisfy (R3), its claim and audit annotations satisfy the second clause of
-(R2), and \(N\) satisfies (R5) and receives (viii) rather than (x); so the
+(R2), and \(N\) satisfies (R5) and receives (viii) rather than (x). So the
 description lies in \(\FATCD_{\mathrm{RH}}\) while \(D_{\mathrm{norm}}\) does
 not, and no role is certified for \(N\). Hence membership in \(\FATCD_{\mathrm{RH}}\) is not
 invariant under replacing an explicit formula by a declared predicate name whose extension \(D\) does not record,
 and Theorem~\ref{thm:scoped-exact-six} asserts nothing about content presented
-that way. More generally, replace at least one assertion field of an unrecognized
+that way.
+
+More generally, replace at least one assertion field of an unrecognized
 kind residual by a declared predicate name whose extension the resulting
 description does not record. The changed record satisfies (R5) provided every
-other assertion field, evaluated in the resulting description, also lies
-outside the covered scope, is required for or an input to \(W_i\) at an
-aligned cluster containing the record, or is named in a seed clause the record
-carries. Unchanged records must be recognized separately. The result lies in
-\(\FATCD_{\mathrm{RH}}\) if it is again in \FATCD{} (in particular, no replaced field is the formula of a realization relation's target),
-every remaining kind residual is recognized, and every bookkeeping annotation
+other assertion field, evaluated in the resulting description, meets one of the following: it also lies
+outside the covered scope; it is required for or an input to \(W_i\) at an
+aligned cluster containing the record; or it is named in a seed clause the record
+carries. Unchanged records must be recognized separately.
+
+The result lies in
+\(\FATCD_{\mathrm{RH}}\) if three conditions hold: it is again in \FATCD{} (in particular, no replaced field is the formula of a realization relation's target);
+every remaining kind residual is recognized; and every bookkeeping annotation
 has only datum and reference fields besides the exempt fields of (R2).
 Theorem~\ref{thm:scoped-exact-six} certifies no role for the replaced
 fields.
 
-\emph{Other unrecognized assertions.} A standalone predicate record stating a conservation or balance law, or an
+\smallskip\textbf{Other unrecognized assertions.} Consider a standalone predicate record stating a conservation or balance law, or an
 assembled obstruction or holonomy, by a closed check-language formula over
-recorded inputs is not recognized as presented if it carries no covered seed,
-contributes no required witness field, is not an input to a prescribed witness
-check, and records no checked presentation or level translation. Under these
+recorded inputs. Such a record is not recognized as presented if it meets four conditions: it carries no covered seed;
+it contributes no required witness field; it is not an input to a prescribed witness
+check; and it records no checked presentation or level translation. Under these
 conditions (R1)--(R5) fail as for \(N\).
-An in-scope content record that contributes a required field to an aligned
-cluster or carries a covered seed, and whose assertion fields are each required
+
+Consider an in-scope content record that contributes a required field to an aligned
+cluster or carries a covered seed. Suppose that its assertion fields are each required
 at, or inputs to the check at, some aligned cluster containing it, possibly
-different clusters for different fields, satisfies (R1); one with no assertion
+different clusters for different fields. Such a record satisfies (R1). An in-scope content record with no assertion
 field and no witness field satisfies (R3).
+
 Label (x) is also licensed for an unclaimed predicate record whose closed
-formula is true or false in \(D\), such as \(0+0=0\) or \(0+0=1\) between rational constants: label (x) marks an assertion placed
+formula is true or false in \(D\), such as \(0+0=0\) or \(0+0=1\) between rational constants. Label (x) marks an assertion placed
 by none of (i)--(ix), which need be neither true nor a candidate role. By contrast, the same record
 with formula \(\theta\wedge r=r\) for a fresh variable \(r\), still unclaimed and
 referenced by no certificate, does not satisfy the second branch of (R3), since its value does not depend on
-\(r\), and still receives (x). Conversely, if \(c\) is a declared record of the kind over which \(r\) ranges and that kind has a second declared record, the unclaimed record with formula \(\theta\wedge r=c\) (for \(\theta\) true in \(D\)) or \(\theta\vee r=c\) (for \(\theta\) false in \(D\)), referenced by no certificate, satisfies the second branch of (R3), since its value at \(c\) differs from its value at the other records of that kind; for unclaimed closed assertions this branch constrains presentation, not content. The same holds for the structural-annotation branch of (R2): for a closed check-language formula \(\theta\) that reads no record values outside a binary relation record \(E\) satisfying (R1), and a fixed declared record identifier \(u\), a threshold annotation targeting \(\{E\}\) with predicate \(\theta\wedge(E(u,u)\vee\neg E(u,u))\) satisfies (R2) and receives (ix-b) (no cluster \(\{E\}\) satisfies any \(W_i\), so (v-b) cannot apply), whether or not \(\Audit{D}\) records the predicate checked true, provided the description with this annotation adjoined is again in \FATCD{}. Since the
+\(r\), and still receives (x).
+
+Conversely, suppose \(c\) is a declared record of the kind over which \(r\) ranges and that kind has a second declared record. Take the unclaimed record with formula \(\theta\wedge r=c\) (for \(\theta\) true in \(D\)) or \(\theta\vee r=c\) (for \(\theta\) false in \(D\)), referenced by no certificate. This record satisfies the second branch of (R3), since its value at \(c\) differs from its value at the other records of that kind. For unclaimed closed assertions this branch constrains presentation, not content.
+
+The same holds for the structural-annotation branch of (R2). Let \(\theta\) be a closed check-language formula that reads no record values outside a binary relation record \(E\) satisfying (R1), and let \(u\) be a fixed declared record identifier. Then a threshold annotation targeting \(\{E\}\) with predicate \(\theta\wedge(E(u,u)\vee\neg E(u,u))\) satisfies (R2) and receives (ix-b), provided the description with this annotation adjoined is again in \FATCD{}. This holds whether or not \(\Audit{D}\) records the predicate checked true. No cluster \(\{E\}\) satisfies any \(W_i\), so (v-b) cannot apply. Since the
 \(W_6\) certificate states a replay or provenance property of its trace, an
 arbitrary assertion about recorded values does not become a required
 \(W_6\) field by adjoining a trace.
 
-\emph{A description passing the screen.} Let \(D_{\mathrm{scr}}\) consist of
-index records \(0,1\), an object record \(X\) listing them, an order record \(o\) for
-\(0<1\) with its law certificate, a relation record \(r\) (the feature to be screened; not the free variable \(r\) of a macro-specification) of declared use
-other carrying a finite table field \(c\) with \(c(0)=c(1)=1\) and a datum field
-holding the list \((\mathrm{id}_X)\), with
-certificates of extensivity, monotonicity, \(c\circ c=c\), closure of the list
-under composition and \(c\ne\mathrm{id}_X\) (the prescribed conditions of criterion (xi)(d)--(e), with \(o\) as the order record and \((\mathrm{id}_X)\) as \(L\)), a witness-schema annotation naming a
-candidate outside \(P_1,\dots,P_6\) with \(\psi(C):\equiv r\in C\wedge o\notin
-C\), where \(r\in C\) abbreviates the finite disjunction \(\bigvee_{d\in C}r=d\)
-over the listed identifiers of \(C\) and \(o\notin C\) the conjunction
-\(\bigwedge_{d\in C}o\neq d\), so that each instance \(\psi(C')\) is a closed
-check-language formula, a check record carrying \(\psi(\{r\})\), \(\neg W_1(\{r\}),\dots,\neg
-W_6(\{r\})\), \(\neg\psi(\{o\})\) and the finite conjunction over all
-\(C'\subseteq\Raw{D_{\mathrm{scr}}}\) of \((W_1(C')\vee\dots\vee
-W_6(C'))\rightarrow\neg\psi(C')\), a claim referencing \(r\) and that check
-record whose statement is these conditions, and an honest audit certifying
-it. The \(W_j\) atoms in these certificates are evaluated by the witness rows,
+\smallskip\textbf{A description passing the screen.} Let \(D_{\mathrm{scr}}\) consist of the following eight components:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item index records \(0,1\);
+  \item an object record \(X\) listing them;
+  \item an order record \(o\) for
+    \(0<1\) with its law certificate;
+  \item a relation record \(r\) of declared use
+    other (the feature to be screened; not the free variable \(r\) of a macro-specification). This record carries a finite table field \(c\) with \(c(0)=c(1)=1\) and a datum field
+    holding the list \((\mathrm{id}_X)\), with
+    certificates of extensivity, monotonicity, \(c\circ c=c\), closure of the list
+    under composition and \(c\ne\mathrm{id}_X\). These are the prescribed conditions of criterion (xi)(d)--(e), with \(o\) as the order record and \((\mathrm{id}_X)\) as \(L\);
+  \item a witness-schema annotation naming a
+    candidate outside \(P_1,\dots,P_6\) with \(\psi(C):\equiv r\in C\wedge o\notin
+    C\). Here \(r\in C\) abbreviates the finite disjunction \(\bigvee_{d\in C}r=d\)
+    over the listed identifiers of \(C\), and \(o\notin C\) abbreviates the conjunction
+    \(\bigwedge_{d\in C}o\neq d\), so that each instance \(\psi(C')\) is a closed
+    check-language formula;
+  \item a check record carrying \(\psi(\{r\})\), \(\neg W_1(\{r\}),\dots,\neg
+    W_6(\{r\})\), \(\neg\psi(\{o\})\) and the finite conjunction over all
+    \(C'\subseteq\Raw{D_{\mathrm{scr}}}\) of \((W_1(C')\vee\dots\vee
+    W_6(C'))\rightarrow\neg\psi(C')\);
+  \item a claim referencing \(r\) and that check
+    record whose statement is these conditions; and
+  \item an honest audit certifying
+    it.
+\end{itemize}
+The \(W_j\) atoms in these certificates are evaluated by the witness rows,
 which read no certificate containing a \(W_j\) atom and, for \(W_6\), only
-\(\mathrm{Audit}_0(D_{\mathrm{scr}})\), which excludes this audit; so the
+\(\mathrm{Audit}_0(D_{\mathrm{scr}})\), which excludes this audit. So the
 certificates are well defined although the check record belongs to some
 clusters \(C'\). Only \(o\) is law-bearing and no record supplies data for
 \(W_1,W_2,W_3,W_5,W_6\), so \(W_i(C')\) holds only if \(o\in C'\), where
 \(\psi(C')\) is false; no map, partial-map, transition or refinement record is
 present, so the generated monoid is \(\{\mathrm{id}_X\}\). Recording \(c\) by
 a map record would place it in the list of criterion (xi)(e), and \(r\) would
-fail the screen. The assertion fields
+fail the screen.
+
+The assertion fields
 of \(r\) are required for no witness, \(r\) carries no seed, begins no (R4)
-chain and lies in the covered scope, so \(r\) satisfies (x) and (xi); the check record, which serves no witness and carries no seed, also receives (x) but not (xi), since it records no closure operation. Thus
+chain and lies in the covered scope, so \(r\) satisfies (x) and (xi). The check record, which serves no witness and carries no seed, also receives (x) but not (xi), since it records no closure operation. Thus
 (xi) is realizable in \FATCD{}, and its emptiness in
 Theorem~\ref{thm:upper-bound-classification} comes from the hypothesis.
 
-\emph{Open question.} Which assertion-bearing records admit a reduction in which the assertion is
+\smallskip\textbf{Open question.} The following question is left open. Which assertion-bearing records admit a reduction in which the assertion is
 itself a required field of an active cluster (label (i)), without
 adjoining wrapper records such as the realization relation and one-class
-packaging map above, or a trace reference, is left open and is
+packaging map above, or a trace reference? The question is
 recorded with the endogenous-instrument meta-limit of
 Sections~\ref{subsec:meta-limit} and~\ref{subsec:future-meta-limit}. The three
 threat closures of
@@ -933,9 +1277,10 @@ raw-grammar or annotation kind receives the label of the disposition its
 content has. The alternatives (R1)--(R5) of the recognition hypothesis are
 written to correspond to the label criteria, so the proof matches each
 alternative to a criterion and uses no substantive property of the particular
-witness rows (Remark~\ref{rem:classification-scope}); which features the
+witness rows (Remark~\ref{rem:classification-scope}). Which features the
 hypothesis admits and which it excludes is described in
 Remark~\ref{rem:recognition-open}.
+
 Label~(viii) and the channel status \(\outsidescope\) of
 Definition~\ref{def:channel-status} both concern content outside the
 covered scope: the label sorts a single feature, and the status marks a
@@ -943,14 +1288,21 @@ channel whose role content lies there.
 
 \begin{theorem}[Upper-bound classification]\label{thm:upper-bound-classification}
 Let \(D \in \FATCD{}\) satisfy the recognition hypothesis
-(Definition~\ref{def:recognition-hypothesis}), let \(\Dec{D}\) be a
+(Definition~\ref{def:recognition-hypothesis}), and let \(\Dec{D}\) be a
 well-formed decomposition record of \(D\)
-(Definition~\ref{def:decomposition-record}), and let \(r\) be a kind residual
-of \(D\) (Definition~\ref{def:residual-scheme}: any content record or structural
-annotation, including members of active clusters), a bookkeeping annotation of \(D\) (whether or not \(\Dec{D}\) assigns it to a channel), or a record residual, an
-element of \(\Residual{D}\). Then some criterion among (i)--(ix) holds for \(r\) relative to \(\Dec{D}\); hence neither (x) nor (xi) is licensed for \(r\), and
+(Definition~\ref{def:decomposition-record}). Let \(r\) be one of the following:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a kind residual
+    of \(D\) (Definition~\ref{def:residual-scheme}: any content record or structural
+    annotation, including members of active clusters);
+  \item a bookkeeping annotation of \(D\) (whether or not \(\Dec{D}\) assigns it to a channel); or
+  \item a record residual, an
+    element of \(\Residual{D}\).
+\end{itemize}
+
+Then some criterion among (i)--(ix) holds for \(r\) relative to \(\Dec{D}\). Hence neither (x) nor (xi) is licensed for \(r\), and
 every label that the label criteria after Definition~\ref{def:residual-scheme}
-license for \(r\) relative to \(\Dec{D}\) is one of
+license for \(r\) relative to \(\Dec{D}\) is one of the following:
 \begin{enumerate}[label=(\roman*),topsep=2pt,itemsep=1pt]
   \item a declared constituent of the cluster that \(\Dec{D}\) names for an
     active \Pone{}, \Ptwo{}, \Pthree{}, \Pfour{}, \Pfive{}, or \Psix{}
@@ -968,17 +1320,23 @@ license for \(r\) relative to \(\Dec{D}\) is one of
 \end{enumerate}
 In particular, categories (x) and (xi) of
 Definition~\ref{def:residual-scheme}, namely the unresolved-threat category and the recorded seventh-role
-screen, are empty: no candidate
+screen, are empty. That is, no candidate
 seventh-role feature in the covered scope remains as an unresolved threat, and
 no feature in the covered scope passes the recorded seventh-role screen of
-criterion (xi); here ``no unresolved threat'' means that some criterion among
-(i)--(ix) holds for \(r\). Since seed clause (2) of
+criterion (xi). Here ``no unresolved threat'' means that some criterion among
+(i)--(ix) holds for \(r\).
+
+Since seed clause (2) of
 Definition~\ref{def:channel-status} accepts any one-variable macro-specification with a realization relation
 whose recorded evaluations take both truth values, this certifies the form in
 which \(r\) is recorded, not that its assertion concerns the role whose seed it
-carries (Remark~\ref{rem:classification-scope}). \emph{Record residuals.} If \(r\) is an element of \(\Residual{D}\), every label licensed for it
-lies in (iii)--(ix). \emph{Pointwise form.} The conclusion also holds pointwise, without the
-recognition hypothesis for the rest of \(D\): for every \(D\in\FATCD{}\), every
+carries (Remark~\ref{rem:classification-scope}).
+
+\emph{Record residuals.} If \(r\) is an element of \(\Residual{D}\), every label licensed for it
+lies in (iii)--(ix).
+
+\emph{Pointwise form.} The conclusion also holds pointwise, without the
+recognition hypothesis for the rest of \(D\). That is, for every \(D\in\FATCD{}\), every
 well-formed \(\Dec{D}\) and every \(r\) as above that satisfies one of
 (R1)--(R5), every label licensed for \(r\) lies in (i)--(ix), and in
 (iii)--(ix) if \(r\in\Residual{D}\). For each fixed well-formed decomposition
@@ -992,6 +1350,7 @@ Alternatives (R1)--(R5) of Definition~\ref{def:recognition-hypothesis} were
 written as record-independent forms of label criteria (i)--(ix) (paragraph
 before Definition~\ref{def:recognition-hypothesis}); the proof checks, for a
 fixed well-formed record, that each alternative meets one of those criteria.
+
 Let \(D\in\FATCD{}\), fix a well-formed decomposition record
 \(\Dec{D}\), and let \(r\) be a kind residual of \(D\)
 (Definition~\ref{def:residual-scheme}), a bookkeeping annotation of \(D\), or an element of
@@ -1024,11 +1383,13 @@ Alternative & Label criterion supplied \\
 \end{tabularx}
 \end{center}
 Under the recognition hypothesis
-(Definition~\ref{def:recognition-hypothesis}), every kind residual of \(D\), every bookkeeping annotation of \(D\) and every element of \(\Residual{D}\) for every well-formed decomposition record of \(D\), in particular \(r\), satisfies one of (R1)--(R5), so by the table a criterion among (i)--(ix)
+(Definition~\ref{def:recognition-hypothesis}), every kind residual of \(D\), every bookkeeping annotation of \(D\) and every element of \(\Residual{D}\) for every well-formed decomposition record of \(D\), in particular \(r\), satisfies one of (R1)--(R5). So by the table a criterion among (i)--(ix)
 holds for it; for (R4) the terminal record of the chain supplies it, and
 chains are finite. This uses recognition of \(r\) alone and, for (R4), the
 criterion that (R4) requires of the chain's terminal record, so it holds
-pointwise in any \(D\in\FATCD{}\). Thus the criterion of (x), which requires that no
+pointwise in any \(D\in\FATCD{}\).
+
+Thus the criterion of (x), which requires that no
 criterion (i)--(ix) hold, fails; since (xi) requires (x), it fails as well.
 Hence \(L\) lies in (i)--(ix), and categories (x), the
 unresolved-threat category, and (xi), the recorded seventh-role screen, are
@@ -1036,12 +1397,14 @@ empty. If \(r\in\Residual{D}\) for a decomposition record, \(L\) is neither (i)
 nor (ii): by Definition~\ref{def:decomposition-record}, that set omits the
 features already accounted for by an active projection, and (ii) requires
 \(r\in C_i\cap C_j\subseteq A(\Dec{D})\); so every label licensed for a record
-residual, relative to that record, lies in (iii)--(ix). The
+residual, relative to that record, lies in (iii)--(ix).
+
+The
 emptiness of (x) and (xi) is the content of the recognition hypothesis, not a
-consequence of the \FATCD{} definitions: by Remark~\ref{rem:recognition-open}
+consequence of the \FATCD{} definitions. By Remark~\ref{rem:recognition-open}
 a finite audited conservation law or an emergent composite obstruction, if
 unrecognized, would fall under (x), and under (xi) only if it also passes the recorded
-seventh-role screen; Remark~\ref{rem:recognition-open} separately
+seventh-role screen. Remark~\ref{rem:recognition-open} separately
 exhibits an unrecognized normalization predicate in \FATCD{}.
 \end{proof}
 
@@ -1052,13 +1415,16 @@ Alternative (R1) yields criterion (i) or (v); (R2) yields (v), (vi),
 (vii), (ix-a) or (ix-b); (R3) yields (ix-c); (R4) yields (iii) or (iv); and
 (R5) yields (viii). The alternatives are stated without reference to a
 decomposition record; the theorem records that these
-record-independent forms exclude (x). It does not derive that no finite audited feature requires a seventh role; its general conclusion assumes the recognition hypothesis. Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure} classify only their stated recognized forms without that hypothesis. It does
+record-independent forms exclude (x).
+
+The theorem does not derive that no finite audited feature requires a seventh role; its general conclusion assumes the recognition hypothesis. Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure} classify only their stated recognized forms without that hypothesis. The theorem does
 not claim that no seventh role can arise outside \FATCD{}, that the alignment
 rules are exhaustive for richer domains, or that the recognition hypothesis holds
 in general. Nor does it prove exact-six on its own: the decomposition/exhaustion
 theorem of Section~\ref{sec:decomposition-exhaustion} remains necessary. Which further
 classes of assertion-bearing records are recognized, and broader questions, are deferred to
 Sections~\ref{subsec:meta-limit} and~\ref{sec:future-work}.
+
 For each fixed well-formed \(\Dec{D}\), the proof matches alternatives
 (R1)--(R5) to criteria (i)--(ix). This matching uses no substantive
 property of the particular witness rows or seed clauses. It remains
@@ -1070,13 +1436,17 @@ Theorem~\ref{thm:scoped-exact-six} through
 Definition~\ref{def:decomposition-record}, and the particular predicates
 through Theorem~\ref{thm:six-role-lower-bounds} and
 Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure}. The (R1) and (R4) cases use that record's
-active-cluster assignments and checked chains. The theorem proves that recognition excludes (x), using the table in its
+active-cluster assignments and checked chains.
+
+The theorem proves that recognition excludes (x), using the table in its
 proof. The converse does not follow from the label criteria: bookkeeping fields
-may receive (ix) while substantive assertions require separate recognition,
-and criteria (iii) and (iv) accept a chain whose terminal record lies in \(A(\Dec{D})\cup S(\Dec{D})\), for instance a member of an active or failed-offer cluster with an assertion field serving no witness check, which need not satisfy (R1)--(R5). Criteria (vi) and (ix-b)
+may receive (ix) while substantive assertions require separate recognition.
+In addition, criteria (iii) and (iv) accept a chain whose terminal record lies in \(A(\Dec{D})\cup S(\Dec{D})\), for instance a member of an active or failed-offer cluster with an assertion field serving no witness check, which need not satisfy (R1)--(R5). Criteria (vi) and (ix-b)
 impose the (R2) requirement that every record whose values a formula-valued prescribed field reads satisfy (R1), and each implies the structural-annotation branch of
 (R2). The upper bound therefore depends on the stated
-recognition hypothesis. Recognition is not necessary for the condition of Definition~\ref{def:scoped-exact-six-question}: adding to the nonclaim annotation of \(D_5\) a claim field with formula \(0+0=1\) gives \(D\in\FATCD{}\setminus\FATCD_{\mathrm{RH}}\) in which every well-formed record places that annotation (the only nonclaim annotation targeting \(C_5\), which the active \Pfive{} entry must assign) in \(A(\Dec{D})\), so no kind or record residual is licensed (x) or (xi). The proof uses recognition of kind residuals, bookkeeping annotations and record residuals. Since seed clause (2) accepts any one-variable
+recognition hypothesis.
+
+Recognition is not necessary for the condition of Definition~\ref{def:scoped-exact-six-question}. Adding to the nonclaim annotation of \(D_5\) a claim field with formula \(0+0=1\) gives \(D\in\FATCD{}\setminus\FATCD_{\mathrm{RH}}\) in which every well-formed record places that annotation in \(A(\Dec{D})\). That annotation is the only nonclaim annotation targeting \(C_5\). The active \Pfive{} entry must therefore assign that annotation to its projection. So no kind or record residual is licensed (x) or (xi). The proof uses recognition of kind residuals, bookkeeping annotations and record residuals. Since seed clause (2) accepts any one-variable
 macro-specification with a realization relation whose recorded evaluations take both truth values, (R1)
 certifies the form of a record, not that its assertion concerns the role
 whose seed it carries.

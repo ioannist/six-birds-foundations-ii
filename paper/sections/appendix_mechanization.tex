@@ -1,17 +1,23 @@
 \section{Mechanization: declarations, coverage, and trust base}\label{app:mechanization}
 
-The theorem chain of this paper is accompanied by a Lean~4 development, the
-integrated \texttt{SixBirds} project, available at the code repository of
-Appendix~\ref{app:code-availability}. This appendix is the canonical disclosure
-venue for that development. For every numbered definition and claim it records
-the Lean declaration that realizes it and the \emph{fidelity} of that
-realization, and Subsection~\ref{app:result-notes} gives a note on each result.
+The theorem chain of this paper is accompanied by a Lean~4 development~\citep{DeMouraUllrich2021}, the
+integrated \texttt{SixBirds} project (directory \texttt{lean/full}), available at
+the code repository of Appendix~\ref{app:code-availability}. Section~\ref{sec:operational}
+is accompanied by a separate operational package (directory
+\texttt{lean/operational}), described in Subsection~\ref{app:operational}. This appendix is the canonical disclosure
+venue for that development.
+
+The tables record Lean declarations and their
+\emph{fidelity} for the listed results, and the individual notes of
+Subsection~\ref{app:result-notes} explain selected correspondences. Subsection~\ref{app:operational} records the Lean coverage of the
+operational results and identifies those proved only on paper.
 The mapping is maintained in the repository and reproduced here.
 
 \subsection{Fidelity of the correspondence}\label{app:fidelity-legend}
 
-Each theorem and proposition has a note in Subsection~\ref{app:result-notes}
-naming its Lean declaration and its fidelity. We distinguish six fidelities:
+The tables and the notes in Subsection~\ref{app:result-notes} name the Lean
+declarations of the listed results and their fidelity. We distinguish six
+fidelities:
 \begin{itemize}[topsep=2pt,itemsep=1pt]
   \item \emph{verified} --- a faithful Lean derivation of the statement from
     non-trivial hypotheses;
@@ -31,8 +37,9 @@ naming its Lean declaration and its fidelity. We distinguish six fidelities:
   \item \emph{none} --- the declaration does not establish the statement for
     any instance.
 \end{itemize}
-We state plainly that \textbf{no claim in the present development is a faithful
-derivation in the first sense}. The Lean track is a typed harness: it fixes the
+
+We state plainly that \textbf{no claim in the integrated \texttt{SixBirds}
+project is a faithful derivation in the first sense}. The Lean track is a typed harness: it fixes the
 objects as typed records, exposes the channel, status, and residual machinery,
 and checks that malformed and misaligned cases are rejected (the semantic
 regression tests of the \texttt{SixBirds.SemanticTests} module); but the
@@ -48,7 +55,9 @@ The honest status of the central no-seventh-role result
 classifier \texttt{SixBirds.classifyResidual} is a total function on the finite
 raw-record kinds, every branch of which lands in a covered class; the
 declarations \texttt{upper\_bound\_classification} and the three closure lemmas
-are \texttt{True} by construction over it. This is exactly why the body states
+are \texttt{True} by construction over it.
+
+This is exactly why the body states
 the result conditionally, under the recognition hypothesis
 (Definition~\ref{def:recognition-hypothesis}): the Lean classifier imposes
 covered outputs by construction; it neither represents nor proves the
@@ -134,6 +143,59 @@ presence.
 \end{longtable}
 }
 
+\subsection{The operational package}\label{app:operational}
+
+The package \texttt{lean/operational} (Lean~4 with Mathlib \texttt{v4.28.0}~\citep{Mathlib2020},
+commit \texttt{8f9d9cff}) imports the modules \texttt{SixBirds.Roles} and
+\texttt{SixBirds.FATCD} of \texttt{lean/full} unchanged. It is ported from the
+first draft of Foundations~IX, with two changed files, and builds with no errors
+and no warnings.
+
+Unlike the integrated project, it proves results about its own
+encoding of Definitions~\ref{def:op-instrument}--\ref{def:op-edits}
+and~\ref{def:op-language}: a general protocol interface for the instrument
+class, and a concrete coupled instrument. The correspondence between that
+encoding and the text of Section~\ref{sec:operational} is a paper argument.
+Lean checks the concrete witness, audit and activation model. The manuscript
+translates it into the record grammar of Section~\ref{sec:fatcd-domain} and the prescribed certificate forms.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.42\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+result & Lean declarations (namespace \texttt{MovingProjection}) & coverage \\
+\midrule
+\endfirsthead
+\toprule
+result & Lean declarations (namespace \texttt{MovingProjection}) & coverage \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Proposition~\ref{prop:op-covers} & \texttt{NativeExperiments.\allowbreak elementary\_\allowbreak iff\_\allowbreak unique\_\allowbreak effect}, \texttt{NativeExperiments.\allowbreak same\_\allowbreak tests\_\allowbreak same\_\allowbreak effect} & class encoding; the one-name publication clause is on paper only \\
+Proposition~\ref{prop:op-readback} & \texttt{NativeExperiments.\allowbreak table\_\allowbreak chain\_\allowbreak iff}, \texttt{NativeExperiments.\allowbreak table\_\allowbreak omitting\_\allowbreak iff}, \texttt{NativeExperiments.\allowbreak readoutOmitting\_\allowbreak iff} & class encoding; the relabeling clause is on paper only \\
+Theorem~\ref{thm:op-omission} & \texttt{Example.\allowbreak adjacent\_\allowbreak factorable}, \texttt{Example.\allowbreak omission\_\allowbreak fails}, \texttt{Example.\allowbreak six\_\allowbreak indispensable\_\allowbreak on\_\allowbreak one\_\allowbreak source}, \texttt{Example.\allowbreak single\_\allowbreak edit\_\allowbreak requires\_\allowbreak all\_\allowbreak six} & coupled instance \\
+Proposition~\ref{prop:op-obstruction} & \texttt{Example.\allowbreak obstructionTolerance\_\allowbreak value}, \texttt{Example.\allowbreak obstruction\_\allowbreak at\_\allowbreak native\_\allowbreak tolerance}, \texttt{Example.\allowbreak no\_\allowbreak factorization} & coupled instance \\
+Lemma~\ref{lem:op-live} & \texttt{NativeExperiments.\allowbreak complete\_\allowbreak iff\_\allowbreak live}, \texttt{NativeExperiments.\allowbreak isBasis\_\allowbreak iff} & class encoding \\
+Theorem~\ref{thm:op-five-families} & (i): \texttt{NativeExperiments.\allowbreak uniform\_\allowbreak and\_\allowbreak split\_\allowbreak same\_\allowbreak elementary\_\allowbreak edits}, \texttt{NativeExperiments.\allowbreak uniform\_\allowbreak clock\_\allowbreak chain\_\allowbreak iff}, \texttt{PrimitiveFamily.\allowbreak uniformClock\_\allowbreak card}; (ii)--(iii): \texttt{Example.\allowbreak every\_\allowbreak position\_\allowbreak live}, \texttt{Example.\allowbreak every\_\allowbreak basis\_\allowbreak two\_\allowbreak grades}, \texttt{Example.\allowbreak minimum\_\allowbreak complete\_\allowbreak catalogue}; (iv): \texttt{Example.\allowbreak six\_\allowbreak with\_\allowbreak terminal\_\allowbreak contract} & class encoding for (i); coupled instance for (iii)--(iv); the class-wide lower bound in (ii) follows on paper by specializing any class-wide complete catalogue to the coupled instrument \\
+Proposition~\ref{prop:op-witness-realization} & \texttt{Example.\allowbreak Manuscript.\allowbreak all\_\allowbreak exact\_\allowbreak witnesses}, \texttt{Example.\allowbreak Manuscript.\allowbreak all\_\allowbreak roles\_\allowbreak active}, \texttt{Example.\allowbreak Manuscript.\allowbreak role\_\allowbreak realization}, \texttt{Example.\allowbreak Manuscript.\allowbreak one\_\allowbreak recorded\_\allowbreak edit\_\allowbreak needs\_\allowbreak all\_\allowbreak six} & concrete witness, audit and activation model; the record-grammar translation is on paper only \\
+\end{longtable}
+}
+
+Remark~\ref{rem:op-tagged}, Theorems~\ref{thm:op-decision}
+and~\ref{thm:op-conservation}, and Appendix~\ref{app:fixed-projection} are not
+mechanized.
+
+\paragraph{Dependency audit.} The package still contains the source's
+development of the signed-core criterion, which Section~\ref{sec:operational}
+cites from Foundations~IX and does not use. The script
+\texttt{audit/DependencyAudit.lean} computes, for each of the 29 declarations
+behind the table, the set of all constants it transitively uses, and flags any
+constant of the signed-core criterion or of its standalone proof components.
+All 29 targets are free of it. Seven positive controls, which use the
+criterion or its standalone proof components, are flagged, confirming that the audit detects the dependence. Every
+target uses only the axioms \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice}. The receipt is \texttt{audit/dependency\_audit.txt}.
+
 \subsection{Trust base and axiom audit}\label{app:trust-base}
 
 The dependency audit accepts only the standard Lean and Mathlib trust base:
@@ -142,7 +204,9 @@ The dependency audit accepts only the standard Lean and Mathlib trust base:
 admitted for any declaration recorded as a theorem. The validation harness
 (\texttt{scripts/validate\_lean.sh}) rejects project-local axioms and
 \texttt{sorry}, and runs a semantic audit that rejects \texttt{:= True} and
-\texttt{:= False} definition stubs and all-purpose residual classifiers. The
+\texttt{:= False} definition stubs and all-purpose residual classifiers.
+
+The
 trust-base check certifies that the typed harness is axiom-clean relative to that
 base; it does not, and is not intended to, upgrade a schema or a trivially-true
 statement to a derivation. The fidelity column of \S\ref{app:table} is the
@@ -150,32 +214,32 @@ governing record of what each declaration establishes.
 
 \subsection{Notes on individual results}\label{app:result-notes}
 
-For each result, the note below records the Lean declaration that corresponds to it and the extent of that correspondence.
+For each result, the note below records the Lean declaration that corresponds to it and the extent of that correspondence. A note reading \emph{schema (projection)} means, as in the legend above, that the declaration's encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
 
 \begin{description}[style=unboxed,leftmargin=0pt,itemsep=3pt]
-  \item[Proposition~\ref{prop:boundary-distinctions}.] The Lean declaration \texttt{SixBirds.boundary\_distinctions} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Proposition~\ref{prop:typed-non-collapse}.] The Lean declaration \texttt{SixBirds.typed\_non\_collapse} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Proposition~\ref{prop:nonclaim-closure}.] The Lean declaration \texttt{SixBirds.nonclaim\_closure} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Proposition~\ref{prop:non-circularity}.] The Lean declaration \texttt{SixBirds.non\_circularity} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Proposition~\ref{prop:non-overbreadth}.] The Lean declaration \texttt{SixBirds.non\_overbreadth} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement. The Lean declaration is identical in statement and proof to \texttt{SixBirds.non\_circularity} and re-extracts the admissibility fields of the record rather than establishing the structural-restriction content of the proposition.
-  \item[Theorem~\ref{thm:six-role-lower-bounds}.] The Lean declaration \texttt{SixBirds.six\_role\_lower\_bounds} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
+  \item[Proposition~\ref{prop:boundary-distinctions}.] The Lean declaration \texttt{SixBirds.boundary\_distinctions} has fidelity schema (projection).
+  \item[Proposition~\ref{prop:typed-non-collapse}.] The Lean declaration \texttt{SixBirds.typed\_non\_collapse} has fidelity schema (projection).
+  \item[Proposition~\ref{prop:nonclaim-closure}.] The Lean declaration \texttt{SixBirds.nonclaim\_closure} has fidelity schema (projection).
+  \item[Proposition~\ref{prop:non-circularity}.] The Lean declaration \texttt{SixBirds.non\_circularity} has fidelity schema (projection).
+  \item[Proposition~\ref{prop:non-overbreadth}.] The Lean declaration \texttt{SixBirds.non\_overbreadth} has fidelity schema (projection). The Lean declaration is identical in statement and proof to \texttt{SixBirds.non\_circularity} and re-extracts the admissibility fields of the record rather than establishing the structural-restriction content of the proposition.
+  \item[Theorem~\ref{thm:six-role-lower-bounds}.] The Lean declaration \texttt{SixBirds.six\_role\_lower\_bounds} has fidelity schema (projection).
   \item[Proposition~\ref{prop:p1-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P1} under parametric hypotheses (alignment, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p1\_witness}).
   \item[Proposition~\ref{prop:p2-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P2} under parametric hypotheses (alignment, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p2\_witness}).
   \item[Proposition~\ref{prop:p3-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P3} under parametric hypotheses (alignment, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p3\_witness}).
   \item[Proposition~\ref{prop:p4-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P4} under parametric hypotheses (alignment, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness; the attached level is fixed to the verification level rather than the structural-categorical level of the prose); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p4\_witness}).
   \item[Proposition~\ref{prop:p5-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P5} under parametric hypotheses (alignment over the same raw-kind cluster used for P1, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p5\_witness}).
   \item[Proposition~\ref{prop:p6-witness}.] The Lean development establishes this for one concrete description \texttt{witnessDescription}\allowbreak\ \texttt{Role.P6} under parametric hypotheses (alignment over event/\allowbreak provenance/\allowbreak replay/\allowbreak check records, threshold attachment, and finite/\allowbreak closed/\allowbreak audited verifications of that fixed witness); the narrowing is recorded in the table of this appendix (\texttt{SixBirds.p6\_witness}).
-  \item[Theorem~\ref{thm:upper-bound-classification}.] The Lean declaration is a check of the classifier: every \texttt{RawKind} branch of \texttt{classifyResidual} lands in a class whose \texttt{CoveredResidualClass} branch is \texttt{True}, and the uncovered constructors \texttt{unresolvedThreat}/\allowbreak\texttt{genuineSeventhRole} are never produced; ``no seventh role'' holds by construction rather than by derivation from feature content. (\texttt{SixBirds.upper\_bound\_classification}).
-  \item[Proposition~\ref{prop:alignment-rules}.] The Lean declaration \texttt{SixBirds.alignment\_rules} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
+  \item[Proposition~\ref{prop:alignment-rules}.] The Lean declaration \texttt{SixBirds.alignment\_rules} has fidelity schema (projection).
   \item[Proposition~\ref{prop:probability-closure}.] The Lean declaration is a single-record check: \texttt{classifyResidual} maps \texttt{RawKind.probability} to \texttt{composite}, whose \texttt{CoveredResidualClass} branch is \texttt{True}; it does not establish the paper's universal probability/uncertainty closure. (\texttt{SixBirds.probability\_closure}).
   \item[Proposition~\ref{prop:causality-closure}.] The Lean declaration is a single-record check: \texttt{classifyResidual} maps \texttt{RawKind.causality} to \texttt{composite}, whose \texttt{CoveredResidualClass} branch is \texttt{True}; the \Pfive{}-inadmissibility content of the proposition is absent and no universal residual-causality closure is established. (\texttt{SixBirds.causality\_closure}).
   \item[Proposition~\ref{prop:agency-closure}.] The Lean declaration is a single-record check: \texttt{classifyResidual} maps \texttt{RawKind.agency} to \texttt{empiricalBridgeAnnotation}, whose \texttt{CoveredResidualClass} branch is \texttt{True}; the \Pone{}-inadmissibility content is absent and no universal residual-agency closure is established. (\texttt{SixBirds.agency\_closure}).
-  \item[Theorem~\ref{thm:decomposition-existence}.] The Lean declaration \texttt{SixBirds.decomposition\_existence} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Theorem~\ref{thm:six-channel-exactness}.] The Lean declaration \texttt{SixBirds.six\_channel\_exactness} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Proposition~\ref{prop:channel-vs-activation}.] The Lean declaration \texttt{SixBirds.channel\_vs\_activation} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
+  \item[Theorem~\ref{thm:upper-bound-classification}.] The Lean declaration is a check of the classifier: every \texttt{RawKind} branch of \texttt{classifyResidual} lands in a class whose \texttt{CoveredResidualClass} branch is \texttt{True}, and the uncovered constructors \texttt{unresolvedThreat}/\allowbreak\texttt{genuineSeventhRole} are never produced; ``no seventh role'' holds by construction rather than by derivation from feature content. (\texttt{SixBirds.upper\_bound\_classification}).
+  \item[Theorem~\ref{thm:decomposition-existence}.] The Lean declaration \texttt{SixBirds.decomposition\_existence} has fidelity schema (projection).
+  \item[Theorem~\ref{thm:six-channel-exactness}.] The Lean declaration \texttt{SixBirds.six\_channel\_exactness} has fidelity schema (projection).
+  \item[Proposition~\ref{prop:channel-vs-activation}.] The Lean declaration \texttt{SixBirds.channel\_vs\_activation} has fidelity schema (projection).
   \item[Proposition~\ref{prop:non-uniqueness}.] The Lean development exhibits two concrete decomposition records of a single description that differ only in their \texttt{P1} channel status; since the status of a channel is fixed by the description, at most one of these records is well-formed, so the Lean declaration does not witness the proposition, and the further sources of non-uniqueness in the prose (level assignments, choice of witness cluster or representation of the witness predicate, residual labels, loss/lift placement) are not mechanized. The Lean declaration is \texttt{SixBirds.non\_uniqueness}.
-  \item[Proposition~\ref{thm:integrated-stress}.] The Lean declaration \texttt{SixBirds.integrated\_stress} has fidelity schema (projection) of the legend above, bundling the six stress conjuncts: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
-  \item[Theorem~\ref{thm:scoped-exact-six}.] The Lean declaration \texttt{SixBirds.scoped\_exact\_six} has fidelity schema (projection) of the legend above: its encoded hypotheses, definitions or record data supply its conclusion; it does not derive the corresponding paper statement.
+  \item[Proposition~\ref{thm:integrated-stress}.] The Lean declaration \texttt{SixBirds.integrated\_stress} has fidelity schema (projection); it bundles the six stress conjuncts.
+  \item[Theorem~\ref{thm:scoped-exact-six}.] The Lean declaration \texttt{SixBirds.scoped\_exact\_six} has fidelity schema (projection).
 \end{description}
 
 \paragraph{The running example.} The module \texttt{SixBirds.Examples.RunningExample}
@@ -184,14 +248,18 @@ constructs a typed proxy for \(D_{\mathrm{ex}}\) as a finite, closed and audited
 equivalence of the lens classes by computation, constructs the \Pone{}, \Pfive{}
 and \Psix{} projections, and gives a well-formed decomposition record with the
 statuses stated in Section~\ref{sec:decomposition-exhaustion}, classifying the
-index record as a presentation variant. For each active status the record
+index record as a presentation variant.
+
+For each active status the record
 checks that the raw record kinds its role requires are present in the
 description; the three projections are constructed separately and are not
 linked to the status field. The absent statuses of \Ptwo{} and \Pthree{} and the
 below-threshold status of \Pfour{} are assigned, not derived from the content,
 and the record does not track a residual set. The typed layer has no
 annotation kind for transitions; the transition is a separate raw record
-referring to the map record of \(F\), and no threshold annotation targets it. The paper's expanded \(D_{\mathrm{ex}}\) explicitly includes a \(q\)-map, a
+referring to the map record of \(F\), and no threshold annotation targets it.
+
+The paper's expanded \(D_{\mathrm{ex}}\) explicitly includes a \(q\)-map, a
 quotient-validity check and claim and audit contents absent from this Lean
 raw-record list. Lean checks kind presence and assigned statuses; it does not
 verify the honesty predicate of Definition~\ref{def:audited}, the paper's \(W_5\) check, or the

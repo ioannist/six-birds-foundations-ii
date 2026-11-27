@@ -80,3 +80,18 @@ credentials*.json
 **/CLAUDE.local.md
 **/.claude.json
 **/.codex_thread_id*
+
+scoop_scan.md
+/comparison/
+
+# Internal revision planning, reviews and prompts (kept on disk)
+/paper/prep/
+
+# arXiv bundle: reproducible with scripts/package_arxiv.py; the manifest stays tracked
+/paper/build/arxiv_source_staging/
+/paper/build/arxiv_source_upload.zip
+/paper/build/*_arxiv_source.zip
+
+# arXiv form aids (like arxiv_submission_notes.md above)
+/paper/submission/arxiv_abstract.txt
+/paper/submission/arxiv_metadata.txt

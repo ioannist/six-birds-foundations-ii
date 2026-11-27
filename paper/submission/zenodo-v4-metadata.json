@@ -1,0 +1,437 @@
+{
+  "title": "Six Birds Foundations II: Admissibility, Meta-Theory, and the Exact-Six Program",
+  "description": "<p>Audited Markov instruments combine finite marked Markov laws with records of support, disclosures, licences and published checks. Every elementary edit of such an instrument has one of six types. On a coupled two-grade instrument, two states are connected at every positive rational tolerance, and every connecting chain uses all six types. In the declared single-write command language, five command families suffice for the class and no fewer do; one grade-indexed command performs both disclosure types. On the coupled instrument, at every such tolerance, the five-family catalogue is the unique minimum among complete catalogues, and the minimum rises to six families when each family name must determine whether the terminal readout changes. The paper gives witness predicates for the six closure roles of Six Birds Foundations I (descent, macro-specification representability, route coherence, staged order, quotient packaging and audit) on a delimited domain of finite audited typed closure descriptions. One description realizes all six as active projections, each tied to a measured edit effect. Each role occurs in some description, and every description in the domain admits a decomposition record covering all its features, with one channel per role. Under a recognition hypothesis (assumed, not derived), no feature is left as an unresolved candidate or as a recorded screen for a seventh role. On a probe family, deciding the hypothesis is complete for nondeterministic exponential time for relational two-variable sentences, with the signature part of the input, and undecidable for equality-free three-variable sentences, even over one binary relation. The specified stochastic encoding of conservative networks satisfies the hypothesis. The six channels are definitional: the paper does not derive the number six or claim six roles for all of emergence. A Lean development accompanies the paper.</p>",
+  "publication_date": "2026-11-25",
+  "version": "v4",
+  "keywords": [
+    "admissibility",
+    "meta-theory",
+    "exact-six program",
+    "closure calculus",
+    "finite audited typed closure descriptions",
+    "role decomposition",
+    "recognition hypothesis",
+    "emergence calculus",
+    "Six Birds Theory",
+    "audited Markov instruments",
+    "command families",
+    "decision problem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2602.00134",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.19187777",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.18906902",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2510.01346",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1088/1367-2630/13/11/113036",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1126/science.177.4047.393",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/CBO9781139172752",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/978-1-4612-1674-2",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "978-0-674-45818-5",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1017/S0960129500000049",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/CBO9781139167093",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1017/CBO9780511809088",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/978-3-030-79876-5_37",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1007/BF01700692",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1145/1265530.1265535",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1007/BFb0058656",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1145/363235.363259",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF00878100",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "978-0-442-04328-5",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1093/acprof:oso/9780199276196.001.0001",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/978-3-662-07003-1",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.2307/2266895",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-1-4757-4721-8",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "978-88-7088-105-9",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/3-540-48184-2_32",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "978-0-13-115007-2",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "978-0-7503-0606-5",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1017/CBO9780511803161",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1088/0034-4885/75/12/126001",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/0198244274.001.0001",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.5281/zenodo.24494014",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.19390155",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.2307/421196",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01681344",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/RevModPhys.48.571",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1063/1.4886396",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-030-30806-3_7",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.CONCUR.2019.14",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1016/j.jcss.2021.02.006",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/B978-0-08-012975-4.50028-X",
+      "relation": "cites",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "10.2307/1968867",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01696781",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-662-58771-3_11",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1145/3372885.3373824",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1080/00029890.1973.11993265",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.cosrev.2010.09.009",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01565412",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "978-0-471-27601-2",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.2307/3215235",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0890-5401(91)90030-6",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1023/A:1010388907793",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2307/2267170",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-1-4613-9771-7",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1561/1900000006",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1145/263699.263712",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1002/malq.19750210118",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-642-59207-2",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1090/coll/041",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.48550/arXiv.2505.00524",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/978-3-642-19835-9_30",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1103/PhysRevX.12.031025",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevE.94.052117",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2307/1909285",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevE.85.041125",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.125.110601",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1145/3501714.3501743",
+      "relation": "cites",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "10.1609/aaai.v33i01.33012678",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1007/s41237-016-0008-2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.18439737",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1093/acprof:oso/9780199278220.001.0001",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1111/nous.12241",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1111/0029-4624.31.s11.17",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1142/S0219525914500076",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.2402.09090",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1073/pnas.1314922110",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1371/journal.pcbi.1008289",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.2602.16612",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/978-3-031-86319-6_21",
+      "relation": "cites",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "10.2139/ssrn.7496179",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.2139/ssrn.7443099",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.29302",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.13951",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.48550/arXiv.2510.02649",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

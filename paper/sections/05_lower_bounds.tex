@@ -26,6 +26,16 @@ by at least one admissible description in \FATCD{}. This is an occurrence
 theorem, not an exhaustion theorem.
 \end{theorem}
 
+\begin{remark}[Occurrence and coupled realization]\label{rem:occurrence-vs-coupled}
+The descriptions \(D_1,\ldots,D_6\) are separate: each shows that one role
+occurs. Section~\ref{sec:operational} gives a coupled realization on one
+audited Markov instrument, a single description in \FATCD{} with an active
+projection for every role, each tied to a measured change of a type that every
+connecting chain of a fixed pair of instrument states must use
+(Proposition~\ref{prop:op-witness-realization} and
+Theorem~\ref{thm:op-omission}).
+\end{remark}
+
 A witness for role \(P_i\) consists of the data specified below,
 following the role-projection discipline of
 \S\ref{subsec:derived-role-projections} and the threshold-attachment
@@ -79,14 +89,18 @@ projection, and explicit nonclaim record. The finite-description,
 closure, and audit/bookkeeping verifications are routine once these
 data are placed in a description built from the raw grammar of
 \S\ref{subsec:raw-grammar} and checked against the admissibility
-conditions of \S\ref{subsec:conditions}. In the \Pone{} construction,
+conditions of \S\ref{subsec:conditions}.
+
+In the \Pone{} construction,
 \(\sim\) is a relation on the source records and \(\sim'\) a relation on
 the target records; descent asks whether \(x\sim y\) implies
 \(F(x)\sim' F(y)\). In the constructions, \(\mathrm{Ann}_\Theta[t]\) is a
 threshold annotation whose recorded label is \(t\), and
 \(v_i^{\mathrm{fin}}, v_i^{\mathrm{cl}}, v_i^{\mathrm{aud}}\) are the checks
 that \(D_i\) satisfies Definitions~\ref{def:finite}, \ref{def:closed}
-and~\ref{def:audited}. \par\emph{Annotations.} In each construction, \(D_i\) includes a claim
+and~\ref{def:audited}.
+
+\par\smallskip\emph{Annotations.} In each construction, \(D_i\) includes a claim
 annotation naming \(C_i\), \(W_i\), the asserted check result, hypotheses and
 scope, and an audit annotation referencing it and the finite evidence used by
 the check, together with the threshold, level, witness-schema, collapse-case
@@ -97,13 +111,17 @@ the claim explicitly names \(P_i\) and \(C_i\), and the threshold,
 witness-schema, collapse-case, level and nonclaim annotations each have a
 target field listing exactly \(C_i\). The verification \(v_i^{\mathrm{aud}}\) is the check that
 these entries are honest in the sense of Definition~\ref{def:audited}, not
-merely present. \par\emph{Fields.} Each \(D_i\) contains only the displayed witness records, their declared
+merely present.
+
+\par\smallskip\emph{Fields.} Each \(D_i\) contains only the displayed witness records, their declared
 inputs, and the stated annotations. Every content record either contributes a
 required field to an aligned subcluster of \(C_i\), carries a covered \(P_i\)
 seed, or is role-neutral data without an assertion of its own, such as a record named
 in a declared domain, codomain, source or target field of a required-field
 contributor, whether or not a check reads it. No content record
-makes an assertion independent of the displayed witness. Relation records
+makes an assertion independent of the displayed witness.
+
+Relation records
 other than \(\mathrm{Real}\) in \(D_2\), and map, path, index and state
 records, carry only datum and reference fields; every law,
 invariant or comparison is a field of the displayed check, comparison or
@@ -112,7 +130,9 @@ only its typing, target and label \(t\), and each level annotation carries only
 its typing, target and level; each claim annotation carries, besides its
 statement and hypothesis fields, only datum and reference fields; and each
 collapse-case, nonclaim, promotion and translation annotation carries only
-datum and reference fields. \par\emph{Audits.} In each \(D_i\), the audit of the \(W_i\) claim
+datum and reference fields.
+
+\par\smallskip\emph{Audits.} In each \(D_i\), the audit of the \(W_i\) claim
 lists the row's content certificates carried by members of \(C_i\), each
 recomputed true, and a certificate \((W_i(C_i),\mathrm{true})\); its conclusion
 is \(W_i(C_i)\). The latter certificate is recomputed after the content checks
@@ -132,13 +152,24 @@ of declared use quotient. Let \(F:S\to S\) be a
 map record whose declared use is \emph{update}, with \(F(x)=x'\),
 \(F(y)=y'\), \(F(x')=x'\), and \(F(y')=y'\). A comparison record checks
 \(x\sim y\) but \(F(x)\not\sim'F(y)\); hence the related source pair witnesses
-the descent obstruction. Attach a threshold annotation
+the descent obstruction.
+
+Attach a threshold annotation
 \(\Theta_1 = \mathrm{Ann}_\Theta[\text{descent obstruction}]\) to the
 cluster \(C_1\) comprising these records, and record a witness-schema annotation naming \Pone{} and the \(W_1\) row;
 \(W_1(C_1)\) holds by alternative (b), since the comparison record names
 \((x,y)\) and carries the certificate
-\((x\sim y\wedge((x\in\mathrm{dom}F\leftrightarrow y\notin\mathrm{dom}F)\vee(x\in\mathrm{dom}F\wedge y\in\mathrm{dom}F\wedge F(x)\sim'F(x)\wedge F(y)\sim'F(y)\wedge\neg F(x)\sim'F(y))),\mathrm{true})\),
-whose second disjunct recomputes true. Take \(\mathrm{Level}_1\) on the verification
+\[
+\begin{aligned}
+&(x\sim y\\
+&\quad\wedge((x\in\mathrm{dom}F\leftrightarrow y\notin\mathrm{dom}F)\\
+&\qquad\vee(x\in\mathrm{dom}F\wedge y\in\mathrm{dom}F\\
+&\qquad\qquad\wedge F(x)\sim'F(x)\wedge F(y)\sim'F(y)\wedge\neg F(x)\sim'F(y))),\mathrm{true}),
+\end{aligned}
+\]
+whose second disjunct recomputes true.
+
+Take \(\mathrm{Level}_1\) on the verification
 level, and let \(\pi_1(D_1)\) be the derived active projection
 interpreting \(C_1\) via \((\Theta_1,W_1,\mathrm{Level}_1)\). The
 finiteness, closure, and audit verifications \(v_1^{\mathrm{fin}},
@@ -162,31 +193,48 @@ There exists \(D_2 \in \FATCD{}\) with a derived active projection
 \end{proposition}
 
 \begin{proof}
-Let \(D_2\) carry the state records \(0,1,2,3\), the candidate class of
-realizers; an object record \(S_2\) listing \(0,1,2,3\), declared as the domain
-of \(q\) and as the candidate class of \(\mathrm{Real}\); a quotient object record \(\{A,B\}\) and a map record \(q\) of
+Let \(D_2\) carry
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item the state records \(0,1,2,3\), the candidate class of
+realizers;
+  \item an object record \(S_2\) listing \(0,1,2,3\), declared as the domain
+of \(q\) and as the candidate class of \(\mathrm{Real}\);
+  \item a quotient object record \(\{A,B\}\) and a map record \(q\) of
 declared use packaging with \(q(0)=q(1)=A\) and \(q(2)=q(3)=B\), whose kernel
-\(E\) the comparison uses; a predicate record \(s\) declared as a
-macro-specification with formula \(s(r)\equiv(r=0\lor r=2)\); a relation record
+\(E\) the comparison uses;
+  \item a predicate record \(s\) declared as a
+macro-specification with formula \(s(r)\equiv(r=0\lor r=2)\);
+  \item a relation record
 \(\mathrm{Real}=\{(0,s),(2,s)\}\), of declared use \emph{realization}, with
 candidate class \(K=\{0,1,2,3\}\) and target \(s\),
 whose datum fields record the formula's values true, false, true, false at \(0,1,2,3\) and which carries
 the certificate \((s(0),\mathrm{true})\) exhibiting the satisfying realizer
-\(0\); and a comparison record carrying the certificate
+\(0\);
+  \item and a comparison record carrying the certificate
 \((q(0)=q(1)\wedge s(0)\wedge\neg s(1),\mathrm{true})\), certifying that the
 \(E\)-class \(\{0,1\}\) meets both the realizer set \(\{0,2\}\) and its
 complement \(\{1,3\}\) in \(K\), since \(0\in\{0,2\}\) and \(1\notin\{0,2\}\)
 although \(q(0)=q(1)\), so that
 realizability is not reducible to quotient-class equality alone; the finite quotient-class comparison data are
 fields of this comparison record, and any separately declared class
-identifiers belong to \(C_2\). Attach
+identifiers belong to \(C_2\).
+\end{itemize}
+
+Attach
 \(\Theta_2 = \mathrm{Ann}_\Theta[\text{nontrivial representability}]\)
 to the cluster \(C_2\) of the records \(0,1,2,3\), \(S_2\), \(q\), \(\{A,B\}\), \(s\), \(\mathrm{Real}\) and the comparison record (the comparison reads no class-identifier record; the object records \(A\), \(B\), which occur only as values of \(q\) and are listed by \(\{A,B\}\), are declared records of \(D_2\) outside \(C_2\), have no assertion field and satisfy (R3)), and record a witness-schema annotation naming \Ptwo{} and the \(W_2\) row,
-and \(W_2(C_2)\) holds by the satisfying branch: \(s\) has the single free
-variable \(r\), \(\mathrm{Real}\) records \(s\) at each member of \(K\) and
-exhibits the realizer \(0\), and the comparison certifies that the class
+and \(W_2(C_2)\) holds by the satisfying branch:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(s\) has the single free
+variable \(r\),
+  \item \(\mathrm{Real}\) records \(s\) at each member of \(K\) and
+exhibits the realizer \(0\),
+  \item and the comparison certifies that the class
 \(\{0,1\}\) of \(\ker q\), whose domain \(S_2\) contains \(K\), meets both
-\(\{0,2\}\) and \(\{1,3\}\). Take
+\(\{0,2\}\) and \(\{1,3\}\).
+\end{itemize}
+
+Take
 \(\mathrm{Level}_2\) on the verification level, and let \(\pi_2(D_2)\)
 be the derived active projection determined by
 \((C_2,\Theta_2,W_2,\mathrm{Level}_2)\). The finiteness, closure, and
@@ -203,24 +251,47 @@ There exists \(D_3 \in \FATCD{}\) with a derived active projection
 \end{proposition}
 
 \begin{proof}
-Let \(D_3\) carry a state record \(u\) and an object record \(U\) listing \(u\);
-generating moves \(a,b\), recorded as map records of declared use
+Let \(D_3\) carry
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a state record \(u\) and an object record \(U\) listing \(u\);
+  \item generating moves \(a,b\), recorded as map records of declared use
 \emph{other} with declared source and target \(U\) and \(a(u)=b(u)=u\);
-two path records \(\rho_1=ab\) and \(\rho_2=ba\), each listing the successive
+  \item two path records \(\rho_1=ab\) and \(\rho_2=ba\), each listing the successive
 records \((u,u,u)\), both from \(u\) to \(u\) and each referencing the
-comparison record; and a comparison record referencing both \(\rho_1\) and \(\rho_2\) and carrying the
-rewrite rule \(aa\to a\) as a rule field (Definition~\ref{def:raw-record}) holding the pair of words \((aa,a)\), the finite monoid \(N=\{e,\bar a,\bar b\}\), its elements recorded as the rational constants \(e=0\), \(\bar a=1\), \(\bar b=2\) in a list field and its multiplication as a finite table field, with
-\(ey=y\) and \(xy=x\) for \(x\neq e\), the images \(\varphi(a)=\bar a\) and
-\(\varphi(b)=\bar b\), a move-list datum field \(M=(a,b)\), and a certificate whose
+comparison record;
+  \item and a comparison record referencing both \(\rho_1\) and \(\rho_2\) and carrying
+  \begin{itemize}[topsep=2pt,itemsep=1pt]
+    \item the
+rewrite rule \(aa\to a\) as a rule field (Definition~\ref{def:raw-record}) holding the pair of words \((aa,a)\),
+    \item the finite monoid \(N=\{e,\bar a,\bar b\}\), its elements recorded as the rational constants \(e=0\), \(\bar a=1\), \(\bar b=2\) in a list field and its multiplication as a finite table field, with
+\(ey=y\) and \(xy=x\) for \(x\neq e\),
+    \item the images \(\varphi(a)=\bar a\) and
+\(\varphi(b)=\bar b\),
+    \item a move-list datum field \(M=(a,b)\),
+    \item and a certificate whose
 formula is the full prescribed \(W_3\)(a) condition, reading \(R,N,e,m,\varphi,M\)
-from the comparison record and \(w_1,w_2\) from the route records. The
+from the comparison record and \(w_1,w_2\) from the route records.
+  \end{itemize}
+\end{itemize}
+
+The
 assignments \(R=((aa,a))\), \(M=(a,b)\), \(w_1=ab\), \(w_2=ba\) specify their
-recorded values, not literal substitutions in the certificate. It checks that \(e\in N\), that \(N\) is closed under \(m\) and
-associative with identity \(e\), that \(\varphi(a),\varphi(b)\in N\), that \(\varphi(\lambda)=\varphi(\mu)\) for each pair \((\lambda,\mu)\) listed in that datum field (here \(\varphi(aa)=\bar a=\varphi(a)\)), and that
+recorded values, not literal substitutions in the certificate. It checks
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item that \(e\in N\),
+  \item that \(N\) is closed under \(m\) and
+associative with identity \(e\),
+  \item that \(\varphi(a),\varphi(b)\in N\),
+  \item that \(\varphi(\lambda)=\varphi(\mu)\) for each pair \((\lambda,\mu)\) listed in that datum field (here \(\varphi(aa)=\bar a=\varphi(a)\)),
+  \item and that
 \(\varphi^{m,e}(w_{\rho_1})\ne\varphi^{m,e}(w_{\rho_2})\), where \(w_{\rho_j}\) is the recorded word of \(\rho_j\) (here \(ab\) and \(ba\)) and \(m\) is
-the recorded multiplication table. On the displayed table,
+the recorded multiplication table.
+\end{itemize}
+On the displayed table,
 \(\varphi^{m,e}(ab)=\bar a\) and
-\(\varphi^{m,e}(ba)=\bar b\). Let
+\(\varphi^{m,e}(ba)=\bar b\).
+
+Let
 \(C_3=\{u,U,a,b,\rho_1,\rho_2,\text{comparison}\}\).
 Attach \(\Theta_3 = \mathrm{Ann}_\Theta[\text{route mismatch}]\) to the
 cluster \(C_3\), and
@@ -234,6 +305,7 @@ projection determined by
 \(v_3^{\mathrm{fin}}, v_3^{\mathrm{cl}}, v_3^{\mathrm{aud}}\) then
 follow. The nonclaim \(n_3\) excludes conflation with
 \Pone{} route undefinedness and with direct cross-level comparison.
+
 Routes are compared in the category presented by the recorded moves and rules,
 not by equality of composite maps: here \(a\) and \(b\) have the same graph on
 \(\{u\}\), and the witness certifies only that the recorded rules do not
@@ -249,18 +321,27 @@ There exists \(D_4 \in \FATCD{}\) with a derived active projection
 \end{proposition}
 
 \begin{proof}
-Let \(D_4\) carry index records \(0,\tfrac12,1,2\); object records
+Let \(D_4\) carry
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item index records \(0,\tfrac12,1,2\);
+  \item object records
 \(\{0\},\{1\},\{2\}\) listing one index record each, and object records
-\(I=\{0,1,2\}\) and \(I'=\{0,\tfrac12,1,2\}\); order records listing the pairs \((0,1),(0,2),(1,2)\)
-on \(I\) and all six pairs of \(0<\tfrac12<1<2\) on \(I'\); transition records
+\(I=\{0,1,2\}\) and \(I'=\{0,\tfrac12,1,2\}\);
+  \item order records listing the pairs \((0,1),(0,2),(1,2)\)
+on \(I\) and all six pairs of \(0<\tfrac12<1<2\) on \(I'\);
+  \item transition records
 \(t_{01}:\{0\}\to\{1\}\) with \(t_{01}(0)=1\) and \(t_{12}:\{1\}\to\{2\}\) with
-\(t_{12}(1)=2\); and a refinement record
+\(t_{12}(1)=2\);
+  \item and a refinement record
 for the inclusion \(I\hookrightarrow I'\).
+\end{itemize}
 Every endpoint and index reference resolves to a declared record. Each
 order, transition and refinement record carries its certificate as a law
 field: finite certificates check that both orders are irreflexive and
 transitive and each relates at least one pair, that each transition is defined on its declared domain with values
-in its declared codomain, and that the refinement maps \(I\) into \(I'\) and preserves order, each certificate being the prescribed law formula of Section~\ref{sec:primitive-role-architecture} for its record. Attach
+in its declared codomain, and that the refinement maps \(I\) into \(I'\) and preserves order, each certificate being the prescribed law formula of Section~\ref{sec:primitive-role-architecture} for its record.
+
+Attach
 \(\Theta_4=\mathrm{Ann}_\Theta[\text{nontrivial stage/refinement}]\)
 to the cluster \(C_4\) comprising these records, and record a
 witness-schema annotation naming \Pfour{} and the \(W_4\) row; \(W_4(C_4)\)
@@ -288,14 +369,34 @@ There exists \(D_5 \in \FATCD{}\) with a derived active projection
 \end{proposition}
 
 \begin{proof}
-Take two distinct declared object records \(x,y\) (the micro-elements), an object record
-listing them as the declared domain of \(q\), a declared state record \(*\) and a
-quotient object record \(Q\) listing it, the relation record \(E\), of declared use
-quotient, relating both, and the map record \(q:\{x,y\}\to Q\), with declared use \emph{packaging}, sending both to \(*\). Writing \(X=\{x,y\}\) for the declared domain, the finite check
+Take
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item two distinct declared object records \(x,y\) (the micro-elements),
+  \item an object record
+listing them as the declared domain of \(q\),
+  \item a declared state record \(*\) and a
+quotient object record \(Q\) listing it,
+  \item the relation record \(E\), of declared use
+quotient, relating both,
+  \item and the map record \(q:\{x,y\}\to Q\), with declared use \emph{packaging}, sending both to \(*\).
+\end{itemize}
+Writing \(X=\{x,y\}\) for the declared domain, the finite check
 record carries the certificate, recomputed true,
-\begin{multline*}\forall u,v\in X\,(E(u,v)\leftrightarrow q(u)=q(v))\wedge x\ne y\wedge q(x)=q(y)\\ \wedge\forall z\in Q\,\exists u\in X\,(q(u)=z)\wedge\forall u\in|E|\,(u\in X)\wedge\forall u\in X\,(q(u)\in Q).\end{multline*} Thus
+\[
+\begin{aligned}
+&\forall u,v\in X\,(E(u,v)\leftrightarrow q(u)=q(v))\\
+&\wedge x\ne y\\
+&\wedge q(x)=q(y)\\
+&\wedge\forall z\in Q\,\exists u\in X\,(q(u)=z)\\
+&\wedge\forall u\in|E|\,(u\in X)\\
+&\wedge\forall u\in X\,(q(u)\in Q).
+\end{aligned}
+\]
+Thus
 \(x\ne y\), \(q(x)=q(y)\), and the complete quotient-validity condition in the
-\(W_5\) row holds. Let \(C_5\) comprise these declared records and this check,
+\(W_5\) row holds.
+
+Let \(C_5\) comprise these declared records and this check,
 and let \(D_5\) carry them. Attach
 \(\Theta_5 = \mathrm{Ann}_\Theta[\text{nontrivial quotient packaging}]\)
 to the cluster \(C_5\) comprising these records, and record a
@@ -316,18 +417,31 @@ There exists \(D_6 \in \FATCD{}\) with a derived active projection
 \end{proposition}
 
 \begin{proof}
-Let \(D_6\) consist of state records \(s_0,s_1,s_2\); an event record \(e\)
-referencing \(s_0\); a trace record \(\tau\) listing \((s_0,s_1,s_2)\) and
-referencing \(e\); a provenance record referencing \(e\) and \(\tau\); a map
+Let \(D_6\) consist of
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item state records \(s_0,s_1,s_2\);
+  \item an event record \(e\)
+referencing \(s_0\);
+  \item a trace record \(\tau\) listing \((s_0,s_1,s_2)\) and
+referencing \(e\);
+  \item a provenance record referencing \(e\) and \(\tau\);
+  \item a map
 record \(t:\{s_0,s_1\}\to\{s_0,s_1,s_2\}\) of declared use other, with declared
-object records for its source and target, and \(t(s_0)=s_1\), \(t(s_1)=s_2\); and a
+object records for its source and target, and \(t(s_0)=s_1\), \(t(s_1)=s_2\);
+  \item and a
 check record referencing \(\tau\) and \(t\) that carries the certificate
-\(\tau_1=t(\tau_0)\wedge\tau_2=t(\tau_1)\), recomputed true; together with the annotations listed below. Let \(C_6\) consist of \(s_0,s_1,s_2\), \(e\), \(\tau\), the provenance record, \(t\), the source and target object records of \(t\), and the check record. Record a claim annotation \(c_\tau\) referencing \(e\), \(\tau\) and the check record, whose statement is the formula \(\tau_1=t(\tau_0)\wedge\tau_2=t(\tau_1)\) of the check record's certificate (so \(c_\tau\) satisfies the representation condition of Definition~\ref{def:annotations}), with an audit \(a_\tau\) referencing
+\(\tau_1=t(\tau_0)\wedge\tau_2=t(\tau_1)\), recomputed true;
+\end{itemize}
+together with the annotations listed below.
+
+Let \(C_6\) consist of \(s_0,s_1,s_2\), \(e\), \(\tau\), the provenance record, \(t\), the source and target object records of \(t\), and the check record. Record a claim annotation \(c_\tau\) referencing \(e\), \(\tau\) and the check record, whose statement is the formula \(\tau_1=t(\tau_0)\wedge\tau_2=t(\tau_1)\) of the check record's certificate (so \(c_\tau\) satisfies the representation condition of Definition~\ref{def:annotations}), with an audit \(a_\tau\) referencing
 \(c_\tau\), \(e\), \(\tau\), the provenance record, \(t\) and the check record and certifying
 precisely those equations from the check record; both are assigned to the
 active \Psix{} projection; then record the claim naming \Psix{} and
 \(C_6\) with a second audit \(a_6\) certifying \(W_6(C_6)\), whose
-\(\Audit{D}\) conjunct is discharged by \(a_\tau\). Attach
+\(\Audit{D}\) conjunct is discharged by \(a_\tau\).
+
+Attach
 \(\Theta_6 = \mathrm{Ann}_\Theta[\text{nontrivial audit schema}]\) to
 the cluster \(C_6\), and record a
 witness-schema annotation naming \Psix{} and the \(W_6\) row; \(W_6(C_6)\)
@@ -336,7 +450,9 @@ references \(e\), and the check record, which references \(\tau\) and carries
 \(\tau_1=t(\tau_0)\wedge\tau_2=t(\tau_1)\), exactly the conjunction of
 successive-entry replay equalities that the \(W_6\) row requires; and
 \(a_\tau\in\mathrm{Audit}_0(D_6)\) refers to \(c_\tau\), \(e\), \(\tau\) and the check
-record and concludes that formula. Take \(\mathrm{Level}_6\) on the verification
+record and concludes that formula.
+
+Take \(\mathrm{Level}_6\) on the verification
 level, and let \(\pi_6(D_6)\) be the derived active projection
 determined by \((C_6,\Theta_6,W_6,\mathrm{Level}_6)\). The routine
 verifications \(v_6^{\mathrm{fin}}, v_6^{\mathrm{cl}},

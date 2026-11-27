@@ -1,0 +1,29 @@
+% Anatomy of a description and of a role projection (Section 1.4 preview).
+\begin{tikzpicture}[font=\small,>=Stealth,
+  bx/.style={draw,rounded corners=2pt,align=left,inner sep=5pt},
+  hd/.style={font=\small\bfseries}]
+% description
+\draw[rounded corners=4pt,thick] (0,0.55) rectangle (15.6,3.9);
+\node[hd,anchor=north west] at (0.15,3.8) {A description \(D\in\FATCD{}\): its raw content \(\Raw{D}\)};
+\node[bx,text width=42mm,anchor=north west,minimum height=19mm] (cont) at (0.3,3.1) {%
+  \textbf{Content records}\\[1pt]
+  objects, maps, relations, paths, transitions, traces, checks};
+\node[bx,text width=46mm,anchor=north west,minimum height=19mm] (ann) at (5.25,3.1) {%
+  \textbf{Structural annotations}\\[1pt]
+  level, threshold, lift, forgetting, visibility, empirical bridge};
+\node[bx,text width=42mm,anchor=north west,minimum height=19mm,fill=black!8] (aud) at (10.6,3.1) {%
+  \textbf{Bookkeeping annotations}\\[1pt]
+  among them \(\Audit{D}\): an honest audit for every claim that \(D\) carries};
+% cluster and projection
+\node[bx,text width=64mm,anchor=north west] (cl) at (0.3,-0.35) {%
+  \textbf{Cluster} \(C\) of raw features,\\ to be read as the role \(P_i\)};
+\node[bx,text width=72mm,anchor=north west] (att) at (7.6,-0.35) {%
+  \textbf{Attachment data} on \(C\): threshold, witness schema, collapse cases, level, nonclaim, audit};
+\node[bx,text width=144mm,anchor=north west,thick,align=center] (proj) at (0.3,-2.2) {%
+  \textbf{Role projection} \(\pi_i(D)\): admissibility requires \(W_i(C)\), the required
+  attachments, and the checks of Definition~\ref{def:role-projection}};
+\draw[->] (cl.north|-0,0.55) -- (cl.north);
+\draw[->] (att.north|-0,0.55) -- (att.north);
+\draw[->] (cl.south) -- (cl.south|-proj.north);
+\draw[->] (att.south) -- (att.south|-proj.north);
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+% Schematic of one audited Markov instrument (Section 10.1). TikZ only.
+\begin{tikzpicture}[font=\small,>=Stealth,
+  st/.style={draw,rounded corners=2pt,inner sep=0pt,minimum height=9mm},
+  hd/.style={font=\small\bfseries},
+  note/.style={font=\footnotesize,align=left},
+  cellb/.style={draw,minimum size=5mm,inner sep=0pt,font=\footnotesize}]
+% (a) one marked step
+\node[hd,anchor=west] at (0,3.55) {(a) One marked step};
+\node[st,minimum width=28mm] (A) at (1.5,2.55) {};
+\draw (A.north) -- (A.south);
+\node at ([xshift=-7mm]A.center) {base \(g\)};
+\node at ([xshift=7mm]A.center) {cell \(u\)};
+\node[st,minimum width=28mm] (B) at (6.0,2.55) {};
+\draw (B.north) -- (B.south);
+\node at ([xshift=-7mm]B.center) {base \(h\)};
+\node at ([xshift=7mm]B.center) {cell \(v\)};
+\draw[->,thick] (A) -- node[above] {mark \(m\)} (B);
+\node[anchor=west] (eq) at (0.0,1.45)
+  {\(P_m\bigl((g,u),(h,v)\bigr)=\theta_m\cdot Q_m(g,h)\cdot L_m(g,h;u,v)\)};
+\node[note,anchor=north west] at (0.0,1.05) {%
+  \(\theta_m\): rate of mark \(m\)\\
+  \(Q_m\): base kernel, fixed by the responses \(\alpha_{mi}\)\\
+  \(L_m\): conditional register table};
+% (b) what is measured
+\node[hd,anchor=west] at (8.3,3.55) {(b) What an experimenter reads};
+\node[note,anchor=north west,text width=72mm] at (8.3,3.2) {%
+  \textbf{Base} \(X\): probes \(\chi_i:X\to\{\pm1\}\); the signed signal of mark \(m\)
+  is \(\theta_m\alpha_{mi}\).\\[3pt]
+  \textbf{Timed words} of marks: a \emph{licence} holds a comparison \(w\sim w'\)
+  of equal-length words (equal probability, equal projected endpoint law).\\[3pt]
+  \textbf{Named queries}: a \emph{publication} cites a ratio of the masses of two
+  equal-duration words, or a calibration \(\alpha_{mi}=c\).\\[3pt]
+  \textbf{Register} \(R\): only through the disclosure schedule
+  \(F_0,\ldots,F_n\), one partition of \(R\) per grade, refining with the grade.};
+% (c) schedule strip
+\node[hd,anchor=west] at (0,-1.55) {(c) Disclosing the register \(R=\{0,1,2,3\}\) at one grade};
+\foreach \x in {0,1,2,3}{\node[cellb] at (0.4+0.5*\x,-2.35) {\x};}
+\node[note,anchor=west] at (2.4,-2.35) {one block: only constant decisions};
+\draw[->,thick] (6.6,-2.35) -- node[above,font=\footnotesize] {disclose} (8.2,-2.35);
+\foreach \x in {0,1}{\node[cellb] at (8.8+0.5*\x,-2.35) {\x};}
+\foreach \x in {2,3}{\node[cellb] at (8.95+0.5*\x,-2.35) {\x};}
+\node[note,anchor=west] at (10.9,-2.35) {split \(F_*=\{0,1\}\mid\{2,3\}\)};
+\end{tikzpicture}

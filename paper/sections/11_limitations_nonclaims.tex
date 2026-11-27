@@ -41,6 +41,33 @@ It does not assert:
   \item that broader domains require no further work.
 \end{itemize}
 
+\subsection{Scope of the operational results}\label{subsec:operational-scope}
+
+The results of Section~\ref{sec:operational} hold for the declared instrument
+class and the declared command language.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item The six edit types are derived from a declared model, its measured
+    coordinates, its clock and its unlabelled edit relation. They are not a
+    derivation of the number six, and non-omittability is shown only under
+    deleting an effect from that edit language, with no lower bound over
+    alternative witness languages.
+  \item The five-family sufficiency and the class-wide lower bound concern the
+    declared single-write language. Uniqueness and the terminal-readout contract
+    concern the coupled two-grade instrument at every positive rational
+    tolerance. Four families suffice in a language where one shared command offers
+    every lawful tagged held-test cover increment and a schedule command offers
+    single writes at all grades (Remark~\ref{rem:op-tagged}).
+  \item The coupled description \(D_E\) is in \FATCD{}, but its membership in
+    \(\FATCD_{\mathrm{RH}}\) is unestablished.
+  \item The results on the recognition hypothesis concern one probe family and
+    one family of conservation networks. They do not establish minimality of the
+    six roles among independently specified alternative description languages,
+    and they are not mechanized. Appendix~\ref{app:fixed-projection} is not
+    mechanized.
+  \item The signed-core criterion and the profile-step classification are cited
+    from Foundations~IX~\citep{Tsiokos2026OneWordAgainstTwo}, not reproved.
+\end{itemize}
+
 \subsection{Global nonclaims}\label{subsec:global-nonclaims}
 
 Each nonclaim below is preserved throughout the paper and is enforced
@@ -55,12 +82,14 @@ locally by the theorem-chain result that would otherwise overread it.
   \item \emph{No global primitive-independence theorem.} Typed
     non-collapse (Proposition~\ref{prop:typed-non-collapse}) is the
     only claim made at that level; no global independence notion is defined
-    or claimed.
+    or claimed. The non-omittability of Theorem~\ref{thm:op-omission} is
+    deletion within one declared edit language.
   \item \emph{No empirical realization.} Empirical-bridge admissibility
     (Definition~\ref{prop:empirical-bridge}) admits
     threshold-dependent, level-indexed, instrument-visible substrate
     evidence; it does not assert that any \(D \in \FATCD{}\) is itself
-    a substrate observation.
+    a substrate observation. The realization of Section~\ref{sec:operational}
+    is on a mathematical instrument, not a substrate.
   \item \emph{No unsupported unique selected lift.} The displayed atlas lifts
     are selected and, except where uniqueness is proved and recorded (as for
     a descended map), non-unique; a local uniqueness assertion is admissible

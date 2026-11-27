@@ -1,0 +1,34 @@
+% Six effects, five generators (Section 10): positions, edit types, command families.
+\begin{tikzpicture}[font=\small,>=Stealth,
+  wpos/.style={draw,rounded corners=2pt,minimum width=42mm,minimum height=7.5mm,align=center},
+  typ/.style={draw,rounded corners=2pt,minimum width=38mm,minimum height=7.5mm,align=center},
+  fam/.style={draw,rounded corners=2pt,minimum width=30mm,minimum height=7.5mm,align=center},
+  hd/.style={font=\small\bfseries,align=center}]
+\node[hd] at (0,1.0) {Writable position\\ of the record};
+\node[hd] at (5.5,1.0) {Edit type\\ (six effects)};
+\node[hd] at (10.6,1.0) {Command family\\ (five generators)};
+\foreach \i/\p/\t in {
+  1/{law \((\theta,\alpha,L)\)}/{\(T_1\) local rewrite},
+  2/{support \(S\)}/{\(T_2\) gate},
+  3/{licence set \(\Lambda\)}/{\(T_3\) licence},
+  4/{schedule \(F_j\), grade \(j<n\)}/{\(T_4\) earlier disclosure},
+  5/{schedule \(F_n\), terminal grade}/{\(T_5\) terminal disclosure},
+  6/{publication set \(\mathcal A\)}/{\(T_6\) publication}}{
+  \node[wpos] (p\i) at (0,-1.05*\i+1.05) {\p};
+  \node[typ] (t\i) at (5.5,-1.05*\i+1.05) {\t};
+  \draw[->] (p\i) -- (t\i);
+}
+\node[fam] (f1) at (10.6,0) {rewrite};
+\node[fam] (f2) at (10.6,-1.05) {gate};
+\node[fam] (f3) at (10.6,-2.1) {licence};
+\node[fam,fill=black!10,minimum height=18mm] (f4) at (10.6,-3.675) {disclose\\ at a supplied grade};
+\node[fam] (f6) at (10.6,-5.25) {publish};
+\draw[->] (t1) -- (f1);
+\draw[->] (t2) -- (f2);
+\draw[->] (t3) -- (f3);
+\draw[->] (t4.east) -- (f4.west|-t4.east);
+\draw[->] (t5.east) -- (f4.west|-t5.east);
+\draw[->] (t6) -- (f6);
+\draw (-2.3,-0.7) -- (-2.45,-0.7) -- (-2.45,-5.6) -- (-2.3,-5.6);
+\node[left,align=right,font=\footnotesize] at (-2.45,-3.15) {profile\\ \((S,F,\Lambda,\mathcal A)\)};
+\end{tikzpicture}

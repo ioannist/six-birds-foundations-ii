@@ -1,0 +1,1292 @@
+\section{An operational realization: six effects, five generators}\label{sec:operational}
+
+The preceding sections fix six definitional channels on \FATCD{} and prove
+exhaustion under the recognition hypothesis. The separate lower-bound
+descriptions \(D_1,\ldots,D_6\) show that each channel occurs. This section
+asks a different question about one concrete mathematical object. Is there an
+instrument whose lawful revisions need six distinct effects, with all six
+named roles realized in one finite description? It answers yes, on a coupled
+stochastic instrument, and it separates three counts that the role vocabulary
+can blur: effects, generators and channels.
+
+The results are of three kinds.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \emph{Six effects.} For a declared unlabelled edit relation, every
+    elementary edit has exactly one of six types, determined by the measured
+    coordinates and the clock. On one coupled instrument, two states are
+    connected at every positive rational tolerance, and every connecting chain
+    uses all six types (Theorem~\ref{thm:op-omission}).
+  \item \emph{Five generators.} In a declared single-write command language,
+    five command families suffice for every instrument of the class, and no
+    catalogue with fewer families suffices for the class. On the coupled
+    two-grade instrument, at every positive rational tolerance, the
+    five-family catalogue is the unique minimum. A naming contract on the
+    terminal readout forces the six-family split
+    (Theorem~\ref{thm:op-five-families}).
+  \item \emph{Six witnesses.} One finite description in \FATCD{} carries an
+    active projection for each of the six roles. Each projection's witness is
+    tied to the measured change of the corresponding edit
+    (Proposition~\ref{prop:op-witness-realization}).
+\end{itemize}
+Earlier and terminal disclosure are distinct effects and distinct witnesses,
+but one grade-indexed command performs both. That is why the count is six
+effects and five generators. Figure~\ref{fig:op-effects} shows the count.
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_op_effects}
+\caption{Six effects, five generators. Each elementary edit is assigned one edit
+position, which determines its type (Proposition~\ref{prop:op-covers},
+Table~\ref{tab:op-types}). A gate changes the support and may change the
+conditional register table, while fixing the projected marked law. In the declared
+single-write command language, one family, disclose at a supplied grade, performs
+both disclosure effects; the scope of the five-family statements is that of
+Theorem~\ref{thm:op-five-families}.}
+\label{fig:op-effects}
+\end{figure}
+
+The construction was developed in the first draft of Foundations~IX and is
+proved here. Foundations~IX~\citep{Tsiokos2026OneWordAgainstTwo} now treats the
+complexity of the associated reachability problem. This section cites from it
+the directed signed-core criterion and the classification of reconfiguration steps,
+and does not reprove them. Section~\ref{subsec:op-recognition} adds two
+results on the recognition hypothesis itself. Appendix~\ref{app:fixed-projection}
+gives a companion factorization for a different edit relation, at fixed
+projection.
+
+\paragraph{What is not claimed.} The six types are derived from a declared
+model and are not a derivation of the number six. Generator minimality is
+relative to the declared command language. The description of
+Section~\ref{subsec:op-witnesses} is in \FATCD{}, but its recognition
+hypothesis is not proved, so it is not an instance of the \(k=6\) clause of
+Proposition~\ref{prop:channel-vs-activation}.
+
+\subsection{The instrument and its edits}\label{subsec:op-model}
+
+\paragraph{The picture.} An instrument runs a Markov chain whose steps carry
+marks. Each step moves an observable base state and an internal register cell
+together. An experimenter can read the base through orthogonal \(\pm1\) probes,
+can compare timed words of marks, and learns the register only through a
+disclosure schedule of partitions, one per grade, that refines over time
+(Figure~\ref{fig:op-instrument}).
+
+The
+\emph{state} of the instrument is its rational transition law together with the
+measured record: which transitions are possible, which register distinctions are
+disclosed at each grade, which word comparisons are licensed, and which
+measurements are published. Edits change the law slightly or advance one part of
+that record. Inference from the observed transitions of a partially accessible
+Markov network is studied statistically in stochastic
+thermodynamics~\citep{vanderMeerErtelSeifert2022}; here the licence,
+publication and decision tests defined below are exact equalities.
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_op_instrument}
+\caption{An audited Markov instrument (Definition~\ref{def:op-instrument}). (a) One
+step carries a mark and moves a base state and a register cell together; its
+probability is the product of a rate, a base kernel and a register table. (b) The
+four kinds of reading. (c) A disclosure at one grade splits a block of that
+grade's partition of the register; the split shown is \(F_*\) of the coupled
+instrument (Definition~\ref{def:op-coupled}).}
+\label{fig:op-instrument}
+\end{figure}
+
+\paragraph{Notation.} This section uses its own symbols. In particular
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(P_m\) is
+    a transition table, not a role \(P_i\);
+  \item \(\mathcal A\) is a set of publications;
+  \item \(F=(F_0,\ldots,F_n)\) is a disclosure schedule;
+  \item \(R\) is the set of register
+    cells; and
+  \item \(T_1,\ldots,T_6\) are edit types.
+\end{itemize}
+Section~\ref{subsec:op-witnesses}
+returns to the record vocabulary of Sections~\ref{sec:primitive-role-architecture}--\ref{sec:decomposition-exhaustion},
+where \(F\), \(R\) and \(q\) have their earlier meanings, and says so where they occur.
+
+\begin{definition}[Audited Markov instrument]\label{def:op-instrument}
+An \emph{audited Markov instrument} has the following fixed data:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item finite nonempty sets \(M\) of marks, \(X\) of base states and \(R\) of
+    register cells; a pair \((g,u)\in X\times R\) is a \emph{prepared state};
+  \item probes \(\chi_i:X\to\{-1,1\}\), \(i\in I\), with
+    \(\sum_g\chi_i(g)=0\) and \(\sum_g\chi_i(g)\chi_j(g)=|X|\,\mathbf 1_{i=j}\);
+  \item a mark reversal \(m\mapsto\bar m\) of order at most two, and a
+    full-support rational register law \(\nu\);
+  \item rationals \(\delta>0\) and \(0\le\kappa<1\), a word horizon \(H\ge1\), and
+    a schedule length \(n\ge0\); grades run over \(0,\ldots,n\), and grade \(n\) is
+    the \emph{terminal grade};
+  \item a finite licence catalogue, each name carrying two timed words of equal
+    length, with a policy listing the subsets that may be held; and a finite
+    publication catalogue, each name carrying a query and a rational value.
+\end{itemize}
+A \emph{timed word} is a nonempty sequence of marks of length at most \(H\).
+A \emph{law} is a triple \((\theta,\alpha,L)\) of rational rates \(\theta_m\),
+responses \(\alpha_{mi}\) and conditional register tables \(L_m(g,h;u,v)\) with
+\[
+ \theta_m\ge\delta,\quad \sum_m\theta_m=1,\qquad
+ \sum_i|\alpha_{mi}|\le\kappa,\quad \alpha_{\bar m,i}=\alpha_{mi},
+\]
+each \(L_m(g,h)\) having nonnegative entries, unit row sums and stationary
+margin \(\nu\), and \(\nu(u)L_m(g,h;u,v)=\nu(v)L_{\bar m}(h,g;v,u)\). Its
+\emph{prepared transition table} is
+\[
+ P_m((g,u),(h,v))=\theta_m\,Q_m(g,h)\,L_m(g,h;u,v),\qquad
+ Q_m(g,h)=\frac{1+\sum_i\alpha_{mi}\chi_i(g)\chi_i(h)}{|X|}\ge\frac{1-\kappa}{|X|}>0.
+\]
+\end{definition}
+
+\paragraph{Tests.} Write \(n_m(w)\) for the multiplicity of \(m\) in \(w\) and
+\(\pi_\theta(w)=\prod_m\theta_m^{n_m(w)}\). A law \emph{passes} a licence
+comparing \(w,w'\) when the word probabilities and the conditional projected
+endpoint laws agree. The conditional projected endpoint law of \(w\) is the
+product of the kernels \(Q_m\) in the order of \(w\); on each probe \(\chi_i\) it acts
+by the factor \(\lambda_i(w)\) below. Register row sums eliminate \(L\), and
+orthogonality of the probes makes this one word-mass equation \(\pi_\theta(w)=\pi_\theta(w')\) and one
+equation \(\lambda_i(w)=\lambda_i(w')\) per probe, where
+\(\lambda_i(w)=\prod_m\alpha_{mi}^{n_m(w)}\).
+
+A law passes a publication when its
+query takes the stated value. The query is a positive ratio of two
+equal-duration word masses, or a calibration \(\alpha_{mi}=c\), measured by the
+signed signal
+\[
+ \chi_i(g)\sum_{h,v}P_m((g,u),(h,v))\,\chi_i(h)=\theta_m\alpha_{mi}.
+\]
+
+Given a partition \(F_j\) of \(R\), the \emph{disclosed set} at grade \(j\) is
+\[
+ \mathcal D_j=\{d:R\to\{0,1\}\ :\ d\text{ is constant on the blocks of }F_j\}.
+\]
+A law
+passes the decision tests at grade \(j\) when every \(d\in\mathcal D_j\)
+satisfies
+\[\sum_{v:d(v)=1}L_m(g,h;u,v)=\sum_{v:d(v)=1}\nu(v)\]
+for all \(m,g,h,u\): every register transition gives each disclosed block its stationary
+mass, whatever the mark, base pair and current cell.
+
+Passing a test differs from holding it: a law may pass a test that
+its profile does not hold.
+
+\begin{definition}[Profiles, states and covers]\label{def:op-profiles}
+A \emph{profile} \(p=(S,F,\Lambda,\mathcal A)\) records
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item the marked support
+    \(S=\{(m,s,t):P_m(s,t)>0\}\),
+  \item a schedule \(F=(F_0,\ldots,F_n)\) of partitions of
+    \(R\) that refines as the grade increases,
+  \item a held licence set \(\Lambda\) and
+  \item a
+    held publication set \(\mathcal A\).
+\end{itemize}
+An \emph{instrument state} is a profile
+with a rational law whose marked support is exactly \(S\), which passes every
+held licence and publication and the decision tests at every grade, and whose
+licence set is allowed by the policy. A profile is \emph{attained} if some
+instrument state has it.
+
+The order is
+\[
+ p\preceq q\iff S_q\subseteq S_p,\ \ F_j(q)\text{ refines }F_j(p)\text{ for all }j,\ \
+ \Lambda_p\subseteq\Lambda_q,\ \ \mathcal A_p\subseteq\mathcal A_q .
+\]
+A \emph{cover} is a strict increase between attained profiles with no attained
+profile strictly between them.
+\end{definition}
+
+Rational attainment can exclude profiles attained over the reals: a held ratio
+\(\pi(aa)/\pi(bb)=2\) forces \(\theta_a/\theta_b=\sqrt2\). Between two rationally
+attained endpoints, every real-attained intermediate profile is rationally
+attained. Use the upper endpoint's rational rates and responses, and choose
+rational register entries in the intermediate profile's affine constraint
+space with its exact support. The restriction therefore removes profiles
+without changing covers between retained endpoints.
+
+\begin{definition}[Unlabelled elementary edits]\label{def:op-edits}
+Fix a positive rational \(\varepsilon\). An \emph{elementary edit}
+\(A\to B\) between instrument states is one of the following.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \emph{Local:} \(p_A=p_B\) and
+    \(\max_{m,s,t}|P^A_m(s,t)-P^B_m(s,t)|<\varepsilon\), including \(P_A=P_B\).
+  \item \emph{Cover:} \(p_B\) covers \(p_A\), and either \(S_B=S_A\) and
+    \(P_B=P_A\), or \(S_B\subsetneq S_A\) and \(\theta_mQ_m(g,h)\) is the same for
+    \(A\) and \(B\) for all \(m,g,h\), so that only the register changes.
+\end{itemize}
+A \emph{chain} at \(\varepsilon\) is a finite, possibly empty, sequence of
+elementary edits, written \(A\leadsto_\varepsilon B\). The state \(B\) is
+\emph{factorable from} \(A\) when \(A\leadsto_\varepsilon B\) for every positive
+rational \(\varepsilon\).
+\end{definition}
+
+The definition uses only profile equality, the attained-cover relation, and
+equality or proximity of specified probability tables. It contains no effect
+labels.
+
+\begin{proposition}[Cover classification]\label{prop:op-covers}
+For the declared unlabelled relation, every elementary edit has exactly one of
+the six named types of Table~\ref{tab:op-types}, determined by the measured
+coordinates and clock. The coupled example of Definition~\ref{def:op-coupled}
+proves that all six occur and are required on one connection
+(Theorem~\ref{thm:op-omission}).
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Type & Defining change & Fixed\\
+\midrule
+\(T_1\) local rewrite & none of \(S,F,\Lambda,\mathcal A\); \(\|P_B-P_A\|_\infty<\varepsilon\), including equality & profile\\
+\(T_2\) gate & \(S\) contracts, by a cover & marked law \(\theta_mQ_m\)\\
+\(T_3\) licence & \(\Lambda\) grows, by a cover; several names only across a policy gap & law\\
+\(T_4\) earlier disclosure & \(F_j\) refines at exactly one grade \(j<n\), by a cover & law\\
+\(T_5\) terminal disclosure & \(F_n\) refines, by a cover & law\\
+\(T_6\) publication & \(\mathcal A\) grows by exactly one name, by a cover & law\\
+\bottomrule
+\end{tabularx}
+\caption{The six types of elementary edit, defined by which measured field changes.}
+\label{tab:op-types}
+\end{table}
+
+\begin{proof}
+Let \(p\prec q\) be a cover, with instrument states at \(p\) and at \(q\). In each
+case the constructed profile lies strictly above \(p\) and at most \(q\), so it
+equals \(q\).
+
+\emph{The support differs.} Take the register of \(q\) at the rates and responses
+of \(p\), with the schedule, licences and publications of \(p\). Positivity of
+\(\theta_mQ_m\) makes the support depend only on the register. The upper
+register passes the lower, coarser decision tests, and the lower rates and
+responses pass the retained licence and publication tests. This attains the
+profile that changes the support alone.
+
+\emph{The support agrees and the licences differ.} The law at \(q\) attains \(p\)
+with \(\Lambda_q\) substituted, and \(\Lambda_q\) is allowed because \(q\) is
+attained. A cover can add several names at once only when the policy admits no
+strictly intermediate licence set, since an admitted intermediate set would be
+attained by the upper law.
+
+\emph{Support and licences agree, publications differ.} Pick
+\(a\in\mathcal A_q\setminus\mathcal A_p\). The law at \(q\) attains \(p\) with \(a\)
+added: every retained test is weaker or already held at \(q\), and the licence
+set of \(p\) is still allowed. So the cover adds exactly one publication.
+
+\emph{Only the schedule differs.} Let \(j\) be the latest grade at which the
+schedules differ, and replace \(F_j(p)\) by \(F_j(q)\). Earlier partitions of
+\(p\) are coarser than \(F_j(p)\), hence than \(F_j(q)\), and later grades already
+agree with \(q\). The result is nested and no finer than \(q\) at any grade, so
+the law at \(q\) attains it.
+
+For cover edits, Definition~\ref{def:op-edits} fixes the projected marked law
+in a support cover and the full law otherwise. Type \(T_1\) is distinguished
+from \(T_2\)--\(T_6\) by whether the profile changes, and \(T_4\) from \(T_5\) by
+whether the one changed grade is terminal. Every changed field is recovered
+from the experiments by Proposition~\ref{prop:op-readback}.
+\end{proof}
+
+Model repair for probabilistic systems~\citep{Bartocci2011ModelRepair} seeks a
+minimal change of a Markov model that makes it meet a specification; this section
+instead classifies the elementary changes themselves.
+
+Proposition~\ref{prop:op-covers} follows the same definition-theoretic
+discipline as Proposition~\ref{prop:non-circularity}, which concerns membership
+in \FATCD{}. The model declares the measured coordinates, the native clock and
+the unlabelled relation; the six types are then theorems about that relation.
+The matching \(T_i\leftrightarrow P_i\) with the six roles of
+Definition~\ref{def:primitive-roles} is not part of the proposition. It comes
+from the witness construction of Section~\ref{subsec:op-witnesses}.
+
+The \emph{query table} of an instrument state lists its prepared probabilities
+\(P_m((g,u),(h,v))\), its disclosed sets \(\mathcal D_j\) for \(0\le j\le n\), and the
+membership of each catalogue name in \(\Lambda\) and in \(\mathcal A\). An
+\emph{attained} query table is the query table of some instrument state.
+
+\begin{proposition}[Readback]\label{prop:op-readback}
+For a fixed instrument, the prepared probabilities, the disclosed sets
+\(\mathcal D_j\) at every grade, and membership in \(\Lambda\) and \(\mathcal A\)
+determine the instrument state. The correspondence with attained query tables
+preserves and reflects elementary edits, the types \(T_1\)--\(T_6\), and finite
+chains, including chains with a specified type omitted. The same holds for a
+bijection of attained query tables that
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item induces the identification of the
+    profile order and the named queries, including the terminal grade,
+  \item preserves
+    the exact prepared probabilities under consistent relabelings of the mark, base
+    and register indices, and
+  \item preserves the named responses \(d\in\mathcal D_j\) and
+    licence and publication membership.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+The marked row sum gives \(\theta_m\). The signed signal divided by \(\theta_m\)
+gives \(\alpha_{mi}\). Division by \(\theta_mQ_m(g,h)>0\) gives \(L\), and the
+positive entries give \(S\). Two cells share a block of \(F_j\) exactly when every
+\(d\in\mathcal D_j\) agrees on them. On the image of the state-to-table map these
+data recover the attained order and every predicate of
+Definition~\ref{def:op-edits}, which proves the transport. A relabeling with the
+stated properties preserves the sup norm, the attained order and the measured
+fields, so it transports the same predicates.
+\end{proof}
+
+Identifying the profile order and the query names alone is not enough. With two
+marks, singleton base and register, no tests and rate floor \(1/8\), swap the
+states with first-mark rates \(1/4\) and \(3/4\) and fix the state at \(5/16\). This
+preserves the single profile and every query name. It changes the distance
+between the states at \(1/4\) and \(5/16\) from \(1/16\) to \(7/16\), which destroys
+a local edit at \(\varepsilon=1/8\).
+
+\begin{definition}[The coupled two-grade instrument]\label{def:op-coupled}
+Take \(X=\{0,1\}\) with its nonconstant parity probe; \(R=\{0,1,2,3\}\) with uniform
+\(\nu\); self-reversing marks \(a,b,c,d\); \(\delta=1/8\), \(\kappa=1/2\), \(H=2\) and
+\(n=1\). The licence catalogue is \(\{aa\sim bb,\ ca\sim da\}\), and the policy
+allows every subset. The publication catalogue is
+\(\{\alpha_b=1/4,\ \alpha_c=1/8\}\).
+
+Let \(F_*\) be the split \(\{0,1\}\mid\{2,3\}\).
+The \emph{reset} register has every entry \(1/4\). The \emph{gated} register is
+obtained from it by replacing only the \(\{0,1\}\times\{0,1\}\) submatrix at mark
+\(c\) and base pair \(g=h=0\) with \(\mathrm{diag}(1/2,1/2)\).
+
+Every rate is \(1/4\)
+in every state used below. The initial state \(A_0\) has responses
+\((\alpha_a,\alpha_b,\alpha_c,\alpha_d)=(1/4,1/4,-1/8,1/8)\), the reset register,
+indiscrete partitions at both grades, \(\Lambda=\{aa\sim bb\}\) and
+\(\mathcal A=\{\alpha_b=1/4\}\).
+\end{definition}
+
+Both registers are lawful. Rows sum to one. Symmetry gives stationarity for
+uniform \(\nu\). The modified base pair is fixed by reversal and its table is
+symmetric, so reciprocal pairing holds. Every row of both registers puts mass
+\(1/2\) on each block of \(F_*\), so the decision tests for \(F_*\) pass at both
+grades.
+
+\subsection{Six effects on one connection}\label{subsec:op-omission}
+
+Construct the chain of Table~\ref{tab:op-omissions} on the coupled instrument.
+Each row changes the state attained by the preceding rows. The terminal
+disclosure comes before the earlier one because the schedule must stay nested:
+\(F_0\) may not be finer than \(F_1\). Figure~\ref{fig:op-chain} shows the same
+chain state by state.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Type & Realizing change & Observable that forces it\\
+\midrule
+\(T_2\) & Gate the register at mark \(c\) and base pair \((0,0)\). & Two reciprocal positive proposals disappear.\\
+\(T_1\) & Move \(\alpha_c\) from \(-1/8\) to \(1/8\) through zero. & The measured \(c\)-response changes.\\
+\(T_5\) & Disclose \(F_*\) at grade \(1\). & The terminal decision becomes available.\\
+\(T_4\) & Disclose \(F_*\) at grade \(0\). & The earlier decision becomes available.\\
+\(T_3\) & Add the licence \(ca\sim da\). & The named timed comparison is held.\\
+\(T_6\) & Publish the calibration \(\alpha_c=1/8\). & The named measurement can be cited.\\
+\bottomrule
+\end{tabularx}
+\caption{One sequence of changes on the coupled instrument. Each adjacent pair is connected at every positive rational tolerance.}
+\label{tab:op-omissions}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_op_chain}
+\caption{The chain of Table~\ref{tab:op-omissions} on the coupled instrument, state
+by state, starting from \(A_0\) (Definition~\ref{def:op-coupled}). After \(A_0\),
+each column records the endpoint of the indicated segment. The shaded cell
+identifies the changed readout shown here. The rewrite \(T_1\) is a chain of local
+edits, each below the tolerance. ``One block'' is the indiscrete partition, and \(F_*\) is the split
+\(\{0,1\}\mid\{2,3\}\).}
+\label{fig:op-chain}
+\end{figure}
+
+\begin{theorem}[Six effects on one connection]\label{thm:op-omission}
+On the coupled instrument, each adjacent pair of Table~\ref{tab:op-omissions}
+is connected at every positive rational tolerance, and every connection of that
+pair uses the type of its row. The initial and final states of the table are
+connected at every positive rational tolerance, and every connecting chain uses
+all six types. The same statements hold on the attained query tables.
+\end{theorem}
+
+\begin{proof}
+\emph{Connection.} The gate is a single cover. A lawful register is
+reciprocal, and with uniform \(\nu\) and \(c\) self-reversing this forces
+\(L_c(0,0;0,1)=L_c(0,0;1,0)\). The two gated entries therefore vanish
+together, so no attained profile lies strictly between the two endpoints. The
+rates and responses are fixed, so the projected marked law is fixed.
+
+The rewrite is a rational mesh at fixed rates, register and profile. Only
+\(\alpha_c\) varies, the held tests \(aa\sim bb\) and \(\alpha_b=1/4\) do not
+involve it, and on this segment \(\|\Delta P\|_\infty=|\Delta\alpha_c|/16\). For a
+tolerance \(\varepsilon\), take \(N>1/(128\varepsilon)\) equal steps on each half of
+the segment; each step then has norm below \(\varepsilon\). (The Lean proof uses the
+weaker bound \(|\Delta\alpha_c|/8\), with correspondingly more steps.) At the end, \(ca\) and \(da\) have equal mass and equal
+probe product, and \(\alpha_c=1/8\) holds.
+
+Each grade edit splits one block into two, and nothing lies between the
+indiscrete partition and \(F_*\). Each held-test edit adds one name. These four
+steps keep the law and the support fixed, so the intermediate profiles of a
+saturated chain are attained by the common law and every step is a cover.
+
+\emph{Omission.} Every step of another type preserves the observable in the
+third column. Discrete steps preserve the measured response, even when a gate
+changes the register. No other type changes an earlier grade, the terminal
+availability, the support, the licence set or the publication set. Each
+failure persists under composition.
+
+Since each elementary edit has exactly one
+type (Proposition~\ref{prop:op-covers}), a chain that omits a type is a chain
+of the other five. The endpoints of the table differ in all six observables,
+so every connecting chain uses all six types. Readback
+(Proposition~\ref{prop:op-readback}) transports the statements to the attained
+query tables.
+\end{proof}
+
+The proof of connection uses only explicit chains and the cover argument, not
+the signed-core criterion. Positive-tolerance connection is a genuine
+restriction, as the next example shows.
+
+\begin{proposition}[A positive-tolerance obstruction]\label{prop:op-obstruction}
+Let \(A_0^-\) be \(A_0\) with \(\alpha_a=-1/4\). Both states pass the same held
+tests and have the same profile, but no chain at tolerance \(1/272\) joins \(A_0\)
+to \(A_0^-\). The same holds on the attained query tables.
+\end{proposition}
+
+\begin{proof}
+Every later state passes the held calibration \(\alpha_b=1/4\) and the licence
+\(aa\sim bb\), which forces \(\alpha_a^2=\alpha_b^2\). So every intermediate law has
+\(\alpha_a\in\{\pm1/4\}\).
+
+Recover \(\alpha_a\) from a prepared row by the signed
+signal, dividing by \(\theta_a\ge\delta\). With \(N=|X\times R|=8\) and
+\(\delta=1/8\), two laws at sup-norm distance \(\eta\) have responses at distance at
+most \(2N\eta/\delta\). A local edit at tolerance \(\delta(1/2)/(2N+1)=1/272\)
+therefore changes \(\alpha_a\) by at most \((2N/(2N+1))\cdot(1/2)\), less than \(1/2\);
+the extra \(1\) in the denominator only leaves a margin, and discrete edits fix the
+response. No chain at this tolerance crosses the two branches. Readback gives
+the table statement.
+\end{proof}
+
+\paragraph{The signed-core criterion.} Which pairs are factorable is decided in
+general by the directed signed-core criterion of Foundations~IX
+\citep[Theorem~4.9]{Tsiokos2026OneWordAgainstTwo}: in the shared-probe
+single-word class, \(B\) is finely reachable from \(A\) if and only if
+\(p_A\preceq p_B\) and the signed cores agree under the source profile's eigenvalue
+constraints, including reversal. The two endpoints of Proposition~\ref{prop:op-obstruction}
+differ in their signed cores, so that criterion predicts the failure. Nothing in
+this section uses it: the connections of Theorem~\ref{thm:op-omission} are proved
+by explicit chains, and the obstruction by the bound above.
+
+\subsection{Five generators and the terminal split}\label{subsec:op-generators}
+
+An \emph{edit position} is a writable field of the record:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item the law position
+    (type \(T_1\)),
+  \item the support (\(T_2\)),
+  \item the schedule entry at grade \(j\) (\(T_4\) for
+    \(j<n\), \(T_5\) for \(j=n\)),
+  \item the licence set (\(T_3\)) or
+  \item the publication set
+    (\(T_6\)).
+\end{itemize}
+By Proposition~\ref{prop:op-covers}, a cover is assigned exactly one
+profile position; a gate may also change the register table, while fixing the
+projected marked law.
+
+\begin{definition}[The single-write command language]\label{def:op-language}
+There are four fixed families, \emph{rewrite}, \emph{gate}, \emph{licence} and
+\emph{publish}, and exactly one family \(\mathrm{disclose}(G)\) for each fixed
+grade subset \(G\subseteq\{0,\ldots,n\}\). A \emph{catalogue} is a finite set of
+these families. Families are identified by which of the five commands they
+offer and, for \(\mathrm{disclose}\), by grade domain; distinct names or implementations of the
+same command are the same family.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item Rewrite admits the \(T_1\) edits and may replace
+    the whole law at fixed profile: \emph{single write} refers to the selected
+    position, not to one entry.
+  \item Gate admits the \(T_2\) edits, licence the \(T_3\)
+    edits, and publish the \(T_6\) edits.
+  \item \(\mathrm{disclose}(G)\) admits exactly the
+    elementary cover edits of Definition~\ref{def:op-edits} that change the schedule at
+    one grade \(j\in G\), with the full law fixed, the grade being selected by its
+    argument.
+\end{itemize}
+
+A catalogue is \emph{complete} at \(\varepsilon\) if it generates the
+full chain relation at \(\varepsilon\), and a \emph{basis} if it is complete and
+removing any family destroys completeness. A position is \emph{live} at
+\(\varepsilon\) if some nonidentity elementary edit there is lawful.
+\end{definition}
+
+\begin{lemma}[Live positions]\label{lem:op-live}
+A catalogue is complete if and only if it offers every live position. It is a
+basis if and only if it offers every live position and each family has a live
+position offered by no other family.
+\end{lemma}
+
+\begin{proof}
+Coverage suffices, because each nonidentity elementary step can be invoked at
+its position and identity steps are replaced by the empty chain. For necessity,
+take a live witness at an omitted position. If the position is discrete, every
+other position preserves that coordinate along any chain. A nonidentity
+local-law witness has equal endpoint profiles, so profile monotonicity excludes
+any strict cover in a competing chain, and with the law position omitted every
+remaining edit fixes the law. Applying the test after each deletion gives the
+private-live-position criterion.
+\end{proof}
+
+\begin{theorem}[Five families and the terminal split]\label{thm:op-five-families}
+\begin{enumerate}[label=(\roman*),topsep=2pt,itemsep=1pt]
+  \item For every instrument and every \(\varepsilon\), the catalogue
+    \[
+    \{\text{rewrite},\text{gate},\text{licence},\text{publish},\mathrm{disclose}(\{0,\ldots,n\})\}
+    \]
+    offers the same elementary relation as the split catalogue with
+    \(\mathrm{disclose}(\{0,\ldots,n-1\})\) and \(\mathrm{disclose}(\{n\})\) in place
+    of the uniform family. When \(n=0\) the empty earlier domain is dropped.
+  \item In this language five families suffice for the class, and no
+    catalogue with fewer families suffices for the class.
+  \item On the coupled two-grade instrument, at every positive rational
+    \(\varepsilon\) and up to family identity, exactly two catalogues are
+    irredundant and complete (that is, bases), the uniform five-family catalogue and the split six-family
+    catalogue, and the five-family catalogue is the unique minimum-size complete
+    catalogue.
+  \item On the same instrument, consider the contract that for each family the
+    indicator \(\mathbf 1[\mathcal D_n(A)\ne\mathcal D_n(B)]\) is constant over all
+    its lawful invocations \(A\to B\) at the given \(\varepsilon\), across all source
+    states and arguments. The split catalogue is the unique basis satisfying
+    this contract.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), the full grade domain and the union of the earlier and terminal
+domains offer the same single-grade writes, so the invocations correspond one
+to one, preserving grade, endpoints and legality.
+
+For (ii), on the coupled
+instrument all four non-clock positions and both grade positions are live at
+every positive \(\varepsilon\): the five discrete steps of
+Table~\ref{tab:op-omissions} are covers, and subdividing the rewrite gives a
+nonidentity local step at every tolerance. By Lemma~\ref{lem:op-live} any
+catalogue complete on the whole class is complete there, so it needs four
+non-clock families and at least one schedule family. Part (i) shows that five
+suffice.
+
+For (iii), if a basis offers \(\mathrm{disclose}(\{0,1\})\), every other
+schedule family is redundant. Otherwise coverage forces both singleton
+families, each with a private live position, and \(\mathrm{disclose}(\varnothing)\)
+is always redundant.
+
+For (iv), the indicator is true for terminal writes and
+false for all other writes. Both grades are live, so the uniform family takes
+both values, and the split catalogue is the only basis left.
+\end{proof}
+
+The five-family sufficiency and the class-wide lower bound concern the declared
+single-write language. Uniqueness and the terminal-readout contract concern the
+coupled two-grade instrument at every positive rational tolerance. We call the
+five \emph{command families}: rewrite, gate, licence, disclose at a supplied
+grade, and publish. Two grade-specific effects share one invocation rule while
+remaining distinct measurements. The contract of (iv) puts that distinction
+into the family name.
+
+\begin{remark}[A different command language]\label{rem:op-tagged}
+Suppose a language has one family that offers every lawful cover increment of
+a \emph{tagged held-test set}, in which licences and publications are stored
+together, each tagged by kind, under a shared mutation mode. Then rewrite,
+gate, that family and \(\mathrm{disclose}(\{0,\ldots,n\})\) form a complete
+catalogue, so four families suffice in that language.
+
+If each family is
+confined to one of the four fields (law, support, tagged tests, schedule), and
+a schedule family may offer several grades while writing one per invocation,
+then four families are necessary and sufficient on the coupled instrument and
+for the class. If every family is instead confined to one position, the two
+grades need separate families and five are needed on the coupled instrument.
+
+A
+literal ``add one held test'' command is insufficient, because a licence cover
+can add several names across a policy gap: take a policy that admits only
+\(\varnothing\) and a jointly true two-licence set. A storage recoding alone
+leaves Definition~\ref{def:op-language}, and so
+Theorem~\ref{thm:op-five-families}, in force.
+\end{remark}
+
+\subsection{The six witnesses in one description}\label{subsec:op-witnesses}
+
+\begin{proposition}[Witness realization on the coupled instrument]\label{prop:op-witness-realization}
+There is one description \(D_E\in\FATCD{}\) with an active projection
+\(\pi_i(D_E,C_i)\) for each \(i\in\{1,\ldots,6\}\), in the sense of
+Definition~\ref{def:role-projection}. Each witness is tied to the measured change
+in the row of Table~\ref{tab:op-omissions} of type \(T_i\). The two attained
+query tables of that row are connected at every positive rational tolerance,
+and every such connection uses type \(T_i\).
+\end{proposition}
+
+The description has three parts.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item Nine object records hold, as datum fields, the
+    attained query tables of the states of Table~\ref{tab:op-omissions}, of the
+    intermediate state at \(\alpha_c=0\), and of the obstruction endpoint \(A_0^-\):
+    prepared probabilities, disclosed decisions per grade, and the lists of held
+    licence and publication names. A held licence name is a datum value, not a rule
+    field (Definition~\ref{def:raw-record}), so the later licence \(ca\sim da\) adds no
+    rewrite rule. These snapshot records lie outside every cluster and carry no
+    assertion field.
+  \item The content records of the six clusters follow. Each cluster
+    \(C_i\) is the reference closure of the role's principal records, so every record
+    that a certificate of \(C_i\) reads and the row names belongs to \(C_i\).
+  \item Last come
+    the annotations: eight claims and eight audits, and for each role a threshold,
+    witness-schema, collapse-case, level and nonclaim annotation targeting exactly
+    \(C_i\).
+\end{itemize}
+
+\begin{proof}
+We give each cluster with its certificate in the form that its row of the
+\emph{Witness types} table prescribes (Section~\ref{subsec:witness-predicates}).
+In each certificate the symbols read recorded fields; the displayed values are
+the recorded values, not literal substitutions.
+
+\par\smallskip\noindent\textbf{\(W_1\), alternative (a).}
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item An object record \(X_1\) lists the \(32\) state
+        records \(\mu(m,x,u)\), \((m,x,u)\in M\times X\times R\).
+      \item Two relation records of
+        declared use quotient, each referencing \(X_1\), group the states by base (\(\sim\),
+        two classes) and by mark and base (\(\sim'\), eight classes).
+      \item A map record \(F\) of
+        declared use update, from \(X_1\) to \(X_1\), sends each state to its update under
+        the fixed token \((c,7,0)\) at the updated law.
+
+        Here a \emph{token} \((m,k,r)\) fixes
+        a mark \(m\), an index \(k\in\{0,\ldots,15\}\) and a register cell \(r\).
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item Its update
+            of a state \((m',g,u)\) has output mark \(m\).
+          \item Its output base \(h\) is \(g\) when \(k\)
+            is below the \emph{stay count} \(16\,Q_m(g,g)=8(1+\alpha_m)\) of the mark, and the
+            other base otherwise.
+          \item Its output cell is \(u\) when \((m,g,h)=(c,0,0)\) and
+            \(u,r\in\{0,1\}\), and \(r\) otherwise; this is the gated register rule, so the
+            erased transitions between cells \(0\) and \(1\) are never produced.
+        \end{itemize}
+        The stay counts
+        of \(a,b,c,d\) are \((10,10,9,9)\) at the updated law and \((10,10,7,9)\) at the
+        earlier one, and with \((m,k,r)\) drawn uniformly from the \(256\) tokens this token
+        experiment has exactly the prepared probabilities of each law, including the gated entries.
+      \item A comparison
+        record carries the prescribed condition
+        \[
+        \begin{aligned}
+        &\forall x\in X_1\,\forall y\in|{\sim}|\,((x\sim y\wedge x\in\mathrm{dom}F)\to y\in\mathrm{dom}F)\\
+        &\quad\wedge\exists x,y\in X_1\,(x\in\mathrm{dom}F\wedge y\in\mathrm{dom}F\wedge x\ne y\wedge x\sim y)\\
+        &\quad\wedge\forall x,y\in X_1\,((x\in\mathrm{dom}F\wedge y\in\mathrm{dom}F\wedge x\sim y)\to F(x)\sim'F(y)),
+        \end{aligned}
+        \]
+        recorded true. It recomputes true: \(F\) is total, \(\mu(a,0,0)\sim\mu(a,0,1)\), and
+        the output mark and base depend only on the input base.
+    \end{itemize}
+    The same token at the
+    earlier law sends \(\mu(a,0,0)\) to a different base, which is the change of the
+    \(c\)-response in row \(T_1\).
+
+
+\par\smallskip\noindent\textbf{\(W_2\), no-realizer branch.}
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item An object record \(K\) lists the \(254\) state
+        records of the native proposals that are positive at the gated law: all
+        \(4\cdot2^2\cdot4^2=256\) tuples of mark, base pair and register pair, except the two
+        that the gate erases.
+      \item A quotient-object record lists the eight destination
+        records, and a map record of declared use packaging, with declared domain \(K\) and
+        codomain that quotient object, sends a proposal to its destination.
+      \item A predicate
+        record \(s\), declared a macro-specification, has formula
+        \(s(r)\equiv(r=p_{\mathrm{del}})\), with one free variable ranging over state
+        records, where \(p_{\mathrm{del}}\) is the state record of the erased proposal from
+        cell \(0\) to cell \(1\) at mark \(c\) and base pair \((0,0)\).
+      \item A relation record
+        \(\mathrm{Real}\) of declared use realization has candidate class \(K\) and target
+        \(s\), and references \(p_{\mathrm{del}}\). It lists no pair, which is exact, since \(s\)
+        is false on \(K\). Its certificate fields carry
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item the non-realizer certificate
+            \((\forall k\in K\,\neg s(k),\mathrm{true})\),
+          \item the evaluations
+            \((s(k),\mathrm{false})\) for every \(k\in K\), and
+          \item the true evaluation
+            \((s(p_{\mathrm{del}}),\mathrm{true})\) at the declared same-kind record
+            \(p_{\mathrm{del}}\notin K\).
+        \end{itemize}
+    \end{itemize}
+    The candidate class is the full, nonempty declared
+    domain of a packaging map of \(C_2\). The proposal \(p_{\mathrm{del}}\) was positive
+    at the initial law and is absent at the gated law, which is the change of row
+    \(T_2\).
+
+
+\par\smallskip\noindent\textbf{\(W_3\), alternative (a).}
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item An object record lists the route states of the
+        disclosed law: for each word of length at most two, its summary (length, word
+        mass \(\pi_\theta(w)\) and parity response \(\lambda(w)\)), with one absorbing overflow
+        state for longer words.
+      \item Four map records \(\mathrm{move}(a),\ldots,\mathrm{move}(d)\)
+        of declared use other, each with that carrier as declared domain and codomain,
+        append a mark to the summary and fix the overflow state.
+      \item Two path records with
+        words \(w_1=ca\) and \(w_2=da\) list their successive states and reference the
+        comparison record. They are defined, since each move is recorded as defined at the
+        preceding state with value the next one, and at the disclosed law \(ca\) and \(da\)
+        reach the same summary, so the paths have the same declared source and target.
+      \item The
+        comparison record carries
+        \begin{itemize}[topsep=2pt,itemsep=1pt]
+          \item the only rule field of \(D_E\),
+            \(R=((\mathrm{move}(a)\,\mathrm{move}(a),\ \mathrm{move}(b)\,\mathrm{move}(b)))\), the
+            source licence \(aa\sim bb\);
+          \item the list \(N=(0,1)\) of rational constants, the OR table
+            \(m\) on \(N\) and \(e=0\);
+          \item the finite map \(\varphi\) on the move identifiers, with
+            \(\varphi(\mathrm{move}(c))=1\) and value \(0\) at the other three;
+          \item the move list
+            \(M=(\mathrm{move}(a),\ldots,\mathrm{move}(d))\); and
+          \item the prescribed \(W_3\)(a)
+            condition of Section~\ref{subsec:witness-predicates}, recorded true.
+        \end{itemize}
+        It recomputes
+        true: \(\varphi^{m,e}(aa)=0=\varphi^{m,e}(bb)\), \(\varphi^{m,e}(ca)=1\) and
+        \(\varphi^{m,e}(da)=0\).
+    \end{itemize}
+    Since the later licence is stored only in snapshot datum
+    fields, \(R\) is the complete rule list of \(D_E\), as the row requires. The later
+    licence admits exactly the compared pair, which is the change of row \(T_3\).
+
+
+\par\smallskip\noindent\textbf{\(W_4\).} An index record \(I\) lists the grade records at which the block
+    decision \(\mathbf 1_{u<2}\) is available at the disclosed state, namely \(0\) and
+    \(1\). An order record with declared indices \(I\) lists the pair \((0,1)\) and carries
+    the order law
+    \[
+    \begin{aligned}
+    &\forall i\in I\,\neg(i<i)\\
+    &\quad\wedge\forall i,j,k\in I\,((i<j\wedge j<k)\to i<k)\\
+    &\quad\wedge\exists i,j\in I\,(i<j),
+    \end{aligned}
+    \]
+    recorded true. Before earlier disclosure the bit is available only at grade
+    \(1\), and the last conjunct fails; this is the change of row \(T_4\).
+
+
+\par\smallskip\noindent\textbf{\(W_5\).}
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item An object record \(X_5\) lists the register records \(0,\ldots,3\), and
+        a quotient-object record \(Q\) lists the block records \(\mathrm{false}\) and
+        \(\mathrm{true}\).
+      \item A relation record \(E\) of declared use quotient, referencing
+        \(X_5\), has classes \(\{0,1\}\) and \(\{2,3\}\), the terminal partition after terminal
+        disclosure.
+      \item A map record \(q\) of declared use packaging, with declared domain \(X_5\)
+        and codomain \(Q\), sends \(u\mapsto\mathbf 1_{u<2}\).
+      \item A check record carries, with
+        \(x=0\) and \(y=1\), the prescribed condition
+        \[
+        \begin{aligned}
+        &\forall u,v\in X_5\,(E(u,v)\leftrightarrow q(u)=q(v))\\
+        &\quad\wedge x\ne y\\
+        &\quad\wedge q(x)=q(y)\\
+        &\quad\wedge\forall z\in Q\,\exists u\in X_5\,(q(u)=z)\\
+        &\quad\wedge\forall u\in|E|\,(u\in X_5)\\
+        &\quad\wedge\forall u\in X_5\,(q(u)\in Q),
+        \end{aligned}
+        \]
+        recorded true.
+    \end{itemize}
+    Terminal disclosure makes the bit available at grade \(1\) with
+    grade \(0\) fixed, which is the change of row \(T_5\).
+
+
+\par\smallskip\noindent\textbf{\(W_6\).}
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item An object record \(\mathrm{sourceTable}\) references the destination
+        carrier and the prepared state \(\mu(a,0,0)\). Its datum fields are a rational table
+        \(\mathrm{row}\) keyed by the destination carrier, holding a copy of the licensed
+        law's row \(P_c((0,0),\cdot)\), and a rational table \(\mathrm{sign}\) keyed by the same
+        carrier, equal to \(+1\) on destinations of base \(0\) and \(-1\) on those of base \(1\).
+      \item An object record \(\mathrm{calibrationQuery}\) references \(\mathrm{sourceTable}\);
+        its datum fields identify the mark \(c\) and the preparation \((0,0)\), and a rational
+        field holds \(q=1/8\).
+      \item An object record lists the configuration records
+        \(\mathrm{loaded}\), \(\mathrm{accepted}\) and \(\mathrm{rejected}\), and a map record
+        \(F\) of declared use other, from that carrier to itself, whose codomain is not
+        distribution-valued, sends loaded to accepted and fixes the other two.
+      \item An event
+        record \(e\) references \(\mathrm{sourceTable}\) and \(\mathrm{calibrationQuery}\); a
+        trace record \(\tau\) lists \((\mathrm{loaded},\mathrm{accepted})\) and references \(e\);
+        and a check record references \(\tau\), \(F\), loaded and accepted and carries exactly
+        \((\tau_1=F(\tau_0),\mathrm{true})\).
+      \item A separate check record references its named
+        inputs, namely \(F\), \(\mathrm{sourceTable}\), \(\mathrm{calibrationQuery}\), the
+        destination carrier and the three configuration records, and carries the
+        following conformance formula, recorded true:
+        \[
+        \begin{aligned}
+        &(F(\mathrm{loaded})=\mathrm{accepted}\leftrightarrow S=Tq)\\
+        &\quad\wedge(F(\mathrm{loaded})=\mathrm{rejected}\leftrightarrow\neg S=Tq)\\
+        &\quad\wedge F(\mathrm{accepted})=\mathrm{accepted}\\
+        &\quad\wedge F(\mathrm{rejected})=\mathrm{rejected},
+        \end{aligned}
+        \]
+        with \(T\) and \(S\) the sums over the destination carrier of \(\mathrm{row}\) and of
+        \(\mathrm{row}\cdot\mathrm{sign}\), that is, the mark mass and the signed signal.
+    \end{itemize}
+    The licensed row is
+    \[(18,0,9,9,7,7,7,7)/256\]
+    in the destination order
+    \((0,0),(0,1),(0,2),(0,3),(1,0),\ldots,(1,3)\) of base and cell, so \(T=1/4\),
+    \(S=1/32=Tq\), and the certificate recomputes true. At the gated law \(S=-1/32\)
+    and the same query is rejected.
+
+    In general, for a state \(A\) let \(F_A\) be the
+    evaluator computed from the prepared row of \(A\): \(F_A(\mathrm{loaded})=\mathrm{accepted}\)
+    exactly when \(S_A=T_Aq\), and \(\mathrm{rejected}\) otherwise, with both terminal
+    configurations fixed. The recorded \(F\) is \(F_A\) at the licensed state, and the
+    accepted trace replays under \(F_A\) exactly when \(\alpha_c(A)=1/8\). The licensed and
+    published states have the same evaluator; publication changes only the set of
+    citeable names.
+
+    Two first-layer claims are audited.
+    \begin{itemize}[topsep=2pt,itemsep=1pt]
+      \item The replay claim \(c_\tau\) references \(e\),
+        \(\tau\), the replay check, \(F\) and the configuration records; its statement is
+        \(\tau_1=F(\tau_0)\), its hypotheses are empty and its scope is those records. Its
+        audit \(a_\tau\) refers to \(c_\tau\) and to the same records, lists
+        \((\tau_1=F(\tau_0),\mathrm{true})\) and concludes \(\tau_1=F(\tau_0)\).
+      \item The
+        conformance claim \(c_{\mathrm{conf}}\) references the conformance check and its named
+        inputs, states the conformance formula, has empty hypotheses and has those records as
+        scope; its audit \(a_{\mathrm{conf}}\) refers to \(c_{\mathrm{conf}}\) and to the same
+        records, lists the conformance certificate and concludes its formula.
+    \end{itemize}
+    Each audit is
+    honest: its references resolve, its single certificate is correct and is the complete
+    required list, its conclusion is the identical signed premise, and its claim has no
+    hypotheses. Neither audit contains an atom \(W_j\), so both lie in
+    \(\mathrm{Audit}_0(D_E)\), and \(a_\tau\) is the entry that the \(W_6\) row requires: it
+    refers to a claim, to the event and trace of \(C_6\) and to the replay check, and its
+    conclusion is that check's certificate formula.
+
+    The cluster \(C_6\) is the reference
+    closure of \(e\), \(\tau\), the replay check and \(F\): these four, the configuration
+    carrier and its three records, \(\mathrm{sourceTable}\), \(\mathrm{calibrationQuery}\),
+    \(\mu(a,0,0)\), and the destination carrier with its eight records. The conformance
+    check lies outside \(C_6\). Publication adds the citeable receipt at fixed law, which
+    is the change of row \(T_6\).
+
+\par\smallskip\noindent\textbf{Attachments and audits.} For each \(i\), five annotations target exactly
+\(C_i\).
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item The threshold annotation carries a label and no threshold predicate, and
+    the collapse-case annotation records a collapse case. For \(i=1,\ldots,6\) they
+    are:
+    \begin{center}\small
+    \begin{tabular}{@{}lll@{}}
+    \toprule
+    \(i\) & Threshold label & Collapse case\\
+    \midrule
+    1 & update descent & the declared update splits a source class\\
+    2 & no realizer at the gate & the retained proposal carrier contains a requested proposal\\
+    3 & route mismatch & the recorded rules identify the compared words\\
+    4 & strict disclosure order & the declared grade relation lacks a strict ordered pair\\
+    5 & terminal quotient packaging & the terminal package fibres disagree with the declared equivalence\\
+    6 & replayed calibration & the stated check fails to replay on the named source data\\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+  \item The witness-schema annotation names \(P_i\) and its row.
+  \item Every level annotation records the
+    verification level, so no projection makes a level crossing.
+  \item Every nonclaim
+    annotation records that the claim concerns this audited experiment and its declared
+    instruments.
+\end{itemize}
+
+The claim \(c_i\) names \(P_i\), lists \(C_i\) in its witness-cluster field,
+has statement \(W_i(C_i)\), no hypotheses and scope \(C_i\). Its audit \(a_i\) refers to
+\(c_i\) and to the members of \(C_i\). It lists every content certificate that the row
+prescribes and a member of \(C_i\) carries, each with its recomputed truth value; for
+\(W_2\) these are the true non-realizer certificate, the \(254\) false evaluations and
+the one true outside evaluation. It also lists \((W_i(C_i),\mathrm{true})\) and
+concludes \(W_i(C_i)\); for \(i=6\) this certificate is recomputed after \(a_\tau\) is
+established honest in \(\mathrm{Audit}_0(D_E)\).
+
+\par\smallskip\noindent\textbf{Membership and activity.} \(D_E\) is finite. Every reference resolves and
+every claim is referred to by an honest audit. The role claims are represented
+by their witness-cluster fields, and the two first-layer claims state the
+formulas of the certificates they cite. The realization relation is exact. So
+\(D_E\in\FATCD{}\), and each \(\pi_i(D_E,C_i)\) is admissible. The connection and
+omission statements are Theorem~\ref{thm:op-omission}, transported by
+Proposition~\ref{prop:op-readback}.
+\end{proof}
+
+\begin{remark}[Scope of the realization]\label{rem:op-witness-scope}
+Membership of \(D_E\) in \(\FATCD_{\mathrm{RH}}\) is unestablished. Applying \(D_E\)
+as an instance of the \(k=6\) clause of Proposition~\ref{prop:channel-vs-activation}
+would need a separate recognition proof, and no residual classification of the
+snapshot or conformance records is claimed. Section~\ref{sec:operational} thus
+gives a coupled \FATCD{} description with six active projections; the
+disjoint-union description of Proposition~\ref{prop:channel-vs-activation}
+remains the \(\FATCD_{\mathrm{RH}}\) instance. Lean checks the concrete witness,
+audit and activation model. The manuscript translates it into the record
+grammar of Section~\ref{sec:fatcd-domain} and the prescribed certificate forms
+(Appendix~\ref{app:mechanization}).
+\end{remark}
+
+\subsection{What the count means}\label{subsec:op-count}
+
+\paragraph{Effects, generators and channels.} Three counts appear, and they answer
+different questions.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item The six \emph{channels} of Theorem~\ref{thm:scoped-exact-six}
+    are definitional on \FATCD{}: a decomposition record has six slots, and the
+    theorem content is the exhaustion of residuals under recognition, not the number
+    six.
+  \item The six \emph{effects} of Theorem~\ref{thm:op-omission} are a theorem about a
+    declared edit relation: each elementary edit has one of six types, and one
+    connection needs all six.
+  \item The five \emph{generators} of
+    Theorem~\ref{thm:op-five-families} are a minimum in a declared command language.
+\end{itemize}
+
+The effects \(T_4\) and \(T_5\), earlier and terminal disclosure, write the same
+field, the schedule, and differ only in the grade written. One grade-indexed
+command therefore performs both, while they stay distinct as measurements (the
+earlier and terminal decision readouts), and their associated witnesses establish
+different predicates (\(W_4\) an order law on the disclosure grades, \(W_5\) a
+quotient-validity check). The split six-family catalogue is
+already a basis; under the contract that makes the family name carry the change of
+the terminal readout, it is the unique admissible basis on the coupled
+instrument.
+
+\paragraph{A control on counting operations.} The count of six is a count of
+\emph{types}, not of elementary operations. Take the finite cyclic process
+monoid of order \(N\) with a one-class lens and a constant bounded refinement
+family. It satisfies the structural assumptions of the self-generated primitives
+theorem of Foundations~I~\citep{Tsiokos2026SixBirdsFoundations}. Its compatible
+quotients are the subgroup coset quotients, and for \(N\) a product of \(k\)
+distinct primes their lattice is Boolean of rank \(k\).
+
+Counting individual
+irreducible quotient refinements therefore gives arbitrarily many elementary
+operations. This gives no lower bound on the number of operation types, and it
+is why Section~\ref{subsec:op-model} classifies edits by the measured field that
+changes.
+
+\paragraph{The step types of Foundations~IX.} Foundations~IX classifies the
+reconfiguration steps of its shared-probe model into six types: numerical, support, word-test,
+value-test, partition at a non-final level, and partition at the final level
+\citep[Definition~4.7 and Lemma~4.8]{Tsiokos2026OneWordAgainstTwo}. These
+correspond to \(T_1\)--\(T_6\), with word-test acquisition corresponding to licensing
+and value-test acquisition to publication, at the level of the profile change.
+A value-test cover there adds exactly one name, as \(T_6\) does here. The
+citation-and-replay witness for publication is the separate construction of
+\(W_6\) above; value-test acquisition does not establish it.
+
+The licences of
+Definition~\ref{def:op-instrument} compare single words, while the classification
+of Foundations~IX also covers word-against-pair tests. The six-type
+classification applies to both word-test shapes. The complexity of fine
+reachability with profile steps, for promised-feasible rational endpoints, is
+Foundations~IX's own: P-complete in the single-word class under deterministic
+log-space many-one reductions, and PSPACE-hard with exactly one word-against-pair
+test and all others word-against-word, under polynomial-time many-one reductions.
+
+\paragraph{Roles and stages elsewhere.} Rodgers~\citep{Rodgers2026Lawhood}
+distinguishes four irreducible exclusion roles from three ordered certification
+stages, given his background structure (B1)--(B4); he calls the stages
+certification operators. Genericity and robustness are jointly implemented by the
+admissibility filter. His Theorem~3.1 and Remark~3.1 give the irreducibility,
+Section~5.1 and Remark~5.1 the merge, and Theorem~5.1 the order. The pattern of
+more roles than stages, with two roles of one character sharing a stage, is the
+same pattern as six effects and five
+generators (Figure~\ref{fig:op-roles}).
+
+The questions differ. Rodgers asks what makes a candidate count as a
+law, which is a static certification predicate, and presents his role results as
+unconditional given (B1)--(B4). The counts here concern which changes a revision
+of a description must make, and every one of them is scoped to a declared model
+or language. His stage irreducibility is optional, and his role-level ordering is
+distinct from an exact factorization of a supplied certifier.
+
+The edit definition
+prescribes no global total order. On every chain between the coupled endpoints,
+terminal disclosure precedes earlier disclosure, because the schedule must stay
+nested.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_role_comparison.pdf}
+\caption{Theory data, roles and operations. (a) The five package data of
+Foundations~I and its six closure roles. Under the assumptions of Foundations~I,
+Theorem ``Self-generated primitives'', \(P_2\), \(P_4\), \(P_5\) and \(P_6\) arise from the
+lens and refinement data, and \(P_1\) (descent) and \(P_3\) (route compatibility) are
+hypothesis slots; nontrivial \(P_4\) also requires a strict refinement. Each role
+has a witness predicate (Section~\ref{sec:primitive-role-architecture}). On the
+coupled instrument of Section~\ref{sec:operational} the endpoints are connected at
+every positive rational tolerance, and every connecting chain uses all six
+effects (Theorem~\ref{thm:op-omission}). In the declared single-write language,
+five command families suffice class-wide and no fewer suffice for the class; on
+the coupled two-grade instrument, at every positive rational tolerance, they are
+the unique minimum. The shaded box is the family that realizes two effects. On
+that instrument the terminal-readout naming contract forces the six-family split
+(Theorem~\ref{thm:op-five-families}). (b) The columns of (b) do not correspond to
+those of (a). Rodgers's four exclusion roles and three ordered certification
+stages, given his background structure (B1)--(B4)
+\citep[Section~5.1, Remark~5.1 and Theorem~5.1]{Rodgers2026Lawhood}. His
+admissibility filter jointly implements genericity and robustness.}
+\label{fig:op-roles}
+\end{figure}
+
+\subsection{Discharging the recognition hypothesis on two families}\label{subsec:op-recognition}
+
+This subsection leaves the Markov instrument aside and returns to the recognition
+hypothesis of Section~\ref{sec:upper-bound-classification}, testing when it holds
+on two concrete families. Theorem~\ref{thm:scoped-exact-six} proves exhaustion under the recognition
+hypothesis, and Remark~\ref{rem:recognition-open} shows that the hypothesis is a
+genuine restriction.
+
+The two results below discharge it in two ways.
+Theorem~\ref{thm:op-decision} characterizes exhaustion on a probe family and
+gives decidability and undecidability results for two first-order fragments
+(Figure~\ref{fig:op-boundary}). For background on the classical decision
+problem, see~\citet{BorgerGradelGurevich1997}. Theorem~\ref{thm:op-conservation}
+derives recognition for a concrete, mathematically specified family. Neither
+establishes minimality of the six roles among independently specified
+alternative description languages, and neither is mechanized: the Lean
+development does not formalize the assertion-expansion semantics.
+
+\paragraph{The probe family.} Let \(B\) be the renamed disjoint union of
+\(D_1,\ldots,D_6\) from the proof of Proposition~\ref{prop:channel-vs-activation}.
+For a finite relational signature \(\Sigma\) whose symbols have positive arity, add
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item an object record \(U\) that lists
+    no members;
+  \item one predicate declaration per relation symbol, with every argument
+    place of sort \(U\), no formula field and no recorded extension; and
+  \item one non-macro
+    predicate record \(r\) carrying one closed relational sentence \(\theta\) over these
+    declarations that quantifies over \(U\), and no other assertion field.
+\end{itemize}
+No added
+record carries a claim, certificate, rule, translation or role attachment. Call
+the result \(D(\theta)\).
+
+\begin{theorem}[The exhaustion decision boundary]\label{thm:op-decision}
+Every \(D(\theta)\) belongs to \FATCD{} and has all six channels active. The
+following are equivalent:
+\begin{enumerate}[label=(\arabic*),topsep=2pt,itemsep=1pt]
+  \item \(\theta\) has both a true and a false expansion; an expansion may assign
+    \(U\) the empty set;
+  \item \(D(\theta)\) satisfies the recognition hypothesis;
+  \item some well-formed decomposition record licenses neither (x) nor (xi)
+    anywhere;
+  \item every well-formed decomposition record licenses neither (x) nor (xi)
+    anywhere.
+\end{enumerate}
+For relational \(\mathrm{FO}^2\), exhaustion is decidable, with both expansions
+finite whenever it holds. With the relational signature part of the input, it is
+NEXPTIME-complete.
+
+For equality-free \(\mathrm{FO}^3\) over a fixed signature of one binary relation,
+exhaustion is undecidable and co-computably enumerable. There is also no
+computable bound, as a function of input length, on the carrier size needed for
+two finite expansions, even on positive instances that admit two finite
+expansions.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_op_boundary}
+\caption{The exhaustion decision boundary (Theorem~\ref{thm:op-decision}). The
+equivalences hold for every probe description \(D(\theta)\). The two boxes give
+the complexity of deciding them for two fragments of first-order logic.}
+\label{fig:op-boundary}
+\end{figure}
+
+\begin{proof}
+\emph{Membership and activity.} All fresh references resolve, and the new
+records carry no claim. The core checks keep their values by the check used for
+the disjoint union in Proposition~\ref{prop:channel-vs-activation}: their
+quantifiers range over listed carriers or field lists, or are guarded to the
+core. In particular \(W_5\)'s universal check over declared records is guarded by
+\(E(u,u)\), and the rule list read by \(W_3\) is unchanged. The core audits stay
+honest, including the separate replay audit of \(W_6\).
+
+\emph{Equivalence.} The added declarations are (R3) data, and the core keeps its
+recognition witnesses. The record \(r\) is a kind residual because it is a content
+record. All six statuses are active, and every eligible active cluster is fixed by
+a core attachment and its audited claim, so \(r\) lies in the record-residual set
+of every decomposition.
+
+Its closed non-macro formula supplies neither a seed nor a
+required witness field. There is no failed offer or translation for it, it is not
+an annotation, and its formula is closed, so the definitional-predicate branch of
+(ix-c) does not apply. Condition (xi)(a) requires a witness-schema annotation for a
+role outside \(P_1,\ldots,P_6\), and \(D(\theta)\) has none, so (xi) is excluded. The
+only recognized label possible for \(r\) is (viii), which holds exactly when the
+truth of \(\theta\) varies across expansions; otherwise (x) applies. So (1) and (2)
+are equivalent.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item Recognition implies (4) by
+    Theorem~\ref{thm:upper-bound-classification};
+  \item (4) implies (3) because a
+    decomposition exists (Theorem~\ref{thm:decomposition-existence}); and
+  \item (3) implies
+    (1) because, if \(\theta\) has a fixed truth value, \(r\) is licensed (x) in every
+    decomposition.
+\end{itemize}
+
+\emph{\(\mathrm{FO}^2\).} Evaluate \(\theta\) on the empty carrier. For nonempty
+carriers, a satisfiable \(\mathrm{FO}^2\) sentence has a model of size
+\(2^{O(|\theta|)}\)~\citep[Theorem~5.1]{GradelKolaitisVardi1997}, which gives finite
+expansions, and satisfiability is in NEXPTIME
+\citep[Theorem~5.3]{GradelKolaitisVardi1997}. One computation can guess and verify
+witnesses for \(\theta\) and \(\neg\theta\), so the conjunction stays in NEXPTIME.
+
+For hardness, put \(\theta=(\exists x\,x=x)\wedge\varphi\) for a relational
+\(\mathrm{FO}^2\) sentence \(\varphi\). The empty expansion is false, so the test
+decides ordinary satisfiability of \(\varphi\), which is NEXPTIME-complete
+\citep[Corollary~5.4]{GradelKolaitisVardi1997}.
+
+\emph{\(\mathrm{FO}^3\).} For an equality-free \(\mathrm{FO}^3\) sentence \(\varphi\) over
+one binary relation \(R\), put
+\(\theta=(\exists x\,(R(x,x)\vee\neg R(x,x)))\wedge\varphi\). The empty carrier always
+gives a false expansion, and the true expansions are exactly the nonempty models
+of \(\varphi\). This reduces ordinary satisfiability, which is undecidable by
+Nakamura's Theorem~3.3~\citep{Nakamura2026FO3}, stated for ordinary and finite
+validity and applied here to satisfiability through negation.
+
+On the fragment,
+each polarity is the disjunction of a computable empty-carrier test and ordinary
+satisfiability, which is co-computably enumerable by first-order
+completeness~\citep{Godel1930},
+and so is their conjunction. A computable carrier bound for positive instances
+with two finite expansions would decide finite satisfiability through the same
+reduction, by enumerating the finite \(R\)-structures up to the bound. This
+contradicts the finite-validity clause of the same theorem.
+\end{proof}
+
+Gr\"adel, Kolaitis and Vardi use a strict linear order with no maximal element
+as an infinity axiom. Its comparability axiom uses equality. In the equality-free
+one-relation fragment, the conjunction
+\[
+ \exists x\,(Rxx\vee\neg Rxx)\wedge\forall x\,\neg Rxx\wedge
+ \forall x\,y\,z\,((Rxy\wedge Ryz)\to Rxz)\wedge\forall x\,\exists y\,Rxy
+\]
+has a true expansion, the strict order on \(\mathbb N\), and a false one, the empty
+carrier. It has no nonempty finite model, since seriality would produce a cycle,
+contrary to transitivity and irreflexivity. So its true expansion needs an
+infinite carrier, with the same six active channels. The contrast concerns
+residual classification, not activation.
+
+\paragraph{Sources for the decision boundary.} The finite model property of
+\(\mathrm{FO}^2\) is due to~\citet{Mortimer1975}. The cited version of
+Nakamura's theorem~\citep{Nakamura2026FO3} is the corrected long version
+of~\citet{Nakamura2019FO3}. For the related three-variable fragment with
+equality, see~\citet{TarskiGivant1987} and~\citet[Section~3.1]{Nakamura2026FO3}.
+For a language with one binary predicate letter and three individual variables,
+\citet[Theorem~3.7]{Rybakov2025} shows that no decidable set of sentences
+contains all valid sentences and is contained in the set of finitely valid
+sentences.
+
+\paragraph{Conservation networks.} Let \(G=(V,E)\) be a finite loopless directed
+multigraph with at least one edge, each edge with a reference orientation,
+source \(s(e)\) and target \(t(e)\). Fix positive rational capacities \(c_e\) and a
+strictly positive rational distribution \(\pi\) on \(V\). The signed weights satisfy
+\(w_e\in\mathbb Q\) and \(|w_e|\le c_e\), the \emph{capacity box}. Write
+\[
+ (\partial w)_v=\sum_{e:t(e)=v}w_e-\sum_{e:s(e)=v}w_e,\qquad
+ C_v=\sum_{e\ni v}c_e,\qquad
+ \lambda_*=\min_{v:C_v>0}\pi_v/C_v .
+\]
+
+\begin{theorem}[Stochastic realization of signed conservation]\label{thm:op-conservation}
+For every rational \(0<\lambda\le\lambda_*\), an affine construction gives, from the
+same signed weight fields, a stochastic matrix \(P\) and a nonnegative matrix
+\(P^*\) on \(V\) with
+\[
+ \pi P-\pi=\lambda\,\partial w,\qquad P^*_{vu}=\pi_uP_{uv}/\pi_v .
+\]
+The matrix \(P^*\) is stochastic exactly when \(\partial w=0\), and then it is the time
+reversal of \(P\) with respect to \(\pi\)~\citep{Kelly1979}.
+
+The value \(\lambda_*\) is optimal, uniformly on the capacity box, in the
+following class of realizations. Each edge carries nonnegative transported masses
+in its two directions, with net transported mass \(\lambda w_e\), and each vertex
+makes up its outgoing mass \(\pi_v\) with nonnegative holding mass. Optimality
+holds even when the directional masses are chosen nonlinearly and jointly. On conservative inputs
+the network description below satisfies the recognition hypothesis, and so does
+its fresh extension of the core \(B\) of the probe family.
+\end{theorem}
+
+\begin{proof}
+Put \(\lambda(c_e+w_e)/2\) in the reference direction of each edge and
+\(\lambda(c_e-w_e)/2\) in the reverse direction. The total leaving \(v\) along edges is
+at most \(\lambda C_v\le\pi_v\); hold the remainder at \(v\). Let \(A_{uv}\) be the summed
+mass from \(u\) to \(v\), including holding, and set \(P_{uv}=A_{uv}/\pi_u\) and
+\(P^*_{vu}=A_{uv}/\pi_v\). Row sums of \(A\) are \(\pi_u\) and column sums are
+\(\pi_v+\lambda(\partial w)_v\), with all entries nonnegative. This gives the
+identities, and row \(v\) of \(P^*\) sums to \(1+\lambda(\partial w)_v/\pi_v\).
+
+For
+optimality, fix \(v\) and set every incident edge to its capacity in the outward
+direction. Each such edge must carry at least \(\lambda c_e\) outward, since the reverse
+mass is nonnegative and the net mass is prescribed, so the outgoing budget gives
+\(\lambda C_v\le\pi_v\).
+
+\emph{Records.} The vertices are state records listed by an object record \(V\). The
+edges are object records carrying only their endpoint references and the rational
+datum fields \(w_e\) and \(c_e\). Two transition records for \(P\) and \(P^*\) have
+declared source \(V\) and codomain \(\mathrm{Dist}(V)\), with the distribution-valued
+marker, and rows recorded as lists of check-language terms in the weight fields
+with fixed rational coefficients.
+
+Each carries as its law field the prescribed
+transition law over every vertex and row coordinate,
+\[
+\forall x\in V\,(\forall s\in V\,t(x)(s)\ge0\wedge\sum_{s\in V}t(x)(s)=1),
+\]
+the domain
+conjunct being omitted for a transition record. Each transition record also
+carries this law as a certificate naming the transition and its declared inputs.
+On the capacity box the certificate of \(P\) is recorded and recomputes true; on
+conservative inputs the certificate of \(P^*\) is recorded and recomputes true.
+
+\emph{Recognition.} On conservative inputs both transitions are covered \(P_4\) seeds
+(seed clause (4) of Definition~\ref{def:channel-status}) and satisfy (R1). The edge
+records and the individual vertex records satisfy (R3), and the carrier \(V\)
+satisfies (R1) as the declared endpoint required by a \(W_4\) cluster. So the network
+description satisfies recognition.
+
+In the fresh extension of \(B\), the renamed
+core's certificates, realization relation, audits and recognition witnesses
+survive: the network adds no rules or annotations, and its fresh identifiers lie
+outside the core quotient guards. The conservation law is then represented by the
+reverse transition's own normalization.
+\end{proof}
+
+On nonconservative inputs, at least one row of \(P^*\) has sum different from one.
+Record the full transition-law formula with result false and attach no claim to
+it. The negative certificate is correct, the graph remains well typed with rational
+rows, and no audit depends on it. The reverse transition then supplies no seed and
+is unnecessary in any \(W_4\) cluster witnessed by \(P\); its formula uses only recorded
+finite inputs, and the other criteria fail, so (x) applies and the description
+stays in \FATCD{}.
+
+The capacity constraint \(|w_e|\le c_e\) is an external hypothesis of
+the theorem. Recording it as an assertion would need its own recognition proof.

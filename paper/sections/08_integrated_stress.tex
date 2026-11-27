@@ -12,6 +12,7 @@ role channel as an active role, and names the earlier result that rules
 each misreading out; ``stress'' means a check against such a list, and the
 chain \emph{satisfies} a stress family when the result named for each
 misreading in its list rules that misreading out.
+
 Proposition~\ref{thm:integrated-stress} checks that the earlier results
 block the misreadings listed in the six remarks and combine into the terminal statement.
 The section adds no new mathematics; it collects in one place what the
@@ -96,10 +97,16 @@ The same inactive-status check also applies to
 
 \begin{remark}[Role-alignment stress]\label{prop:role-alignment-stress}
 The three forbidden assignments of
-Remark~\ref{rem:three-repaired-alignments} are excluded: generic
-transition data does not project to \Pthree{}, generic path or
-derivation data does not project to \Pfive{}, and generic semantic or
-interpretation data does not project to \Pone{}. The alignment rules
+Remark~\ref{rem:three-repaired-alignments} are excluded:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item generic
+    transition data does not project to \Pthree{},
+  \item generic path or
+    derivation data does not project to \Pfive{},
+  \item and generic semantic or
+    interpretation data does not project to \Pone{}.
+\end{itemize}
+The alignment rules
 of Proposition~\ref{prop:alignment-rules} enforce each prohibition.
 \end{remark}
 
@@ -156,20 +163,22 @@ survives the exact-six assembly.
 Clauses (a)--(d) are statements about descriptions; clause (e) records the
 dependency structure of the proof of Theorem~\ref{thm:scoped-exact-six}.
 The following hold:
-(a) every \(D\in\FATCD{}\), including \(D_{\mathrm{norm}}\notin\FATCD_{\mathrm{RH}}\),
-admits a well-formed decomposition record, and every well-formed record of such
-\(D\) satisfies clauses (i)--(ii) of Theorem~\ref{thm:six-channel-exactness};
-(b) for each \(k\in\{0,\dots,6\}\) some description in \(\FATCD_{\mathrm{RH}}\) has exactly
-\(k\) active channels (Proposition~\ref{prop:channel-vs-activation});
-(c) some description has two distinct well-formed decomposition records
-(Proposition~\ref{prop:non-uniqueness});
-(d) the description \(D_{\mathrm{norm}}\) of Remark~\ref{rem:recognition-open}
-lies in \FATCD{} but not in \(\FATCD_{\mathrm{RH}}\); and
-(e) Theorem~\ref{thm:scoped-exact-six} follows from
-Theorems~\ref{thm:six-role-lower-bounds},
-\ref{thm:upper-bound-classification}, \ref{thm:decomposition-existence}
-and~\ref{thm:six-channel-exactness}, Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure},
-and the inventory of the records of \(D_1,\ldots,D_6\) given in its proof.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item[(a)] every \(D\in\FATCD{}\), including \(D_{\mathrm{norm}}\notin\FATCD_{\mathrm{RH}}\),
+    admits a well-formed decomposition record, and every well-formed record of such
+    \(D\) satisfies clauses (i)--(ii) of Theorem~\ref{thm:six-channel-exactness};
+  \item[(b)] for each \(k\in\{0,\dots,6\}\) some description in \(\FATCD_{\mathrm{RH}}\) has exactly
+    \(k\) active channels (Proposition~\ref{prop:channel-vs-activation});
+  \item[(c)] some description has two distinct well-formed decomposition records
+    (Proposition~\ref{prop:non-uniqueness});
+  \item[(d)] the description \(D_{\mathrm{norm}}\) of Remark~\ref{rem:recognition-open}
+    lies in \FATCD{} but not in \(\FATCD_{\mathrm{RH}}\); and
+  \item[(e)] Theorem~\ref{thm:scoped-exact-six} follows from
+    Theorems~\ref{thm:six-role-lower-bounds},
+    \ref{thm:upper-bound-classification}, \ref{thm:decomposition-existence}
+    and~\ref{thm:six-channel-exactness}, Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure},
+    and the inventory of the records of \(D_1,\ldots,D_6\) given in its proof.
+\end{itemize}
 \end{proposition}
 
 \begin{proof}
@@ -178,16 +187,23 @@ result it rests on, so that none of the listed misreadings can arise in
 the combined chain.
 
 \emph{Dependency.} The components named in
-Remark~\ref{prop:dependency-stress} are present and ordered: the
-\FATCD{} domain is fixed in Section~\ref{sec:fatcd-domain}, the
-lower-bound theorem in Section~\ref{sec:lower-bounds}
-(Theorem~\ref{thm:six-role-lower-bounds}), the upper-bound
-classification in Section~\ref{sec:upper-bound-classification}
-(Theorem~\ref{thm:upper-bound-classification}), and the
-decomposition and exhaustion theorems in
-Section~\ref{sec:decomposition-exhaustion}
-(Theorems~\ref{thm:decomposition-existence}
-and~\ref{thm:six-channel-exactness}). Theorem~\ref{thm:scoped-exact-six}
+Remark~\ref{prop:dependency-stress} are present and ordered:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item the
+    \FATCD{} domain is fixed in Section~\ref{sec:fatcd-domain},
+  \item the
+    lower-bound theorem in Section~\ref{sec:lower-bounds}
+    (Theorem~\ref{thm:six-role-lower-bounds}),
+  \item the upper-bound
+    classification in Section~\ref{sec:upper-bound-classification}
+    (Theorem~\ref{thm:upper-bound-classification}),
+  \item and the
+    decomposition and exhaustion theorems in
+    Section~\ref{sec:decomposition-exhaustion}
+    (Theorems~\ref{thm:decomposition-existence}
+    and~\ref{thm:six-channel-exactness}).
+\end{itemize}
+Theorem~\ref{thm:scoped-exact-six}
 uses Theorems~\ref{thm:decomposition-existence}
 and~\ref{thm:six-channel-exactness}; clause (iii) of
 Theorem~\ref{thm:six-channel-exactness} uses
@@ -254,18 +270,25 @@ holds and nonclaim closure holds, so the results combine into the terminal
 statement of
 Section~\ref{sec:scoped-exact-six}.
 
-For the concrete clauses: (a) holds because Theorem~\ref{thm:decomposition-existence}
-gives a well-formed decomposition record for every \(D\in\FATCD{}\), and its
-existence construction and clauses (i)--(ii) of
-Theorem~\ref{thm:six-channel-exactness} use only
-Definitions~\ref{def:channel-status} and~\ref{def:decomposition-record} and the
-label criteria after Definition~\ref{def:residual-scheme}, and clause (iii)
-alone cites Theorem~\ref{thm:upper-bound-classification}; (b) is
-Proposition~\ref{prop:channel-vs-activation}; (c) is
-Proposition~\ref{prop:non-uniqueness}; (d) is shown in
-Remark~\ref{rem:recognition-open}; and (e) holds because the proof of
-Theorem~\ref{thm:scoped-exact-six} in Section~\ref{sec:scoped-exact-six} uses exactly
-the results listed in (e) and not this proposition.
+For the concrete clauses:
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item[(a)] holds because Theorem~\ref{thm:decomposition-existence}
+    gives a well-formed decomposition record for every \(D\in\FATCD{}\), and its
+    existence construction and clauses (i)--(ii) of
+    Theorem~\ref{thm:six-channel-exactness} use only
+    Definitions~\ref{def:channel-status} and~\ref{def:decomposition-record} and the
+    label criteria after Definition~\ref{def:residual-scheme}, and clause (iii)
+    alone cites Theorem~\ref{thm:upper-bound-classification};
+  \item[(b)] is
+    Proposition~\ref{prop:channel-vs-activation};
+  \item[(c)] is
+    Proposition~\ref{prop:non-uniqueness};
+  \item[(d)] is shown in
+    Remark~\ref{rem:recognition-open}; and
+  \item[(e)] holds because the proof of
+    Theorem~\ref{thm:scoped-exact-six} in Section~\ref{sec:scoped-exact-six} uses exactly
+    the results listed in (e) and not this proposition.
+\end{itemize}
 \end{proof}
 
 In the sense of the checklist of this section, the results named in its table

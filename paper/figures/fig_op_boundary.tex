@@ -1,0 +1,19 @@
+% Where the recognition hypothesis can be decided (Section 10.6).
+\begin{tikzpicture}[font=\small,>=Stealth,
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=5pt},
+  hd/.style={font=\small\bfseries}]
+\node[bx,text width=150mm] (top) at (7.8,2.3) {%
+  Probe description \(D(\theta)\): the six-active-channel core, extended by a fresh sort, relation declarations and one record carrying a closed sentence \(\theta\).\\[2pt]
+  \(D(\theta)\) satisfies the recognition hypothesis
+  \(\iff\) \(\theta\) has both a true and a false expansion\\
+  \(\iff\) no well-formed decomposition record licenses label (x) or (xi).};
+\node[font=\footnotesize] at (7.8,0.75) {Can this be decided from \(\theta\)?};
+\node[bx,text width=68mm,anchor=north] (l) at (3.8,0.1) {%
+  \textbf{\(\theta\) in relational \(\mathrm{FO}^2\)}\\[2pt]
+  decidable; NEXPTIME-complete\\ (signature part of the input);\\ finite expansions of both truth values exist on positive instances};
+\node[bx,text width=68mm,anchor=north] (r) at (11.8,0.1) {%
+  \textbf{\(\theta\) in equality-free \(\mathrm{FO}^3\),\\ one binary relation}\\[2pt]
+  undecidable; co-computably enumerable;\\ no computable bound in input length on the carrier size needed for two finite expansions, even on positive instances admitting both};
+\draw[->] (top.south-|l.north) -- (l.north);
+\draw[->] (top.south-|r.north) -- (r.north);
+\end{tikzpicture}

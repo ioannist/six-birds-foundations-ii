@@ -1,0 +1,33 @@
+% The decomposition record: status of a channel, and the residual labels.
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,
+  qq/.style={draw,rounded corners=2pt,text width=44mm,align=center,inner sep=3pt,minimum height=8mm},
+  stt/.style={draw,fill=black!8,text width=40mm,align=center,inner sep=3pt,minimum height=8mm},
+  hd/.style={font=\small\bfseries,align=left},
+  lb/.style={anchor=north west,text width=52mm,align=left,inner sep=2pt}]
+\node[hd,anchor=west] at (-2.5,1.0) {(a) Status of channel \(i\) (one of five)};
+\node[qq] (q1) at (0,0)    {an admissible projection \(\pi_i(D)\) exists?};
+\node[qq] (q2) at (0,-1.3) {an honestly recorded failed offer?};
+\node[qq] (q3) at (0,-2.6) {a covered seed is present?};
+\node[qq] (q4) at (0,-3.9) {an honest outside-scope declaration?};
+\node[stt] (s1) at (5.0,0)    {\activeproj{}};
+\node[stt] (s2) at (5.0,-1.3) {\collapsedbc{}};
+\node[stt] (s3) at (5.0,-2.6) {\belowthr{}};
+\node[stt] (s4) at (5.0,-3.9) {\outsidescope{}};
+\node[stt] (s5) at (5.0,-5.2) {\absentrec{}};
+\foreach \a/\b in {q1/s1,q2/s2,q3/s3,q4/s4}{\draw[->] (\a) -- node[above,font=\scriptsize] {yes} (\b);}
+\foreach \a/\b in {q1/q2,q2/q3,q3/q4}{\draw[->] (\a) -- node[right,font=\scriptsize] {no} (\b);}
+\draw[->] (q4.south) |- node[pos=0.25,right,font=\scriptsize] {no} (s5.west);
+% residual labels
+\node[hd,anchor=west] at (7.35,1.0) {(b) The eleven residual labels};
+\node[lb,draw,rounded corners=2pt,inner sep=4pt,text width=54mm] (l1) at (7.35,0.45) {%
+  (i)--(ii)\quad in, or shared between, active clusters\\[2pt]
+  (iii)--(iv)\quad presentation variant; level shift\\[2pt]
+  (v)\quad unabsorbed role-aligned or covered-seed content, failed-offer content, or an activation-threshold refinement\\[2pt]
+  (vi)--(vii)\quad visibility and empirical-bridge annotations\\[2pt]
+  (viii)\quad outside the covered scope\\[2pt]
+  (ix)\quad bookkeeping, annotation and assertion-free data};
+\node[lb,draw,dashed,inner sep=4pt,text width=54mm] (l2) at ([yshift=-3mm]l1.south west) {%
+  (x)\quad unresolved candidate\\[2pt]
+  (xi)\quad recorded seventh-role screen\\[3pt]
+  \emph{Under the recognition hypothesis, no feature needs these two.}};
+\end{tikzpicture}

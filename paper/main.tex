@@ -42,7 +42,7 @@
 \captionsetup[table]{skip=6pt,position=top}
 \captionsetup[figure]{skip=6pt}
 \setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
-\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setlist[itemize]{leftmargin=2.2em, itemsep=2pt, topsep=4pt}
 \setlength{\droptitle}{-3.2em}
 \pretitle{\begin{center}\LARGE\bfseries}
 \posttitle{\par\end{center}\vspace{0.5em}}
@@ -50,7 +50,7 @@
 \postauthor{\par\end{center}\vspace{-0.4em}}
 \predate{\begin{center}\small}
 \postdate{\par\end{center}\vspace{0.6em}}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{4em}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
@@ -67,7 +67,7 @@
 
 \fancypagestyle{firstpage}{%
   \fancyhf{}
-  \fancyfoot[C]{\scriptsize Automorph Inc., Wilmington, DE, USA \quad \texttt{ioannis@automorph.io} \quad \textcopyright\ 2026 \quad CC-BY 4.0 \quad DOI: \href{https://doi.org/10.5281/zenodo.23096828}{10.5281/zenodo.23096828} \quad Preprint --- not peer reviewed.}
+  \fancyfoot[C]{\scriptsize Automorph Inc., Wilmington, DE, USA \quad \texttt{ioannis@automorph.io} \quad \textcopyright\ 2026 \quad CC-BY 4.0 \quad Version~4 DOI: \href{https://doi.org/10.5281/zenodo.24530663}{10.5281/zenodo.24530663} \quad Preprint --- not peer reviewed.}
   \renewcommand{\headrulewidth}{0pt}
   \renewcommand{\footrulewidth}{0pt}
 }
@@ -76,6 +76,8 @@
 \titlespacing*{\section}{0pt}{2.8ex plus 1.0ex minus 0.4ex}{1.6ex plus 0.4ex}
 \titlespacing*{\subsection}{0pt}{2.2ex plus 0.8ex minus 0.3ex}{1.1ex plus 0.3ex}
 
+% Run-in signpost for a sub-part of a paragraph, proof or definition.
+\newcommand{\runin}[1]{\ifvmode\smallskip\fi\emph{#1}}
 \newcommand{\classid}[1]{\texttt{\small\hyphenchar\font=`\_ #1}}
 
 \input{macros}
@@ -92,11 +94,21 @@
 \input{sections/07_decomposition_exhaustion}
 \input{sections/08_integrated_stress}
 \input{sections/09_scoped_exact_six_theorem}
+\input{sections/09b_operational_realization}
 \input{sections/10_discussion}
 \input{sections/11_limitations_nonclaims}
 \input{sections/12_future_work}
 
+\section*{Use of AI tools}\label{sec:ai-use}
+AI tools were used in this research: in developing and checking the proofs and
+the Lean formalization, in searching the literature, and in preparing the text.
+The Lean development is checked by the Lean~4 kernel, and
+Appendix~\ref{app:mechanization} records which results it covers. No AI system
+is an author of this article, and the author takes full responsibility for its
+content.
+
 \appendix
+\input{sections/appendix_fixed_projection}
 \input{sections/appendix_a_api_provenance}
 \input{sections/appendix_mechanization}
 \input{sections/appendix_version_history}

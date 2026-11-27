@@ -1,2 +1,4 @@
-Regenerate this manifest after rebuilding the arXiv source bundle.
-Include file sizes and hashes for the exact files shipped in the submission zip.
+figures/fig_role_comparison.pdf | 123099 bytes | sha256=39407d7ab73b5d848d68baa522db201ab36c7b0c8c6ffb6f1df3366373f89315
+main.bbl | 26840 bytes | sha256=2aa41416aaaf304328ddf3e0e3c61f1c553683d9df6d929e3b5cb7b70c5c4e9f
+main.tex | 639525 bytes | sha256=d81f7f0a5fcb17cdd50d7e174675c6e2a4c83de76d1042161e3885a1d30afec1
+# zip paper/build/arxiv_source_upload.zip | 305542 bytes | sha256=567c6ae8a2655054d219c3a32489e9395161b7d5f22374886fcb7fd7bde3a424

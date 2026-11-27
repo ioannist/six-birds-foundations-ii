@@ -1,0 +1,92 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% Draft for Foundations II v4, Section 10.5. Revised from the Foundations IX v1
+% figure (paper/prep/figures/role_comparison_ix_v1.tex).
+\definecolor{editblue}{HTML}{193E57}
+\newcommand{\sixcol}[1]{3.40+(#1+0.5)*2.12}
+\newcommand{\fivecol}[1]{3.40+(#1+0.5)*2.544}
+\newcommand{\fourcol}[1]{3.40+(#1+0.5)*3.18}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\small,
+  heading/.style={anchor=west,inner sep=0pt,font=\small\bfseries},
+  row label/.style={anchor=west,inner sep=0pt,align=left},
+  cell/.style={
+    draw=editblue!50, line width=0.4pt, rounded corners=1.5pt,
+    minimum height=8mm, inner sep=0pt, align=center
+  },
+  sixth/.style={cell,text width=1.94cm,minimum width=2.02cm},
+  fifth/.style={cell,text width=2.40cm,minimum width=2.46cm,minimum height=9mm,font=\footnotesize},
+  fourth/.style={cell,text width=3.00cm,minimum width=3.08cm},
+  role cell/.style={sixth,minimum height=1.18cm},
+  witness/.style={sixth,minimum height=5.4mm},
+  shared/.style={cell,fill=editblue!13},
+  group label/.style={font=\small\bfseries,text=editblue,inner sep=0pt},
+  stage arrow/.style={-{Stealth[length=2mm]},editblue!70,line width=0.6pt}
+]
+\node[heading] at (0,8.85) {(a) Six Birds: theory data, roles, witnesses, effects and operations};
+
+\node[row label] at (0,7.90) {\textbf{Foundations I}\\5 package data};
+\node[fifth] at ({\fivecol{0}},7.90) {Micro\\description space};
+\node[fifth] at ({\fivecol{1}},7.90) {Lens or\\refinement family};
+\node[fifth] at ({\fivecol{2}},7.90) {Completion or\\packaging rule};
+\node[fifth] at ({\fivecol{3}},7.90) {Audit\\functional};
+\node[fifth] at ({\fivecol{4}},7.90) {Extension or\\update move};
+
+\node[group label] at ({3.40+2.12},7.12) {Compatibility hypotheses};
+\node[group label] at ({3.40+4*2.12},7.12) {By construction from the lens};
+\draw[editblue!50] (3.45,6.93) -- (7.59,6.93);
+\draw[editblue!50] (7.69,6.93) -- (16.07,6.93);
+
+\node[row label] at (0,6.24) {6 closure roles};
+\node[role cell,fill=black!4] at ({\sixcol{0}},6.24) {\(P_1\)\\Descent};
+\node[role cell,fill=black!4] at ({\sixcol{1}},6.24) {\(P_3\)\\Route\\mismatch};
+\node[role cell,fill=editblue!7] at ({\sixcol{2}},6.24) {\(P_2\)\\Represent-\\ability};
+\node[role cell,fill=editblue!7] at ({\sixcol{3}},6.24) {\(P_4\)\\Staging};
+\node[role cell,fill=editblue!7] at ({\sixcol{4}},6.24) {\(P_5\)\\Packaging};
+\node[role cell,fill=editblue!7] at ({\sixcol{5}},6.24) {\(P_6\)\\Audit};
+
+\node[row label] at (0,5.28) {\textbf{Foundations II}\\6 witness predicates};
+\foreach \column/\role in {0/1,1/3,2/2,3/4,4/5,5/6} {
+  \node[witness] at ({\sixcol{\column}},5.28) {\(W_{\role}\)};
+}
+
+\node[row label] at (0,4.47) {\textbf{Section 10}\\6 edit effects};
+\node[sixth] at ({\sixcol{0}},4.47) {Change the\\numeric law};
+\node[sixth] at ({\sixcol{1}},4.47) {Hold a\\route test};
+\node[sixth] at ({\sixcol{2}},4.47) {Restrict\\support};
+\node[sixth] at ({\sixcol{3}},4.47) {Disclose\\earlier};
+\node[sixth] at ({\sixcol{4}},4.47) {Refine the\\final package};
+\node[sixth] at ({\sixcol{5}},4.47) {Publish\\a check};
+
+\node[row label] at (0,3.24) {5 command families\\{\footnotesize (6 under the}\\{\footnotesize readout contract)}};
+\node[sixth] at ({\sixcol{0}},3.30) {Rewrite};
+\node[sixth] at ({\sixcol{1}},3.30) {Licence};
+\node[sixth] at ({\sixcol{2}},3.30) {Gate};
+\node[shared,minimum width=4.14cm] at ({3.40+4*2.12},3.30)
+  {Disclose at a supplied grade};
+\node[sixth] at ({\sixcol{5}},3.30) {Publish};
+
+\draw[editblue!30] (0,2.58) -- (16.07,2.58);
+\node[heading] at (0,2.21) {(b) Rodgers's lawhood certification};
+
+\node[row label] at (0,1.33) {4 exclusion roles};
+\node[fourth] at ({\fourcol{0}},1.33) {Semantic\\invariance};
+\node[fourth] at ({\fourcol{1}},1.33) {Nomic\\genericity};
+\node[fourth] at ({\fourcol{2}},1.33) {Robust\\admissibility};
+\node[fourth] at ({\fourcol{3}},1.33) {Descent-complete\\composability};
+
+\node[row label] at (0,0.21) {3 certification stages,\\in forced order};
+\node[fourth] (q) at ({\fourcol{0}},0.21) {Quotient \(\partial\)};
+\node[shared,minimum width=5.70cm] (d) at ({3.40+2*3.18},0.21)
+  {Admissibility filter \(\Delta\)};
+\node[fourth] (o) at ({\fourcol{3}},0.21) {Lawful closure \(\Omega\)};
+\draw[stage arrow] (q.east) -- (d.west);
+\draw[stage arrow] (d.east) -- (o.west);
+\end{tikzpicture}
+\end{document}

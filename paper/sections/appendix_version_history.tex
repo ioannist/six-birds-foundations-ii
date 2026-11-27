@@ -1,8 +1,46 @@
 \section{Version history}\label{app:version-history}
 
 Version~1 appeared on Zenodo on 20 April 2026, Version~2 on Qeios on 9 June
-2026, and Version~3 on 2 October 2026. Each subsection lists the differences
-from the preceding version.
+2026, and Version~3 on 2 October 2026; Version~4 is dated 25 November 2026. Each subsection lists the differences from the preceding version.
+
+\subsection{Version 4}
+
+Version~4 keeps every numbered result of Version~3 with its statement, proof,
+label and type. Three insertions change numbering. Section~\ref{sec:operational}
+is new, so the later sections and the results in them are renumbered.
+Remark~\ref{rem:occurrence-vs-coupled} is new, so the later numbered results of
+Section~\ref{sec:lower-bounds} move up by one. The new Appendix~\ref{app:fixed-projection}
+moves the former Appendices~A--C to B--D.
+
+\paragraph{New material.} Section~\ref{sec:operational} gives an operational
+realization on one audited Markov instrument: a classification of elementary
+edits into six types (Proposition~\ref{prop:op-covers}), six non-omittable
+effects on one connection (Theorem~\ref{thm:op-omission}), five command families
+with the terminal split (Theorem~\ref{thm:op-five-families}), and one description
+in \FATCD{} with six active projections
+(Proposition~\ref{prop:op-witness-realization}). The construction comes from the
+first draft of Foundations~IX and is proved here; its edit connections no longer
+use the signed-core criterion. Section~\ref{subsec:op-recognition} adds two
+results on the recognition hypothesis
+(Theorems~\ref{thm:op-decision} and~\ref{thm:op-conservation}), and
+Appendix~\ref{app:fixed-projection} adds the fixed-projection endpoint-order
+factorization. A figure compares the counts with Rodgers's lawhood roles.
+
+\paragraph{Changed text.} The abstract is rewritten. The introduction,
+Remark~\ref{rem:occurrence-vs-coupled}, the text after
+Proposition~\ref{prop:channel-vs-activation}, Section~\ref{subsec:exact-six-meaning},
+the discussion, the limitations and the future work point to the new results.
+Appendix~\ref{app:mechanization} describes the operational Lean package and its
+dependency audit. The bibliography adds the works cited in the new material.
+
+\paragraph{Readability and references.} Definitions, statements and proofs are
+set with paragraph breaks, lists, displayed formulas and run-in headings, and
+the long sentences of the definitions and propositions in
+Sections~\ref{sec:primitive-role-architecture}, \ref{sec:fatcd-domain},
+\ref{sec:upper-bound-classification} and~\ref{sec:decomposition-exhaustion}
+are split without change of content. Section~\ref{subsec:related-work} on related
+work is new. Standard results used without attribution now have citations.
+The bibliography has 91 entries; Version~3 had 31.
 
 \subsection{Version 3}
 
@@ -21,6 +59,7 @@ Proposition~\ref{prop:boundary-distinctions} is stated as the failure of
 \(W_i\) for a cluster built from the bare boundary datum.
 Proposition~\ref{prop:non-overbreadth} no longer claims that unaudited
 material cannot enter \FATCD{}, which fails for unclaimed records.
+
 Propositions~\ref{prop:probability-closure}--\ref{prop:agency-closure}
 concluded that a feature of a recognized form classifies as a \(P_i\)
 projection, which needs attachment data; they now license label (i) or (v),
@@ -34,7 +73,9 @@ Theorem~\ref{thm:scoped-exact-six}, whose conclusion Version~2 named
 \(\operatorname{ScopedExactSix}(\FATCD)\), now concludes
 \(\operatorname{ScopedExactSix}(\FATCD_{\mathrm{RH}})\);
 Definition~\ref{def:scoped-exact-six-question} records that the unrestricted
-statement fails. Proposition~\ref{thm:integrated-stress} replaces the
+statement fails.
+
+Proposition~\ref{thm:integrated-stress} replaces the
 readiness claim of Version~2 by clauses (a)--(e). The scope statements of
 Remarks~\ref{rem:typed-non-collapse-vs-independence},
 \ref{prop:activation-thresholds}, \ref{rem:classification-scope},
@@ -45,16 +86,21 @@ in the same way.
 Definition~\ref{def:fatcd} requires realization relations to list exactly the
 satisfying candidates, and Definition~\ref{def:threshold-attachment} requires
 nonclaim, collapse-case and witness-schema annotations targeting the cluster.
-Theorem~\ref{thm:upper-bound-classification} holds for every well-formed
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item Theorem~\ref{thm:upper-bound-classification} holds for every well-formed
 decomposition record and adds a pointwise form;
-Theorem~\ref{thm:six-channel-exactness} adds clause (iv), independence of the
+  \item Theorem~\ref{thm:six-channel-exactness} adds clause (iv), independence of the
 status sequence from the decomposition record;
-Proposition~\ref{prop:channel-vs-activation} realizes every active-channel
+  \item Proposition~\ref{prop:channel-vs-activation} realizes every active-channel
 count from \(0\) to \(6\) in \(\FATCD_{\mathrm{RH}}\), and all five
-statuses in one description; Proposition~\ref{prop:non-uniqueness}
-exhibits distinct well-formed records in \(\FATCD_{\mathrm{RH}}\); Proposition~\ref{prop:typed-non-collapse}
-covers every \(W_k\); and Theorem~\ref{thm:scoped-exact-six} adds clauses (d)
+statuses in one description;
+  \item Proposition~\ref{prop:non-uniqueness}
+exhibits distinct well-formed records in \(\FATCD_{\mathrm{RH}}\);
+  \item Proposition~\ref{prop:typed-non-collapse}
+covers every \(W_k\);
+  \item and Theorem~\ref{thm:scoped-exact-six} adds clauses (d)
 and (e).
+\end{itemize}
 
 \paragraph{Definitions and scope.} Version~3 specifies the witness
 predicates through the \emph{Witness types} table, audit honesty through
@@ -85,6 +131,7 @@ Remark~\ref{rem:recognition-open}, so that the upper-bound classification of
 Version~1 (Theorem~6.7) became Theorem~\ref{thm:upper-bound-classification} and
 its scope remark became Remark~\ref{rem:classification-scope}, and the absence
 of a seventh role in the terminal theorem was stated under that hypothesis.
+
 Statements of Section~\ref{sec:admissibility-meta-theory} that fix
 admissibility conditions rather than assert consequences were stated as
 definitions (Definitions~3.1, 3.5, 3.6, 3.9 and~3.11) or as a remark

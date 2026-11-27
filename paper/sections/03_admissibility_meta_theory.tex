@@ -10,7 +10,9 @@ fails, or that a record required by Definition~\ref{prop:level-profile},
 \ref{prop:forgetting-lifts}, \ref{prop:visibility} or~\ref{prop:empirical-bridge}
 is missing; in particular a claim other than an offer that no honest audit annotation of
 \(D\) certifies is inadmissible; an offer satisfies condition (a) of Definition~\ref{prop:honest-bookkeeping} when an honest audit
-records the value of \(W_i(C)\), even when that value is false. The central
+records the value of \(W_i(C)\), even when that value is false.
+
+The central
 rule is honest bookkeeping (Definition~\ref{prop:honest-bookkeeping}):
 every claim, and every change of level, translation, visibility
 assumption or empirical bridge it relies on, must be explicitly
@@ -27,6 +29,7 @@ claims developed below.
   \item An instrument decides what is visible and what is suppressed.
   \item An empirical claim enters only through a recorded bridge.
 \end{itemize}
+
 The section uses the domain \FATCD{}, the audit part \(\Audit{D}\) and
 threshold attachment, which are defined in
 Section~\ref{sec:fatcd-domain}; a reader checking proofs can follow the reading order at the end of
@@ -51,7 +54,9 @@ Section~\ref{sec:fatcd-domain}. The main correspondences are:
     what an instrument shows and suppresses;
   \item Definition~\ref{prop:empirical-bridge} and the empirical-bridge
     annotations: how an empirical claim enters.
-\end{itemize} The rules keep the global
+\end{itemize}
+
+The rules keep the global
 nonclaims of Remark~\ref{rem:atlas-global-nonclaims} in force. Of this section, only
 Definitions~\ref{prop:honest-bookkeeping}, \ref{prop:level-profile},
 \ref{prop:forgetting-lifts}, \ref{prop:visibility}
@@ -133,11 +138,25 @@ for the role that row would credit and \(X_b\) for the bare partner datum
 it borrows, as listed in the last column of Table~\ref{tab:boundary-matrix}
 and presented as a boundary record in the sense of
 Definition~\ref{def:annotations}.
+
 For every \(D\in\FATCD{}\), no honest audit annotation of \(D\)
 certifies \(W_c(C)\) for a cluster \(C\) formed only from \(X_b\); the ``permitted interaction'' of the same row is
-not excluded by this proposition. More generally, for each \(k\le6\), no
+not excluded by this proposition.
+
+More generally, for each \(k\le6\), no
 honest audit annotation of \(D\) certifies \(W_k(C)\) for a cluster \(C\)
-lacking any record that the \(W_k\) row requires a witness cluster to contain (among them, for \(k=1\): a map or partial-map record of declared use update, or a relation record of declared use quotient; \(k=2\): a macro-specification predicate record or a realization relation; \(k=3\): two defined path or derivation records; \(k=4\): a law-bearing stage, order, transition or refinement record; \(k=5\): a relation record of declared use quotient, a packaging map record or a check record; \(k=6\): an event record, a trace record or a replay or check record); in particular each row's exclusion holds with its two
+lacking any record that the \(W_k\) row requires a witness cluster to contain (among them, for
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(k=1\): a map or partial-map record of declared use update, or a
+    relation record of declared use quotient;
+  \item \(k=2\): a macro-specification predicate record or a realization relation;
+  \item \(k=3\): two defined path or derivation records;
+  \item \(k=4\): a law-bearing stage, order, transition or refinement record;
+  \item \(k=5\): a relation record of declared use quotient, a packaging
+    map record or a check record;
+  \item \(k=6\): an event record, a trace record or a replay or check record);
+\end{itemize}
+in particular each row's exclusion holds with its two
 roles exchanged whenever the exchanged datum lacks that record.
 \end{proposition}
 
@@ -148,7 +167,9 @@ closure role, so that one
 projection may be read off the other without further data. To be
 admissible under Definition~\ref{prop:honest-bookkeeping}, such an
 identification would have to enter the theorem chain as a claim with a
-recorded statement and scope. The role meanings are distinct, and
+recorded statement and scope.
+
+The role meanings are distinct, and
 Proposition~\ref{prop:boundary-distinctions} checks, for each
 forbidden-collapse row, a field required by the credited witness that the
 named partner datum alone does not supply. An audit certifying the credited
@@ -159,7 +180,9 @@ Definition~\ref{def:audited}: by that definition the check-language conclusion
 Proposition~\ref{prop:boundary-distinctions}. Independently supplied data may satisfy both
 witness conditions; the proposition excludes the claimed automatic
 identification, not that joint occurrence. Hence the collapse is
-inadmissible. More generally, if \(C\) lacks a record required by the \(W_k\) row, that row gives \(W_k(C)=\mathrm{false}\). Definition~\ref{def:audited}(c3) therefore excludes an honest audit certifying \(W_k(C)\); this also proves the stated exchanged-role exclusions.
+inadmissible.
+
+More generally, if \(C\) lacks a record required by the \(W_k\) row, that row gives \(W_k(C)=\mathrm{false}\). Definition~\ref{def:audited}(c3) therefore excludes an honest audit certifying \(W_k(C)\); this also proves the stated exchanged-role exclusions.
 
 It remains to check that ruling out the collapse does not also rule out
 the row's ``permitted interaction''. The permitted interaction does not
@@ -197,6 +220,7 @@ its statement contains an equality or order atom, or an implication, whose two s
 Its \emph{level profile} is a level annotation targeting the claim, together
 with, for each such pair of levels, a translation annotation carried in
 \(\Audit{D}\) whose source and target contexts are those levels.
+
 Every admissible cross-level claim about a description \(D \in \FATCD{}\) carries a
 \emph{level profile}: it locates the claim on the behavioral,
 verification, or structural-categorical level, and each cross-level
@@ -251,7 +275,9 @@ admissible projection receives \(\collapsedbc\) if a failed offer is
 recorded, and otherwise \(\belowthr\) if a covered seed is present
 (Definition~\ref{def:channel-status}); these are statuses of channels, not of
 clusters, and a channel with an admissible projection is \(\activeproj\)
-whatever other clusters do. Arbitrary enrichment, adding structure
+whatever other clusters do.
+
+Arbitrary enrichment, adding structure
 solely to force a role projection, is inadmissible unless the additions
 are themselves honestly bookkept as raw features or annotations. This
 restates the attachment protocol at regime level: the sentences before the
@@ -275,7 +301,9 @@ resulting instrument-relative claim strength. Overreading a suppressed
 claim as visible under a different instrument is inadmissible. Partial
 visibility, in which a claim is visible only up to some coarsening or
 translation, is admitted when the visibility record itself makes the
-partiality explicit. An \emph{instrument} is a declared record of the
+partiality explicit.
+
+An \emph{instrument} is a declared record of the
 description named in an instrument-visibility annotation's instruments field
 or as the measuring instrument of an empirical-bridge claim carried in
 \(\Audit{D}\); the \emph{claim strength} is a value of a declared finite ordered
@@ -374,7 +402,9 @@ independence theorem (an independence predicate on role names) must represent
 that substantive assertion in fields of its referenced records
 (Definition~\ref{def:annotations}). Boundary and \(W_i\)-witness records carry
 exactly the fields of their declared checks, and those checks supply neither a
-map on role names nor a global-independence certificate. An assertion not represented by the fields of the cited boundary and witness
+map on role names nor a global-independence certificate.
+
+An assertion not represented by the fields of the cited boundary and witness
 records requires an additional declared content record. A claim citing only
 those records and failing the representation condition cannot be carried by a member of
 \FATCD{}. This does not prove that no full
@@ -409,7 +439,9 @@ not impose instrument indexing on every claim kind.
 Empirical-bridge admissibility (Definition~\ref{prop:empirical-bridge})
 blocks empirical-realization overclaims and any bridge claim lacking a
 threshold-witness relation, a level map, the instrument under which the
-observable is measured, or suppressed-structure nonclaims. An
+observable is measured, or suppressed-structure nonclaims.
+
+An
 empirical-realization claim asserts a predicate, being a substrate
 observation, whose extension \(D\) does not record; its truth does not follow
 from any finite check of \(D\), so by Definition~\ref{def:audited} no honest

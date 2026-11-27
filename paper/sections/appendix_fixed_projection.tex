@@ -1,0 +1,391 @@
+\section{The fixed-projection endpoint-order factorization}\label{app:fixed-projection}
+
+This appendix gives a companion to Section~\ref{sec:operational} for a different
+edit relation. Here the projected kernels are fixed, numerical edits are exact
+jumps rather than small steps, licences form a congruence, and checks are live
+or historical.
+
+The main result factors every pair of comparable lawful endpoints into
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item support gates (removing transitions),
+  \item conformal flux circuits (minimal-support
+    adjustments of the conditional fluxes),
+  \item prime-valuation moves (rate jumps by
+    powers of one prime) and
+  \item the remaining capability covers (one step up the profile
+    order).
+\end{itemize}
+The appendix also gives which rate monomials and cycle affinities the
+held tests determine, and an obstruction from finite-event tests.
+
+Nothing in
+Section~\ref{sec:operational} depends on this appendix, and conversely. The
+result is not a special case of the relation of Section~\ref{sec:operational} or
+of the signed-core criterion of Foundations~IX, nor conversely.
+
+\subsection{Setting}\label{app:fp-setting}
+
+\paragraph{Notation.} The symbols here differ from Section~\ref{sec:operational}.
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item \(X\) is the full native state space and \(B\) its base, so \(b:X\to B\) plays the role
+    of the projection;
+  \item the schedule is \(F_0,\ldots,F_T\) with terminal grade \(T\);
+  \item \(D\) is
+    the exponent matrix of the held rate equations, not a description; and
+  \item \(K_m\) and
+    \(Q_m\) are the conditional native and base kernels.
+\end{itemize}
+
+Fix
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a finite native state space \(X\) with a positive rational stationary
+    distribution \(\mu\),
+  \item a finite set \(M\) of marks with an involution \(m\mapsto\bar m\),
+  \item a surjection \(b:X\to B\) onto a finite set, and
+  \item a rational stochastic matrix \(Q_m\)
+    on \(B\) for each mark.
+\end{itemize}
+
+A \emph{law} consists of positive rational rates \(\theta_m\)
+summing to one and rational conditional stochastic kernels \(K_m\) on \(X\). Its
+marked transition probabilities are \(P_m(x,y)=\theta_mK_m(x,y)\). With
+\(C_m(x,y)=\mu(x)K_m(x,y)\), a law satisfies
+\begin{equation}\label{eq:fp-flux}
+ C_{\bar m}=C_m^{\mathsf T},\qquad
+ \sum_{y:\,b(y)=v}C_m(x,y)=\mu(x)\,Q_m(b(x),v).
+\end{equation}
+The transpose condition makes both margins of \(C_m\) equal to \(\mu\), and a positive
+marked edge has stationary flux ratio
+\(\mu(x)P_m(x,y)/(\mu(y)P_{\bar m}(y,x))=\theta_m/\theta_{\bar m}\).
+
+A \emph{profile} records
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item the positive marked support;
+  \item a nested schedule
+    \(F_0,\ldots,F_T\) of partitions of \(X\), with \(F_0\) fixed and \(T\ge1\) fixed by the
+    instrument;
+  \item a route licence; and
+  \item a set of checks from a fixed finite catalogue.
+\end{itemize}
+At each step \(t<T\), the probability of each mark and next block of \(F_{t+1}\) must
+be constant on each block of \(F_t\), a stepwise lumpability condition; compare the
+block-sum criterion of Kemeny and Snell~\citep[Theorem~6.3.2]{KemenySnell1960}.
+Decisions at grade \(t\) are binary functions on the blocks of \(F_t\).
+
+The route
+licence is a congruence on the monoid of mark words up to a fixed length, with an
+absorbing overflow element that forms a singleton class. The equality tests apply
+to concrete words: an identified pair has equal length, equal probability and
+equal conditional projected endpoint laws.
+
+A \emph{live} check states a positive
+rational ratio of the probabilities of two words of equal length. Each law
+that holds it supplies an exact executed replay bound to that law. The replay
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item recovers each mark rate by summing a prepared marked row,
+  \item computes the two word
+    masses by exact rational multiplication,
+  \item verifies the ratio by cross
+    multiplication, and
+  \item is recorded as bound to the current law.
+\end{itemize}
+So every lawful law
+that satisfies the ratio equation, including each intermediate law constructed
+below, supplies its replay. A \emph{historical} check refers to an immutable
+source record, which it keeps.
+
+A profile is
+\emph{attained} if some lawful rational law realizes it. The order on attained
+profiles contracts the support, refines the partitions, and enlarges the
+congruence and the check set.
+
+Let \(H_F\subseteq L^2(\mu)\) be the functions constant on the blocks of \(F\). Since
+\(T\ge1\), the stepwise tests are equivalent to
+\begin{equation}\label{eq:fp-terminal}
+ K_mH_{F_T}\subseteq H_{F_0}\qquad(m\in M).
+\end{equation}
+
+Indeed the stepwise tests are \(K_mH_{F_{t+1}}\subseteq H_{F_t}\). By nesting,
+\(H_{F_t}\) is invariant under every \(K_m\) for \(t<T\). Since \(K_m^*=K_{\bar m}\) by
+\eqref{eq:fp-flux}, its orthogonal complement is invariant as well, so \(K_m\)
+annihilates \(H_{F_{t+1}}\cap H_{F_t}^\perp\). Summing these orthogonal increments
+gives \eqref{eq:fp-terminal}, which in turn implies each stepwise test. The
+hypothesis \(T\ge1\) is needed: at \(T=0\) the stepwise condition is vacuous, while
+\(K_mH_{F_0}\subseteq H_{F_0}\) can still impose lumpability at \(F_0\). For
+ordinary and exact lumpability in finite Markov chains,
+see~\citet{Buchholz1994Lumpability}.
+
+For a word \(w\) with count vector \(a(w)\), its probability from any preparation is
+\(\theta^{a(w)}\), and its conditional projected kernel is the product of the
+\(Q_m\) in word order. So on an attained profile the nontrivial rate constraints
+from the licences and live checks have the form
+\begin{equation}\label{eq:fp-rate}
+ \theta^{d_i}=c_i,\qquad d_i\in\mathbb Z^M,\quad \textstyle\sum_m(d_i)_m=0,\quad c_i\in\mathbb Q_{>0}.
+\end{equation}
+Write \(D\) for their exponent matrix. The conditional-flux tests are rational affine
+equations by \eqref{eq:fp-flux} and \eqref{eq:fp-terminal}, with positivity on the
+profile support and zero elsewhere, so the law fibre factors into a
+conditional-flux factor and a rate factor.
+
+\emph{Edits.} A capability edit is a cover of attained profiles. A support cover
+keeps the rates fixed, and the other covers keep the full law fixed. Numerical
+edits keep the profile fixed.
+
+For fluxes, an irreducible direction is a
+\emph{circuit} of the homogeneous equations on the fixed support: a nonzero
+direction of inclusion-minimal support, collinear subdivisions counting as one.
+These are the elementary vectors of Rockafellar~\citep{Rockafellar1969}.
+
+For
+rates, use the additive coordinates \(v_p(\theta_m/\theta_n)\) for primes \(p\) and
+ordered pairs \((m,n)\), where \(v_p\) is the prime exponent. An irreducible rate
+change is supported at one prime, and its difference cannot be split into two
+nonzero lawful differences conformal to it; a difference is \emph{conformal} to
+another when each nonzero entry has the same sign and no greater magnitude. The
+irreducible rate changes at a prime are thus the Graver-basis elements of the
+lattice of lawful prime-exponent displacements~\citep{Graver1975}. Numerical
+edits are exact jumps, with no tolerance.
+
+\subsection{The factorization}\label{app:fp-factorization}
+
+\begin{theorem}[Fixed-projection endpoint-order factorization]\label{thm:fp-factorization}
+In the setting above, two lawful rational endpoints are connected by these edits
+if and only if their profiles are ordered in the direction of the edit.
+
+Among
+the profile fields,
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+  \item a support cover changes only the support (it keeps the rates
+    and may change the conditional fluxes);
+  \item a disclosure cover splits one block at one grade
+    into two;
+  \item a route cover adjoins one pair and takes the congruence closure; and
+  \item a
+    check cover adds one check.
+\end{itemize}
+By affected field and clock grade, these edits
+correspond to the six types of Table~\ref{tab:op-types}: flux circuits and prime
+moves both to \(T_1\), support covers to \(T_2\), route covers to \(T_3\), check covers
+to \(T_6\), and disclosure covers to \(T_4\) or \(T_5\) according to the grade.
+
+They
+are not the edits of Definition~\ref{def:op-edits}: here numerical edits are exact
+jumps. Test-preserving relabelings preserve the effect types and
+the elementary numerical directions.
+\end{theorem}
+
+\begin{proof}
+\emph{Support.} We need a rational conditional-flux table that is strictly
+positive exactly on the retained mask and satisfies the old affine tests; a
+two-step optimization selects one. For a feasible contraction from \(C\) to a
+retained mask \(N\), optimize over the closed polytope of conditional-flux tables \(Z\) that satisfy the
+old affine tests and vanish off \(N\). Maximize \(\eta\ge0\) subject to \(Z_e\ge\eta C_e\)
+for every \(e\in N\). A feasible table positive on \(N\) gives a positive optimum,
+attained at a rational vertex.
+
+On the optimal face minimize
+\(\sum_{e\in N}(Z_e-C_e)^2/C_e\). By strict convexity the minimizer is unique; it lies
+in the relative interior of the smallest face containing it, where the affine
+equations of the face and the gradient conditions along its tangent space have
+rational coefficients and determine it. So it is rational, with support \(N\), and
+keeping the rates fixed preserves every old rate test.
+
+\emph{Fluxes.} Let \(u\) be the target displacement at a fixed profile. Choose a
+rational homogeneous direction \(v\ne0\) with signs compatible with \(u\), supported
+in \(\operatorname{supp}u\), of inclusion-minimal support. If a nonzero homogeneous
+direction were supported on a proper subset of \(\operatorname{supp}v\), adding a
+rational multiple of it up to the first zero of \(v\) would contradict minimality,
+so \(v\) is a circuit, and its direction space is one-dimensional.
+
+Scale \(v\) by
+\(\min_{e\in\operatorname{supp}v}|u_e/v_e|\) and subtract. At least one more entry
+reaches its target, every entry stays between its original and final values, and
+the affine tests and positivity on the support are preserved. The residual
+support strictly decreases, so the decomposition terminates.
+
+\emph{Rates.} For a target rate vector \(\widehat\theta\), set
+\(z_p(m)=v_p(\widehat\theta_m/\theta_m)\). The held equations \eqref{eq:fp-rate} give
+\(Dz_p=0\), and only finitely many primes occur. In the lattice
+\(\{(z_m-z_n)_{m,n}:z\in\mathbb Z^M,\ Dz=0\}\), choose a nonzero element of least
+\(\ell^1\)-norm among those conformal to the current residual. It is
+indecomposable, and subtracting it strictly decreases the residual's integer norm.
+The element with lift \(z\) is realized by the jump
+\[
+ \theta'_m=\theta_m\,p^{z_m}\Big/\textstyle\sum_{n\in M}\theta_n\,p^{z_n},
+\]
+whose normalization cancels in the homogeneous tests and the pairwise ratios.
+Matching every pairwise ratio gives the target rates. Flux steps fix the rates,
+and prime steps fix the conditional fluxes.
+
+\emph{Covers.} Let \(p'\) have the target support and the source's other fields. The
+target law attains \(p'\), since \(F_0\) is fixed, the source terminal space is
+contained in the target terminal space, and the source licences and checks remain
+held. So a saturated chain up to \(p'\) changes only the support.
+
+From \(p'\), at the
+target law, every nested intermediate schedule between the source and the target is
+lawful by \eqref{eq:fp-terminal}. Advancing the latest differing grade preserves
+nesting, and its blocks can be split one at a time into two unions of upper blocks,
+so a disclosure cover makes one binary split. Adjoining a new pair to the
+congruence and taking the closure stays below the upper congruence, and a check
+cover adds one name.
+
+\emph{Assembly.} Take the support covers first, then the circuit and prime
+decompositions on the final mask, then the remaining capability covers at the final
+law. The attained order is finite and the decompositions terminate. Every allowed
+edit is monotone in the profile order, which proves the converse. The readouts
+recover the masks, partitions, congruences, inventories, conditional fluxes and rate
+ratios. Relabeling preserves the homogeneous spaces and the supports of flux
+differences, and permutes the pairwise rate coordinates, so it preserves the
+elementary numerical directions and the capability effects.
+\end{proof}
+
+The decomposition ingredients are standard; the assembly into an endpoint-order
+criterion is new here.
+
+\paragraph{A coupled connection with a changing affinity.} Take \(B=\mathbb Z/4\) and
+\(X=B\times\{0,1,2,3\}\) with uniform \(\mu\). The marks \(+,-,c,h\) translate the base
+by \(1,-1,2,0\); \(+\) and \(-\) reverse each other, and \(c\) and \(h\) are self-reversing.
+The schedule has grades \(0,1,2\) and the route horizon is two.
+
+Initially every
+conditional register table resets uniformly, every partition is indiscrete, the rate
+weights are \((4,1,3,2)\), the licence \(+-\sim hh\) is held, and the live check
+\(\theta_c/\theta_-=3\) is held. Both licensed words have zero displacement and equal
+probability, and all nonempty contexts for them overflow.
+\begin{enumerate}[topsep=2pt,itemsep=1pt]
+  \item \emph{Gate.} At base point \(0\) for mark \(h\), delete the two register
+    transitions between cells \(0\) and \(1\) and add the deleted mass to the two
+    corresponding diagonals. The deleted proposals form one reversal pair, so this is
+    one cover; untouched rows bound the optimum by \(\eta=1\), which the table attains.
+  \item \emph{Circuit.} In the clockwise table from base \(0\) to base \(1\), in the flux
+    normalized within the base fibre, \(K_+/4\), change the entries
+    \((0,2),(1,3),(0,3),(1,2)\) by \((1,1,-1,-1)/32\), with transposed changes in the
+    reverse table. In the native coordinates \(C_+=K_+/16\) the increments are
+    \((1,1,-1,-1)/128\), and the four conditional probabilities become
+    \(3/8,3/8,1/8,1/8\). The zero-margin space on these entries and their reverses is
+    one-dimensional, so this is a circuit, and it makes the register law depend on the
+    base position.
+  \item \emph{Prime moves.} Apply lifts \((-2,0,0,-1)\) at \(2\) and \((2,0,0,1)\) at \(3\).
+    The held equations \(\theta_+\theta_-=\theta_h^2\) and \(\theta_c/\theta_-=3\) give the
+    relative lattice \(\mathbb Z(2,0,0,1)\) in representatives with \(z_-=0\), and both
+    lifts are primitive. The normalized rates pass from \((4,1,3,2)/10\) through
+    \((1,1,3,1)/6\) to \((9,1,3,3)/16\), and the multiplicative affinity
+    \((\theta_+/\theta_-)^4\) of the clockwise four-cycle (Theorem~\ref{thm:fp-affinity}
+    below) changes from \(4^4=256\) to \(9^4=6561\).
+  \item \emph{Disclosure.} Every conditional register row sends mass \(1/2\) into each of
+    \(\{0,1\}\) and \(\{2,3\}\). Disclose this split at grade \(2\), then at grade \(1\).
+  \item \emph{Route.} At the final rates \(cc\) and \(hh\) each have probability \(9/256\) and
+    project to the identity, so adjoining \(cc\sim hh\) to the existing length-two class is
+    a cover.
+  \item \emph{Publication.} Publish the live check \(\theta_+/\theta_-=9\).
+\end{enumerate}
+The displayed chain uses all six kinds of edit of
+Theorem~\ref{thm:fp-factorization}. The endpoints differ in support, in an
+observable rate ratio, at both disclosure grades, in the licensed routes and in the
+citeable checks. Only a support cover changes the support, only a prime move changes
+a rate ratio, only a disclosure cover at a grade changes that grade, and only route
+and check covers change the routes and checks. So every connecting chain uses a
+support cover, a prime move, disclosure at both grades, a route cover and a check
+cover, and hence all six types \(T_1,\ldots,T_6\) in the correspondence above.
+
+The
+circuit step is optional: a support cover keeps the rates but may change the
+conditional fluxes, so the gate can go directly to the conditional tables obtained
+after the circuit.
+
+\subsection{Which affinities the held tests determine}\label{app:fp-affinity}
+
+\begin{theorem}[Affinity row-space criterion]\label{thm:fp-affinity}
+At a fixed attained profile, a zero-sum integer exponent \(d\in\mathbb Z^M\) gives a
+relative monomial \(\theta^d\) that is invariant under lawful numerical edits if and
+only if \(d\) lies in the rational row space of \(D\). Outside that space an exact
+rational edit chain starting at any lawful rate vector changes \(\theta^d\). The real
+rate fibre in the open positive simplex is smooth of dimension \(|M|-1-\operatorname{rank}D\).
+For a supported closed marked walk \(m_1,\ldots,m_k\), its multiplicative affinity is
+\(\theta^d\) with \(d=\sum_j(e_{m_j}-e_{\bar m_j})\).
+\end{theorem}
+
+\begin{proof}
+Centered log coordinates identify the open positive simplex with the zero-sum
+hyperplane, and the held equations become \(Du=\log c\), which gives the dimension. A
+row combination makes \(d\cdot u\) constant. Otherwise rational elimination gives an
+integer \(z\) with \(Dz=0\) and \(d\cdot z\ne0\). The prime jump at any prime \(p\)
+preserves the held equations and changes \(\theta^d\) by \(p^{d\cdot z}\), and
+Theorem~\ref{thm:fp-factorization} realizes this change by lawful rational numerical
+steps with the conditional tables fixed; the chain may consist of several irreducible
+moves. Multiplying the flux ratios along the walk gives the affinity formula.
+\end{proof}
+
+The classification is of zero-sum integer vectors: with one mark, \(\theta_1=1\) is
+invariant although the row space is zero. The linear algebra is standard and the
+rational converse is new here. The affinity is the exponential of the usual log
+affinity of Schnakenberg~\citep{Schnakenberg1976}; compare also Polettini and
+Esposito~\citep{PolettiniEsposito2014}. For how conservation laws and the topology
+of the configuration space fix the number of independent affinities,
+see~\citet{PolettiniBulnesCuetaraEsposito2016}; for affinities and entropy
+production under coarse-graining, see~\citet{Esposito2012CoarseGraining}
+and~\citet{TezaStella2020}.
+
+\subsection{Finite-event comparisons}\label{app:fp-finite-event}
+
+\begin{theorem}[Finite-event expressivity]\label{thm:fp-finite-event}
+For every rational polynomial \(f\) on the positive rate simplex there are two fixed
+events of the same finite duration, in a one-state marked Markov instrument with
+independent self-reversing marks of rates \(\theta_m\), whose probabilities agree
+exactly on the zero set of \(f\) in the positive simplex.
+\end{theorem}
+
+\begin{proof}
+Clear denominators and homogenize to degree \(d\) using \(\sum_m\theta_m=1\), giving
+\(\sum_an_a\theta^a\) with \(n_a\in\mathbb Z\). With one mark, \(f\) is a constant: use two
+identical events if it is zero, and an empty and a full event otherwise.
+
+With at least
+two marks, choose distinct marks \(i,j\) and an integer \(r\ge1\) with
+\(\binom{2r}{r}\ge\max_a|n_a|\). There are that many words with \(r\) copies each of \(i\)
+and \(j\), all of probability \((\theta_i\theta_j)^r\). For each \(a\) with \(n_a\ne0\),
+choose one length-\(d\) prefix with multiplicities \(a\) and append \(|n_a|\) distinct such
+suffixes. The words are distinct and of length \(d+2r\).
+
+Put those for positive
+coefficients in one event and those for negative coefficients in the other. Their
+probability difference is \((\theta_i\theta_j)^r\sum_an_a\theta^a\), and the prefactor is
+strictly positive on the open simplex. The statement excludes the boundary, where the
+prefactor can vanish even for \(f\equiv1\).
+\end{proof}
+
+Theorem~\ref{thm:fp-finite-event} is what makes finite-event tests an obstruction
+to small numerical steps. The one-state instrument, \(X=B=\{*\}\) with
+\(K_m=Q_m=[1]\) for every self-reversing mark, satisfies the law assumptions of
+Section~\ref{app:fp-setting}. Extend the catalogue to allow a held equality of
+finite-event probabilities, with trivial schedule and licence and the event equality as
+the only held test. For the next corollary, let a numerical step at fixed profile be
+\[\max_m|\theta'_m-\theta_m|<\varepsilon,\]
+the sup norm of the one-state marked rows.
+
+\begin{corollary}[Isolated laws]\label{cor:fp-isolated}
+In this extended one-state instrument with two marks, let \(k\ge2\) and let
+\(a_1,\ldots,a_k\in(0,1)\) be distinct rationals. There is a profile whose lawful laws
+are exactly the \(k\) rational laws with rates \((a_i,1-a_i)\): its fixed-profile real law fibre
+consists of exactly these \(k\) laws. Below the tolerance
+\(\min_{i\ne j}|a_i-a_j|\), no numerical chain connects distinct laws of this
+fixed-profile fibre. The same holds under a common rate floor \(0<\delta<1/2\), with the
+\(a_i\) chosen in \((\delta,1-\delta)\).
+\end{corollary}
+
+\begin{proof}
+Write the rates as \(t,1-t\) and apply Theorem~\ref{thm:fp-finite-event} to
+\(f=\prod_{i=1}^k(t-a_i)\). Holding the equality of the two events leaves exactly the
+\(k\) laws \(t=a_i\), so the real fibre consists of \(k\) isolated rational laws. A step
+below the least separation \(\min_{i\ne j}|a_i-a_j|>0\) cannot move from one of them to
+another.
+\end{proof}
+
+Comparing a polynomial pointwise by probabilities has direct antecedents in
+Chonev's Remark~7~\citep{Chonev2019} and in Lemma~20 of Winkler, Junges, P\'erez and
+Katoen~\citep{WinklerJungesPerezKatoen2019}, which explicitly includes equality; the
+affine rescaling as a reachability probability is Proposition~11 of Junges, Katoen,
+P\'erez and Winkler~\citep{JungesKatoenPerezWinkler2021}. The construction here uses
+two deterministic word events of the same duration in one state, with no auxiliary
+random choice. This appendix is not mechanized.
