@@ -6,8 +6,8 @@ This package is separate from `../full`. It imports the v3 modules `SixBirds.Rol
 
 ## Source
 
-The package is ported from the Lean development of the first Foundations IX draft (commit `c34d5f4`
-of the Foundations IX repository). That draft carried its own byte-identical copies of the two
+The package is ported from the Lean development of the 22 November 2026 precursor to *One Word Against Two* (commit `c34d5f4`
+of the [`one-word-against-two`](https://github.com/ioannist/one-word-against-two) repository). That draft carried its own byte-identical copies of the two
 v3 modules; here the modules are taken from `../full` instead.
 
 ## Changes from the source
@@ -58,7 +58,7 @@ Run `lake build`, then `lake env lean audit/DependencyAudit.lean`.
 The package still contains the source's signed-core development (`Spectral`, `Contraction`,
 `Classification`, `ExactSix.factorable_iff`, `Experiments.exact_six_iff`, `StagedContraction`).
 Several shared modules import it, and the dependency audit shows that none of the 29 audited C–E targets uses it.
-Section 10 cites the signed-core criterion from Foundations IX (10.5281/zenodo.24494014,
+Section 10 cites the signed-core criterion from *One Word Against Two* (10.5281/zenodo.24494014,
 `thm:directed`) and does not rely on this copy.
 
 ## Scope

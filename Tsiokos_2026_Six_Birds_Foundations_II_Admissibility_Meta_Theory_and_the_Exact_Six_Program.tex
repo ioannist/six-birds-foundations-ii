@@ -7620,8 +7620,8 @@ Theorem~\ref{thm:op-five-families}.}
 \label{fig:op-effects}
 \end{figure}
 
-The construction was developed in the first draft of Foundations~IX and is
-proved here. Foundations~IX~\citep{Tsiokos2026OneWordAgainstTwo} now treats the
+The construction was developed in the 22 November 2026 precursor to \emph{One Word Against Two} and is
+proved here. That paper~\citep{Tsiokos2026OneWordAgainstTwo} now treats the
 complexity of the associated reachability problem. This section cites from it
 the directed signed-core criterion and the classification of reconfiguration steps,
 and does not reprove them. Section~\ref{subsec:op-recognition} adds two
@@ -8122,7 +8122,7 @@ the table statement.
 \end{proof}
 
 \paragraph{The signed-core criterion.} Which pairs are factorable is decided in
-general by the directed signed-core criterion of Foundations~IX
+general by the directed signed-core criterion of \emph{One Word Against Two}
 \citep[Theorem~4.9]{Tsiokos2026OneWordAgainstTwo}: in the shared-probe
 single-word class, \(B\) is finely reachable from \(A\) if and only if
 \(p_A\preceq p_B\) and the signed cores agree under the source profile's eigenvalue
@@ -8639,7 +8639,7 @@ operations. This gives no lower bound on the number of operation types, and it
 is why Section~\ref{subsec:op-model} classifies edits by the measured field that
 changes.
 
-\paragraph{The step types of Foundations~IX.} Foundations~IX classifies the
+\paragraph{The step types of \emph{One Word Against Two}.} That paper classifies the
 reconfiguration steps of its shared-probe model into six types: numerical, support, word-test,
 value-test, partition at a non-final level, and partition at the final level
 \citep[Definition~4.7 and Lemma~4.8]{Tsiokos2026OneWordAgainstTwo}. These
@@ -8651,10 +8651,10 @@ citation-and-replay witness for publication is the separate construction of
 
 The licences of
 Definition~\ref{def:op-instrument} compare single words, while the classification
-of Foundations~IX also covers word-against-pair tests. The six-type
+of \emph{One Word Against Two} also covers word-against-pair tests. The six-type
 classification applies to both word-test shapes. The complexity of fine
 reachability with profile steps, for promised-feasible rational endpoints, is
-Foundations~IX's own: P-complete in the single-word class under deterministic
+a result of that paper: P-complete in the single-word class under deterministic
 log-space many-one reductions, and PSPACE-hard with exactly one word-against-pair
 test and all others word-against-word, under polynomial-time many-one reductions.
 
@@ -9220,7 +9220,7 @@ class and the declared command language.
     and they are not mechanized. Appendix~\ref{app:fixed-projection} is not
     mechanized.
   \item The signed-core criterion and the profile-step classification are cited
-    from Foundations~IX~\citep{Tsiokos2026OneWordAgainstTwo}, not reproved.
+    from \emph{One Word Against Two}~\citep{Tsiokos2026OneWordAgainstTwo}, not reproved.
 \end{itemize}
 
 \subsection{Global nonclaims}\label{subsec:global-nonclaims}
@@ -9442,7 +9442,7 @@ held tests determine, and an obstruction from finite-event tests.
 Nothing in
 Section~\ref{sec:operational} depends on this appendix, and conversely. The
 result is not a special case of the relation of Section~\ref{sec:operational} or
-of the signed-core criterion of Foundations~IX, nor conversely.
+of the signed-core criterion of \emph{One Word Against Two}, nor conversely.
 
 \subsection{Setting}\label{app:fp-setting}
 
@@ -9986,7 +9986,7 @@ presence.
 The package \texttt{lean/operational} (Lean~4 with Mathlib \texttt{v4.28.0}~\citep{Mathlib2020},
 commit \texttt{8f9d9cff}) imports the modules \texttt{SixBirds.Roles} and
 \texttt{SixBirds.FATCD} of \texttt{lean/full} unchanged. It is ported from the
-first draft of Foundations~IX, with two changed files, and builds with no errors
+22 November 2026 precursor to \emph{One Word Against Two}, with two changed files, and builds with no errors
 and no warnings.
 
 Unlike the integrated project, it proves results about its own
@@ -10025,7 +10025,7 @@ mechanized.
 
 \paragraph{Dependency audit.} The package still contains the source's
 development of the signed-core criterion, which Section~\ref{sec:operational}
-cites from Foundations~IX and does not use. The script
+cites from \emph{One Word Against Two} and does not use. The script
 \texttt{audit/DependencyAudit.lean} computes, for each of the 29 declarations
 behind the table, the set of all constants it transitively uses, and flags any
 constant of the signed-core criterion or of its standalone proof components.
@@ -10123,7 +10123,7 @@ effects on one connection (Theorem~\ref{thm:op-omission}), five command families
 with the terminal split (Theorem~\ref{thm:op-five-families}), and one description
 in \FATCD{} with six active projections
 (Proposition~\ref{prop:op-witness-realization}). The construction comes from the
-first draft of Foundations~IX and is proved here; its edit connections no longer
+22 November 2026 precursor to \emph{One Word Against Two} and is proved here; its edit connections no longer
 use the signed-core criterion. Section~\ref{subsec:op-recognition} adds two
 results on the recognition hypothesis
 (Theorems~\ref{thm:op-decision} and~\ref{thm:op-conservation}), and

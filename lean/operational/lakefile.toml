@@ -3,7 +3,7 @@ version = "0.1.0"
 defaultTargets = ["MovingProjection"]
 
 # Operational package for Foundations II v4, Section 10.
-# Ported from the first Foundations IX draft (commit c34d5f4); see README.md.
+# Ported from the 22 November 2026 precursor to One Word Against Two (commit c34d5f4); see README.md.
 # The v3 SixBirds modules are imported unchanged from ../full.
 
 [[lean_lib]]
